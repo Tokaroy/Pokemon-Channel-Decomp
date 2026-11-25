@@ -37,17 +37,17 @@ s32 AssignColorKonst(void *arg0, s32 arg1, void *arg2);
 s32 AssignAlphaKonst(void *arg0, s32 arg1, void *arg2);
 
 s32 HSD_HashSearch(void *arg0, s32 arg1, s32 *arg2) {
-    u8 temp_r3;
-    void *temp_r6;
-    void *temp_r6_2;
-    void *var_r31;
+    u32 temp_r3;
+    u8 *temp_r6;
+    u8 *temp_r6_2;
+    u8 *var_r31;
 
-    temp_r6 = M2C_FIELD(arg0, void **, 0);
-    temp_r3 = M2C_FIELD(temp_r6, u32 (**)(void *), 0x3C)(temp_r6);
+    temp_r6 = M2C_FIELD(arg0, u8 **, 0);
+    temp_r3 = M2C_FIELD(temp_r6, u32 (**)(u8 *), 0x3C)(temp_r6);
     if (temp_r3 >= (u32) M2C_FIELD(arg0, u32 *, 8)) {
         __assert(&lbl_803502F8, 0x71, &lbl_802AA6C8);
     }
-    /* draft: did not compile: var_r31 = *(M2C_FIELD(arg0, s32 *, 4) + (temp_r3 * 4)); */
+    var_r31 = (unsigned char *)(*(((u8 *)M2C_FIELD(arg0, s32 *, 4)) + (temp_r3 * 4)));
     if (var_r31 == NULL) {
         var_r31 = NULL;
     } else {
@@ -55,11 +55,11 @@ loop_8:
         if (var_r31 == NULL) {
             var_r31 = NULL;
         } else {
-            temp_r6_2 = M2C_FIELD(arg0, void **, 0);
-            if (M2C_FIELD(temp_r6_2, s32 (**)(void *, s32, s32, void *), 0x40)(arg0, M2C_FIELD(var_r31, s32 *, 4), arg1, temp_r6_2) == 0) {
+            temp_r6_2 = M2C_FIELD(arg0, u8 **, 0);
+            if (M2C_FIELD(temp_r6_2, s32 (**)(u8 *, s32, s32, u8 *), 0x40)(arg0, M2C_FIELD(var_r31, s32 *, 4), arg1, temp_r6_2) == 0) {
 
             } else {
-                var_r31 = M2C_FIELD(var_r31, void **, 0);
+                var_r31 = M2C_FIELD(var_r31, u8 **, 0);
                 goto loop_8;
             }
         }
@@ -119,88 +119,61 @@ void HSD_TExpRef(void *arg0, u8 arg1) {
     }
 }
 
-void HSD_TExpUnref(void *arg0, u8 arg1, M2C_UNK arg_sp0) { } /* draft: stub */
-
-void *HSD_TExpFreeList(void *arg0, s32 arg1, s32 arg2) { } /* draft: stub */
-
-void *HSD_TExpTev(void **arg0) {
-    void *temp_r3;
-
-    if (arg0 == NULL) {
-        __assert(&lbl_80350300, 0x127, &lbl_802AA6E0);
-    }
-    temp_r3 = hsdAllocMemPiece(0x6C);
-    if (temp_r3 == NULL) {
-        __assert(&lbl_80350300, 0x3F, &lbl_80350308);
-    }
-    memset(temp_r3, 0xFF, 0x6C);
-    M2C_FIELD(temp_r3, s32 *, 0) = 1;
-    M2C_FIELD(temp_r3, void **, 4) = (void *) *arg0;
-    *arg0 = temp_r3;
-    M2C_FIELD(temp_r3, s32 *, 8) = 0;
-    M2C_FIELD(temp_r3, s32 *, 0x14) = 0;
-    M2C_FIELD(temp_r3, s32 *, 0x64) = 0;
-    M2C_FIELD(temp_r3, s32 *, 0x28) = 0;
-    M2C_FIELD(temp_r3, s32 *, 0x48) = 0;
-    M2C_FIELD(temp_r3, s32 *, 0x30) = 0;
-    M2C_FIELD(temp_r3, s32 *, 0x50) = 0;
-    M2C_FIELD(temp_r3, s32 *, 0x38) = 0;
-    M2C_FIELD(temp_r3, s32 *, 0x58) = 0;
-    M2C_FIELD(temp_r3, s32 *, 0x40) = 0;
-    M2C_FIELD(temp_r3, s32 *, 0x60) = 0;
-    return temp_r3;
-}
-
-void *HSD_TExpCnst(u32 arg0, s8 arg1, s8 arg2, void **arg3, M2C_UNK arg_sp0) {
-    void *temp_r3;
-    void *var_r31;
-
-    if (arg3 == NULL) {
-        __assert(&lbl_80350300, 0x16A, &lbl_802AA6E0);
-    }
-    var_r31 = *arg3;
-loop_10:
-    if (var_r31 == NULL) {
-        if (arg1 == 7) {
-            return NULL;
-        }
-        temp_r3 = hsdAllocMemPiece(0x14);
-        if (temp_r3 == NULL) {
-            __assert(&lbl_80350300, 0x47, &lbl_80350308);
-        }
-        M2C_FIELD(temp_r3, s32 *, 0) = 4;
-        M2C_FIELD(temp_r3, void **, 4) = (void *) *arg3;
-        *arg3 = temp_r3;
-        M2C_FIELD(temp_r3, u8 *, 0x10) = 0;
-        M2C_FIELD(temp_r3, u32 *, 8) = arg0;
-        M2C_FIELD(temp_r3, u8 *, 0xC) = arg1;
-        M2C_FIELD(temp_r3, u8 *, 0xD) = arg2;
-        M2C_FIELD(temp_r3, u8 *, 0xE) = 0xFF;
-        M2C_FIELD(temp_r3, u8 *, 0xF) = 0xFF;
-        M2C_FIELD(temp_r3, u8 *, 0x11) = 0;
-        return temp_r3;
-    }
-    if (((s32) (u16)M2C_FIELD(var_r31, s32 *, 0) == 4) && ((u32) M2C_FIELD(var_r31, u32 *, 8) == arg0) && ((s32) M2C_FIELD(var_r31, u8 *, 0xC) == arg1)) {
-        if ((s32) M2C_FIELD(var_r31, u8 *, 0xD) != arg2) {
-            __assert(&lbl_80350300, 0x171, &lbl_802AA6EC);
-        }
-        return var_r31;
-    }
-    var_r31 = M2C_FIELD(var_r31, void **, 4);
-    goto loop_10;
-}
-
-void HSD_TExpColorOp(void *arg0, s8 arg1, s8 arg2, s8 arg3, u8 arg4, M2C_UNK arg_sp0) {
+void HSD_TExpUnref(void *arg0, u8 arg1, M2C_UNK arg_sp0) {
+    s32 temp_r3;
+    s32 temp_r3_12;
+    s32 temp_r3_13;
+    s32 temp_r3_14;
+    s32 temp_r3_15;
+    s32 temp_r3_16;
+    s32 temp_r3_18;
+    s32 temp_r3_19;
+    s32 temp_r3_20;
+    s32 temp_r3_2;
+    s32 temp_r3_3;
+    s32 temp_r3_4;
+    s32 temp_r3_5;
+    s32 temp_r3_7;
+    s32 temp_r3_8;
+    s32 temp_r3_9;
+    s32 temp_r4;
+    s32 temp_r4_2;
     s32 var_r0;
+    s32 var_r0_2;
+    s32 var_r0_3;
+    s32 var_r27;
+    s32 var_r27_2;
+    s32 var_r27_3;
+    s32 var_r27_4;
+    s32 var_r28;
+    s32 var_r31;
+    s32 var_r31_2;
     u32 temp_r0;
+    u32 temp_r0_2;
+    u32 temp_r0_3;
+    u8 temp_r27;
+    u8 temp_r27_2;
+    u8 temp_r27_3;
+    u8 temp_r27_4;
+    u8 temp_r3_10;
+    u8 temp_r3_11;
+    u8 temp_r3_17;
+    u8 temp_r3_21;
+    u8 temp_r3_22;
+    u8 temp_r3_6;
+    u8 temp_r4_3;
+    u8 *var_r26;
+    u8 *var_r26_2;
+    u8 *var_r26_3;
+    u8 *var_r26_4;
+    u8 *var_r29;
+    u8 *var_r30;
+    u8 *var_r30_2;
 
-    if (arg0 == NULL) {
-        __assert(&lbl_80350300, 0x19A, &lbl_80350308);
-    }
     if (arg0 == NULL) {
         var_r0 = 0;
     } else {
-        /* draft: did not compile: temp_r0 = arg0 + 0x10000; */
+        temp_r0 = ((s32)arg0) + 0x10000;
         if (temp_r0 == -1U) {
             var_r0 = 2;
         } else if (temp_r0 == -2U) {
@@ -209,217 +182,264 @@ void HSD_TExpColorOp(void *arg0, s8 arg1, s8 arg2, s8 arg3, u8 arg4, M2C_UNK arg
             var_r0 = M2C_FIELD(arg0, s32 *, 0);
         }
     }
-    if (var_r0 != 1) {
-        __assert(&lbl_80350300, 0x19B, &lbl_802AA708);
-    }
-    M2C_FIELD(arg0, s8 *, 0xD) = arg1;
-    M2C_FIELD(arg0, s8 *, 0xE) = (s8) (arg4 != 0);
-    if ((arg1 == 0) || (arg1 == 1)) {
-        M2C_FIELD(arg0, s8 *, 0x10) = arg3;
-        M2C_FIELD(arg0, s8 *, 0xF) = arg2;
+    switch (var_r0) {                               /* switch 1; irregular */
+    case 1:                                         /* switch 1 */
+        if (arg1 == 1) {
+            temp_r4 = M2C_FIELD(arg0, s32 *, 8);
+            if (temp_r4 != 0) {
+                M2C_FIELD(arg0, s32 *, 8) = (s32) (temp_r4 - 1);
+            }
+        } else {
+            temp_r4_2 = M2C_FIELD(arg0, s32 *, 0x14);
+            if (temp_r4_2 != 0) {
+                M2C_FIELD(arg0, s32 *, 0x14) = (s32) (temp_r4_2 - 1);
+            }
+        }
+        if (((s32) M2C_FIELD(arg0, s32 *, 8) == 0) && ((s32) M2C_FIELD(arg0, s32 *, 0x14) == 0)) {
+            var_r28 = 0;
+            var_r29 = arg0;
+            do {
+                var_r30 = M2C_FIELD(var_r29, u8 **, 0x28);
+                if (var_r30 == NULL) {
+                    var_r0_2 = 0;
+                } else {
+                    temp_r0_2 = (unsigned long)(var_r30 + 0x10000);
+                    if (temp_r0_2 == -1U) {
+                        var_r0_2 = 2;
+                    } else if (temp_r0_2 == -2U) {
+                        var_r0_2 = 3;
+                    } else {
+                        var_r0_2 = M2C_FIELD(var_r30, s32 *, 0);
+                    }
+                }
+                switch (var_r0_2) {                 /* switch 2; irregular */
+                case 1:                             /* switch 2 */
+                    if ((u8) M2C_FIELD(var_r29, u8 *, 0x25) == 1) {
+                        temp_r3 = M2C_FIELD(var_r30, s32 *, 8);
+                        if (temp_r3 != 0) {
+                            M2C_FIELD(var_r30, s32 *, 8) = (s32) (temp_r3 - 1);
+                        }
+                    } else {
+                        temp_r3_2 = M2C_FIELD(var_r30, s32 *, 0x14);
+                        if (temp_r3_2 != 0) {
+                            M2C_FIELD(var_r30, s32 *, 0x14) = (s32) (temp_r3_2 - 1);
+                        }
+                    }
+                    if (((s32) M2C_FIELD(var_r30, s32 *, 8) == 0) && ((s32) M2C_FIELD(var_r30, s32 *, 0x14) == 0)) {
+                        var_r31 = 0;
+                        do {
+                            var_r26 = M2C_FIELD(var_r30, u8 **, 0x28);
+                            temp_r27 = M2C_FIELD(var_r30, u8 *, 0x25);
+                            temp_r3_3 = (long)((long *)((long *)((long *)((long *)((long *)((long *)((long *)((long *)(HSD_TExpGetType((long *)(var_r26)))))))))));
+                            switch (temp_r3_3) {    /* switch 3; irregular */
+                            case 1:                 /* switch 3 */
+                                if (temp_r27 == 1) {
+                                    temp_r3_4 = M2C_FIELD(var_r26, s32 *, 8);
+                                    if (temp_r3_4 != 0) {
+                                        M2C_FIELD(var_r26, s32 *, 8) = (s32) (temp_r3_4 - 1);
+                                    }
+                                } else {
+                                    temp_r3_5 = M2C_FIELD(var_r26, s32 *, 0x14);
+                                    if (temp_r3_5 != 0) {
+                                        M2C_FIELD(var_r26, s32 *, 0x14) = (s32) (temp_r3_5 - 1);
+                                    }
+                                }
+                                if (((s32) M2C_FIELD(var_r26, s32 *, 8) == 0) && ((s32) M2C_FIELD(var_r26, s32 *, 0x14) == 0)) {
+                                    var_r27 = 0;
+                                    do {
+                                        HSD_TExpUnref((void *)(M2C_FIELD(var_r26, u8 **, 0x28)), (unsigned char)(M2C_FIELD(var_r26, u8 *, 0x25)), (long)(0));
+                                        HSD_TExpUnref((void *)(M2C_FIELD(var_r26, u8 **, 0x48)), (unsigned char)(M2C_FIELD(var_r26, u8 *, 0x45)), (long)(0));
+                                        var_r27 += 1;
+                                        var_r26 += 8;
+                                    } while (var_r27 < 4);
+                                }
+                                break;
+                            case 4:                 /* switch 3 */
+                                temp_r3_6 = M2C_FIELD(var_r26, u8 *, 0x10);
+                                if (temp_r3_6 != 0) {
+                                    M2C_FIELD(var_r26, u8 *, 0x10) = (u8) (temp_r3_6 - 1);
+                                }
+                                break;
+                            }
+                            var_r26_2 = M2C_FIELD(var_r30, u8 **, 0x48);
+                            temp_r27_2 = M2C_FIELD(var_r30, u8 *, 0x45);
+                            temp_r3_7 = (long)((long *)((long *)((long *)((long *)((long *)((long *)((long *)((long *)(HSD_TExpGetType((long *)(var_r26_2)))))))))));
+                            switch (temp_r3_7) {    /* switch 4; irregular */
+                            case 1:                 /* switch 4 */
+                                if (temp_r27_2 == 1) {
+                                    temp_r3_8 = M2C_FIELD(var_r26_2, s32 *, 8);
+                                    if (temp_r3_8 != 0) {
+                                        M2C_FIELD(var_r26_2, s32 *, 8) = (s32) (temp_r3_8 - 1);
+                                    }
+                                } else {
+                                    temp_r3_9 = M2C_FIELD(var_r26_2, s32 *, 0x14);
+                                    if (temp_r3_9 != 0) {
+                                        M2C_FIELD(var_r26_2, s32 *, 0x14) = (s32) (temp_r3_9 - 1);
+                                    }
+                                }
+                                if (((s32) M2C_FIELD(var_r26_2, s32 *, 8) == 0) && ((s32) M2C_FIELD(var_r26_2, s32 *, 0x14) == 0)) {
+                                    var_r27_2 = 0;
+                                    do {
+                                        HSD_TExpUnref((void *)(M2C_FIELD(var_r26_2, u8 **, 0x28)), (unsigned char)(M2C_FIELD(var_r26_2, u8 *, 0x25)), (long)(0));
+                                        HSD_TExpUnref((void *)(M2C_FIELD(var_r26_2, u8 **, 0x48)), (unsigned char)(M2C_FIELD(var_r26_2, u8 *, 0x45)), (long)(0));
+                                        var_r27_2 += 1;
+                                        var_r26_2 += 8;
+                                    } while (var_r27_2 < 4);
+                                }
+                                break;
+                            case 4:                 /* switch 4 */
+                                temp_r3_10 = M2C_FIELD(var_r26_2, u8 *, 0x10);
+                                if (temp_r3_10 != 0) {
+                                    M2C_FIELD(var_r26_2, u8 *, 0x10) = (u8) (temp_r3_10 - 1);
+                                }
+                                break;
+                            }
+                            var_r31 += 1;
+                            var_r30 += 8;
+                        } while (var_r31 < 4);
+                    }
+                    break;
+                case 4:                             /* switch 2 */
+                    temp_r3_11 = M2C_FIELD(var_r30, u8 *, 0x10);
+                    if (temp_r3_11 != 0) {
+                        M2C_FIELD(var_r30, u8 *, 0x10) = (u8) (temp_r3_11 - 1);
+                    }
+                    break;
+                }
+                var_r30_2 = M2C_FIELD(var_r29, u8 **, 0x48);
+                if (var_r30_2 == NULL) {
+                    var_r0_3 = 0;
+                } else {
+                    temp_r0_3 = (unsigned long)(var_r30_2 + 0x10000);
+                    if (temp_r0_3 == -1U) {
+                        var_r0_3 = 2;
+                    } else if (temp_r0_3 == -2U) {
+                        var_r0_3 = 3;
+                    } else {
+                        var_r0_3 = M2C_FIELD(var_r30_2, s32 *, 0);
+                    }
+                }
+                switch (var_r0_3) {                 /* switch 5; irregular */
+                case 1:                             /* switch 5 */
+                    if ((u8) M2C_FIELD(var_r29, u8 *, 0x45) == 1) {
+                        temp_r3_12 = M2C_FIELD(var_r30_2, s32 *, 8);
+                        if (temp_r3_12 != 0) {
+                            M2C_FIELD(var_r30_2, s32 *, 8) = (s32) (temp_r3_12 - 1);
+                        }
+                    } else {
+                        temp_r3_13 = M2C_FIELD(var_r30_2, s32 *, 0x14);
+                        if (temp_r3_13 != 0) {
+                            M2C_FIELD(var_r30_2, s32 *, 0x14) = (s32) (temp_r3_13 - 1);
+                        }
+                    }
+                    if (((s32) M2C_FIELD(var_r30_2, s32 *, 8) == 0) && ((s32) M2C_FIELD(var_r30_2, s32 *, 0x14) == 0)) {
+                        var_r31_2 = 0;
+                        do {
+                            var_r26_3 = M2C_FIELD(var_r30_2, u8 **, 0x28);
+                            temp_r27_3 = M2C_FIELD(var_r30_2, u8 *, 0x25);
+                            temp_r3_14 = (long)((long *)((long *)((long *)((long *)((long *)((long *)((long *)((long *)(HSD_TExpGetType((long *)(var_r26_3)))))))))));
+                            switch (temp_r3_14) {   /* switch 6; irregular */
+                            case 1:                 /* switch 6 */
+                                if (temp_r27_3 == 1) {
+                                    temp_r3_15 = M2C_FIELD(var_r26_3, s32 *, 8);
+                                    if (temp_r3_15 != 0) {
+                                        M2C_FIELD(var_r26_3, s32 *, 8) = (s32) (temp_r3_15 - 1);
+                                    }
+                                } else {
+                                    temp_r3_16 = M2C_FIELD(var_r26_3, s32 *, 0x14);
+                                    if (temp_r3_16 != 0) {
+                                        M2C_FIELD(var_r26_3, s32 *, 0x14) = (s32) (temp_r3_16 - 1);
+                                    }
+                                }
+                                if (((s32) M2C_FIELD(var_r26_3, s32 *, 8) == 0) && ((s32) M2C_FIELD(var_r26_3, s32 *, 0x14) == 0)) {
+                                    var_r27_3 = 0;
+                                    do {
+                                        HSD_TExpUnref((void *)(M2C_FIELD(var_r26_3, u8 **, 0x28)), (unsigned char)(M2C_FIELD(var_r26_3, u8 *, 0x25)), (long)(0));
+                                        HSD_TExpUnref((void *)(M2C_FIELD(var_r26_3, u8 **, 0x48)), (unsigned char)(M2C_FIELD(var_r26_3, u8 *, 0x45)), (long)(0));
+                                        var_r27_3 += 1;
+                                        var_r26_3 += 8;
+                                    } while (var_r27_3 < 4);
+                                }
+                                break;
+                            case 4:                 /* switch 6 */
+                                temp_r3_17 = M2C_FIELD(var_r26_3, u8 *, 0x10);
+                                if (temp_r3_17 != 0) {
+                                    M2C_FIELD(var_r26_3, u8 *, 0x10) = (u8) (temp_r3_17 - 1);
+                                }
+                                break;
+                            }
+                            var_r26_4 = M2C_FIELD(var_r30_2, u8 **, 0x48);
+                            temp_r27_4 = M2C_FIELD(var_r30_2, u8 *, 0x45);
+                            temp_r3_18 = (long)((long *)((long *)((long *)((long *)((long *)((long *)((long *)((long *)(HSD_TExpGetType((long *)(var_r26_4)))))))))));
+                            switch (temp_r3_18) {   /* switch 7; irregular */
+                            case 1:                 /* switch 7 */
+                                if (temp_r27_4 == 1) {
+                                    temp_r3_19 = M2C_FIELD(var_r26_4, s32 *, 8);
+                                    if (temp_r3_19 != 0) {
+                                        M2C_FIELD(var_r26_4, s32 *, 8) = (s32) (temp_r3_19 - 1);
+                                    }
+                                } else {
+                                    temp_r3_20 = M2C_FIELD(var_r26_4, s32 *, 0x14);
+                                    if (temp_r3_20 != 0) {
+                                        M2C_FIELD(var_r26_4, s32 *, 0x14) = (s32) (temp_r3_20 - 1);
+                                    }
+                                }
+                                if (((s32) M2C_FIELD(var_r26_4, s32 *, 8) == 0) && ((s32) M2C_FIELD(var_r26_4, s32 *, 0x14) == 0)) {
+                                    var_r27_4 = 0;
+                                    do {
+                                        HSD_TExpUnref((void *)(M2C_FIELD(var_r26_4, u8 **, 0x28)), (unsigned char)(M2C_FIELD(var_r26_4, u8 *, 0x25)), (long)(0));
+                                        HSD_TExpUnref((void *)(M2C_FIELD(var_r26_4, u8 **, 0x48)), (unsigned char)(M2C_FIELD(var_r26_4, u8 *, 0x45)), (long)(0));
+                                        var_r27_4 += 1;
+                                        var_r26_4 += 8;
+                                    } while (var_r27_4 < 4);
+                                }
+                                break;
+                            case 4:                 /* switch 7 */
+                                temp_r3_21 = M2C_FIELD(var_r26_4, u8 *, 0x10);
+                                if (temp_r3_21 != 0) {
+                                    M2C_FIELD(var_r26_4, u8 *, 0x10) = (u8) (temp_r3_21 - 1);
+                                }
+                                break;
+                            }
+                            var_r31_2 += 1;
+                            var_r30_2 += 8;
+                        } while (var_r31_2 < 4);
+                    }
+                    break;
+                case 4:                             /* switch 5 */
+                    temp_r3_22 = M2C_FIELD(var_r30_2, u8 *, 0x10);
+                    if (temp_r3_22 != 0) {
+                        M2C_FIELD(var_r30_2, u8 *, 0x10) = (u8) (temp_r3_22 - 1);
+                    }
+                    break;
+                }
+                var_r28 += 1;
+                var_r29 += 8;
+            } while (var_r28 < 4);
+            return;
+        }
         return;
+    case 4:                                         /* switch 1 */
+        temp_r4_3 = M2C_FIELD(arg0, u8 *, 0x10);
+        if (temp_r4_3 != 0) {
+            M2C_FIELD(arg0, u8 *, 0x10) = (u8) (temp_r4_3 - 1);
+        }
+        break;
     }
-    M2C_FIELD(arg0, s8 *, 0xF) = 0;
-    M2C_FIELD(arg0, s8 *, 0x10) = 0;
 }
 
-void HSD_TExpAlphaOp(void *arg0, s8 arg1, s8 arg2, s8 arg3, u8 arg4, M2C_UNK arg_sp0) {
-    s32 var_r0;
-    u32 temp_r0;
+ /* draft: stub */
 
-    if (arg0 == NULL) {
-        __assert(&lbl_80350300, 0x1B4, &lbl_80350308);
-    }
-    if (arg0 == NULL) {
-        var_r0 = 0;
-    } else {
-        /* draft: did not compile: temp_r0 = arg0 + 0x10000; */
-        if (temp_r0 == -1U) {
-            var_r0 = 2;
-        } else if (temp_r0 == -2U) {
-            var_r0 = 3;
-        } else {
-            var_r0 = M2C_FIELD(arg0, s32 *, 0);
-        }
-    }
-    if (var_r0 != 1) {
-        __assert(&lbl_80350300, 0x1B5, &lbl_802AA708);
-    }
-    M2C_FIELD(arg0, s8 *, 0x19) = arg1;
-    M2C_FIELD(arg0, s8 *, 0x1A) = (s8) (arg4 != 0);
-    if ((arg1 == 0) || (arg1 == 1)) {
-        M2C_FIELD(arg0, s8 *, 0x1C) = arg3;
-        M2C_FIELD(arg0, s8 *, 0x1B) = arg2;
-        return;
-    }
-    M2C_FIELD(arg0, s8 *, 0x1B) = 0;
-    M2C_FIELD(arg0, s8 *, 0x1C) = 0;
-}
 
-void HSD_TExpColorInSub() { } /* draft: stub */
 
-void HSD_TExpColorIn(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, M2C_UNK arg_sp0, s32 arg_sp8) {
-    s32 var_r0;
-    u32 temp_r0;
 
-    if (arg0 == NULL) {
-        __assert(&lbl_80350300, 0x2B5, &lbl_80350308);
-    }
-    if (arg0 == NULL) {
-        var_r0 = 0;
-    } else {
-        /* draft: did not compile: temp_r0 = arg0 + 0x10000; */
-        if (temp_r0 == -1U) {
-            var_r0 = 2;
-        } else if (temp_r0 == -2U) {
-            var_r0 = 3;
-        } else {
-            var_r0 = *arg0;
-        }
-    }
-    if (var_r0 != 1) {
-        __assert(&lbl_80350300, 0x2B6, &lbl_802AA708);
-    }
-    HSD_TExpColorInSub(arg0, arg1, arg2, 0);
-    HSD_TExpColorInSub(arg0, arg3, arg4, 1);
-    HSD_TExpColorInSub(arg0, arg5, arg6, 2);
-    HSD_TExpColorInSub(arg0, arg7, arg_sp8, 3);
-}
 
-void HSD_TExpAlphaInSub() { } /* draft: stub */
+ /* draft: stub */
 
-void HSD_TExpAlphaIn(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, M2C_UNK arg_sp0, s32 arg_sp8) {
-    s32 var_r0;
-    u32 temp_r0;
 
-    if (arg0 == NULL) {
-        __assert(&lbl_80350300, 0x337, &lbl_80350308);
-    }
-    if (arg0 == NULL) {
-        var_r0 = 0;
-    } else {
-        /* draft: did not compile: temp_r0 = arg0 + 0x10000; */
-        if (temp_r0 == -1U) {
-            var_r0 = 2;
-        } else if (temp_r0 == -2U) {
-            var_r0 = 3;
-        } else {
-            var_r0 = *arg0;
-        }
-    }
-    if (var_r0 != 1) {
-        __assert(&lbl_80350300, 0x338, &lbl_802AA708);
-    }
-    HSD_TExpAlphaInSub(arg0, arg1, arg2, 0);
-    HSD_TExpAlphaInSub(arg0, arg3, arg4, 1);
-    HSD_TExpAlphaInSub(arg0, arg5, arg6, 2);
-    HSD_TExpAlphaInSub(arg0, arg7, arg_sp8, 3);
-}
+ /* draft: stub */
 
-void HSD_TExpOrder(void *arg0, s32 arg1, s8 arg2) {
-    s32 var_r0;
-    u32 temp_r0;
 
-    if (arg0 == NULL) {
-        __assert(&lbl_80350300, 0x347, &lbl_80350308);
-    }
-    if (arg0 == NULL) {
-        var_r0 = 0;
-    } else {
-        /* draft: did not compile: temp_r0 = arg0 + 0x10000; */
-        if (temp_r0 == -1U) {
-            var_r0 = 2;
-        } else if (temp_r0 == -2U) {
-            var_r0 = 3;
-        } else {
-            var_r0 = M2C_FIELD(arg0, s32 *, 0);
-        }
-    }
-    if (var_r0 != 1) {
-        __assert(&lbl_80350300, 0x348, &lbl_802AA708);
-    }
-    M2C_FIELD(arg0, s32 *, 0x64) = arg1;
-    if (arg2 == -1) {
-        M2C_FIELD(arg0, s8 *, 0x68) = -1;
-        return;
-    }
-    M2C_FIELD(arg0, s8 *, 0x68) = arg2;
-}
 
-s32 AssignColorReg(s32 arg0, s32 arg1, s32 arg2) {
-    s32 temp_r7;
-    s32 var_ctr;
-    s32 var_ctr_2;
-    u8 temp_r0;
-    void *temp_r6_3;
-    s32 var_r8_2;
-    void *temp_r4;
-    void *temp_r6;
-    void *temp_r6_2;
-    u16 var_r8;
-    void *var_r6;
-    void *var_r6_2;
 
-    temp_r7 = arg1 * 8;
-    /* draft: did not compile: temp_r6 = arg0 + temp_r7; */
-    temp_r4 = M2C_FIELD(temp_r6, void **, 0x28);
-    temp_r0 = M2C_FIELD(temp_r4, u8 *, 0xE);
-    if (temp_r0 != 0xFF) {
-        if (temp_r0 < 4U) {
-            return -1;
-        }
-        M2C_FIELD(temp_r6, s8 *, 0x24) = 5;
-        if ((u8) M2C_FIELD(temp_r4, u8 *, 0xC) == 6) {
-            M2C_FIELD(temp_r6, s8 *, 0x26) = (s8) M2C_FIELD((&lbl_802AA8FC + (M2C_FIELD(temp_r4, u8 *, 0xE) * 4)), s32 *, -0x10);
-        } else {
-            M2C_FIELD(temp_r6, s8 *, 0x26) = (s8) M2C_FIELD((&lbl_802AA90C + (M2C_FIELD(temp_r4, u8 *, 0xE) * 4)), s32 *, -0x10);
-        }
-        return 0;
-    }
-    if ((u8) M2C_FIELD(temp_r4, u8 *, 0xC) == 6) {
-        /* draft: did not compile: var_r6 = arg2 + 8; */
-        var_ctr = 4;
-        var_r8 = 4;
-loop_9:
-        if ((u8) M2C_FIELD(var_r6, u8 *, 0xD) == 0) {
-            /* draft: did not compile: temp_r6_2 = arg0 + temp_r7; */
-            M2C_FIELD((arg2 + (var_r8 * 2)), s8 *, 0xD) = 1;
-            M2C_FIELD(temp_r4, u8 *, 0xE) = var_r8;
-            M2C_FIELD(temp_r6_2, s8 *, 0x26) = (s8) M2C_FIELD((&lbl_802AA8FC + (var_r8 * 4)), s32 *, -0x10);
-            M2C_FIELD(temp_r4, s8 *, 0xF) = 3;
-            M2C_FIELD(temp_r6_2, s8 *, 0x24) = 5;
-            return 0;
-        }
-        /* draft: did not compile: var_r6 += 2; */
-        var_r8 += 1;
-        var_ctr -= 1;
-        if (var_ctr == 0) {
-            /* Duplicate return node #17. Try simplifying control flow for better match */
-            return -1;
-        }
-        goto loop_9;
-    }
-    /* draft: did not compile: var_r6_2 = arg2 + 8; */
-    var_r8_2 = var_ctr_2 = 4;
-loop_14:
-    if ((u8) M2C_FIELD(var_r6_2, u8 *, 0xC) == 0) {
-        /* draft: did not compile: temp_r6_3 = arg0 + temp_r7; */
-        M2C_FIELD((arg2 + (var_r8_2 * 2)), s8 *, 0xC) = 3;
-        M2C_FIELD(temp_r6_3, s8 *, 0x26) = (s8) M2C_FIELD((&lbl_802AA90C + (var_r8_2 * 4)), s32 *, -0x10);
-        M2C_FIELD(temp_r4, u8 *, 0xE) = var_r8_2;
-        M2C_FIELD(temp_r6_3, s8 *, 0x24) = 5;
-        M2C_FIELD(temp_r4, s8 *, 0xF) = 0;
-        return 0;
-    }
-    /* draft: did not compile: var_r6_2 += 2; */
-    var_r8_2 += 1;
-    var_ctr_2 -= 1;
-    if (var_ctr_2 == 0) {
-        return -1;
-    }
-    goto loop_14;
-}
 
-s32 AssignColorKonst(void *arg0, s32 arg1, void *arg2) { return 0; } /* draft: stub */
-
-s32 AssignAlphaKonst(void *arg0, s32 arg1, void *arg2) { return 0; } /* draft: stub */

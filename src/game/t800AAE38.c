@@ -11,11 +11,11 @@ M2C_UNK fn_800A9F90();
 M2C_UNK DVDCancel();
 extern s32 lbl_80350788;
 extern s32 lbl_8035078C;
-s32 DVDGetCommandBlockStatus(void *);
-M2C_UNK DCFlushRange(u32, M2C_UNK);
-void *fn_800A8CF8(M2C_UNK);
-M2C_UNK fn_800A8D20(void *);
-s32 DVDOpen(s32, void *);
+s32 DVDGetCommandBlockStatus();
+void DCFlushRange();
+s32 fn_800A8CF8();
+void fn_800A8D20();
+s32 DVDOpen();
 M2C_UNK DVDClose(void *);
 extern s32 lbl_8035079C;
 extern s32 lbl_8034FE78;
@@ -48,9 +48,9 @@ s32 fn_800AB8DC(void *arg0);
 void fn_800AB8E4(void);
 void fn_800AB904(void);
 void fn_800AB910(void);
-void *fn_800AB91C(void **arg0, void *arg1);
-void **fn_800AB93C(void **arg0, void *arg1);
-M2C_UNK *fn_800AB970(M2C_UNK *arg0, M2C_UNK *arg1);
+void *DLAddFront(void **arg0, void *arg1);
+void **DLExtract(void **arg0, void *arg1);
+M2C_UNK *DLInsert(M2C_UNK *arg0, M2C_UNK *arg1);
 M2C_UNK *OSAllocFromHeap(s32 arg0, s32 arg1);
 void OSFreeToHeap(s32 arg0, s32 arg1);
 s32 fn_800ABB64(s32 arg0);
@@ -175,7 +175,7 @@ s32 fn_800AB0E4(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x3AC) = 1;
     M2C_FIELD(arg0, s32 *, 0x3B8) = 1;
     M2C_FIELD(arg0, s32 *, 0x3C4) = 0;
-    fn_800A9F90(1);
+    fn_800A9F90(arg0);
     return 1;
 }
 
@@ -262,7 +262,88 @@ void fn_800AB30C(void *arg0) {
     }
 }
 
-void *fn_800AB3A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, M2C_UNK arg_sp0) { } /* draft: stub */
+void *fn_800AB3A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, M2C_UNK arg_sp0) {
+    s32 temp_r3;
+    u32 temp_r0;
+    u32 temp_r3_2;
+    u32 var_ctr;
+    u32 var_ctr_2;
+    u32 var_r3;
+    u32 var_r5;
+
+    if (((s32) lbl_80350788 != 0) || ((s32) lbl_8035078C != 0)) {
+        return NULL;
+    }
+    temp_r3 = fn_800A8CF8();
+    if (temp_r3 == 0) {
+        return NULL;
+    }
+    temp_r3_2 = fn_800A8CF8();
+    M2C_FIELD(temp_r3, u32 *, 0x3C) = temp_r3_2;
+    if (temp_r3_2 == 0U) {
+        fn_800A8D20();
+        return NULL;
+    }
+    M2C_FIELD(temp_r3, u32 *, 0x40) = (u32) ((M2C_FIELD(temp_r3, u32 *, 0x3C) + 0x40) & 0xFFFFFFC0);
+    var_r5 = M2C_FIELD(temp_r3, u32 *, 0x40);
+    var_r3 = (u32) ((var_r5 + 0x40003) - var_r5) >> 2U;
+    if (var_r5 < (u32) (var_r5 + 0x40000)) {
+        temp_r0 = var_r3 >> 3U;
+        var_ctr = temp_r0;
+        if (temp_r0 != 0) {
+            do {
+                M2C_FIELD(var_r5, s32 *, 0) = 0;
+                M2C_FIELD(var_r5, s32 *, 4) = 0;
+                M2C_FIELD(var_r5, s32 *, 8) = 0;
+                M2C_FIELD(var_r5, s32 *, 0xC) = 0;
+                M2C_FIELD(var_r5, s32 *, 0x10) = 0;
+                M2C_FIELD(var_r5, s32 *, 0x14) = 0;
+                M2C_FIELD(var_r5, s32 *, 0x18) = 0;
+                M2C_FIELD(var_r5, s32 *, 0x1C) = 0;
+                var_r5 += 0x20;
+                var_ctr -= 1;
+            } while (var_ctr != 0);
+            var_r3 &= 7;
+            if (var_r3 != 0) {
+                goto block_11;
+            }
+        } else {
+block_11:
+            var_ctr_2 = var_r3;
+            do {
+                *(s32 *)var_r5 = 0;
+                var_r5 += 4;
+                var_ctr_2 -= 1;
+            } while (var_ctr_2 != 0);
+        }
+    }
+    DCFlushRange((s32) M2C_FIELD(temp_r3, u32 *, 0x40), 0x40000U);
+    if (DVDOpen(arg0, (u8 *) temp_r3) == 0) {
+        fn_800A8D20();
+        fn_800A8D20();
+        return NULL;
+    }
+    M2C_FIELD(temp_r3, u32 *, 0x44) = (u32) M2C_FIELD(temp_r3, u32 *, 0x40);
+    M2C_FIELD(temp_r3, s32 *, 0x48) = (s32) (M2C_FIELD(temp_r3, u32 *, 0x40) + 0x40000);
+    M2C_FIELD(temp_r3, s32 *, 0x4C) = 0;
+    M2C_FIELD(temp_r3, s32 *, 0x50) = (s32) M2C_FIELD(temp_r3, s32 *, 0x34);
+    M2C_FIELD(temp_r3, s32 *, 0x54) = 0;
+    M2C_FIELD(temp_r3, s32 *, 0x58) = 0;
+    M2C_FIELD(temp_r3, s32 *, 0x60) = 0;
+    M2C_FIELD(temp_r3, s32 *, 0x64) = 1;
+    M2C_FIELD(temp_r3, s32 *, 0x68) = 0;
+    M2C_FIELD(temp_r3, s32 *, 0x50) = (s32) M2C_FIELD(temp_r3, s32 *, 0x34);
+    M2C_FIELD(temp_r3, s32 *, 0x6C) = arg1;
+    M2C_FIELD(temp_r3, s32 *, 0x70) = arg2;
+    M2C_FIELD(temp_r3, s32 *, 0x74) = arg3;
+    if (fn_800AB158((u8 *) temp_r3) == 0) {
+        fn_800A8D20();
+        fn_800A8D20();
+        return NULL;
+    }
+    fn_800AB30C((u8 *) temp_r3);
+    return (u8 *) temp_r3;
+}
 
 s32 fn_800AB574(void *arg0) {
     fn_800AB30C((void *)(0));
@@ -359,7 +440,7 @@ loop_21:
 }
 
 s32 fn_800AB7B0(void *arg0, u32 arg1) {
-    s32 temp_r31;
+    u8 temp_r31;
     s32 temp_r31_2;
     u32 temp_r6;
 
@@ -402,7 +483,7 @@ s32 fn_800AB8DC(void *arg0) {
 }
 
 void fn_800AB8E4(void) {
-    DVDGetCommandBlockStatus((void *)(0));
+    DVDGetCommandBlockStatus();
 }
 
 void fn_800AB904(void) {
@@ -413,107 +494,11 @@ void fn_800AB910(void) {
     lbl_8035078C = 0;
 }
 
-void *fn_800AB91C(void **arg0, void *arg1) {
-    M2C_FIELD(arg1, void ***, 4) = arg0;
-    M2C_FIELD(arg1, s32 *, 0) = 0;
-    if (arg0 != NULL) {
-        *arg0 = arg1;
-    }
-    return arg1;
-}
 
-void **fn_800AB93C(void **arg0, void *arg1) {
-    void **temp_r5;
-    void *temp_r5_2;
 
-    temp_r5 = M2C_FIELD(arg1, void ***, 4);
-    if (temp_r5 != NULL) {
-        *temp_r5 = M2C_FIELD(arg1, void **, 0);
-    }
-    temp_r5_2 = M2C_FIELD(arg1, void **, 0);
-    if (temp_r5_2 == NULL) {
-        return M2C_FIELD(arg1, void ***, 4);
-    }
-    M2C_FIELD(temp_r5_2, void ***, 4) = (void **) M2C_FIELD(arg1, void ***, 4);
-    return arg0;
-}
 
-M2C_UNK *fn_800AB970(M2C_UNK *arg0, M2C_UNK *arg1) {
-    M2C_UNK *var_r6;
-    M2C_UNK *var_r7;
-    s32 temp_r5_2;
+ /* draft: stub */
 
-    var_r7 = arg0;
-    var_r6 = NULL;
-loop_3:
-    if (var_r7 != NULL) {
-        if (arg1 > var_r7) {
-            var_r6 = var_r7;
-            var_r7 = M2C_FIELD(var_r7, M2C_UNK **, 4);
-            goto loop_3;
-        }
-    }
-    M2C_FIELD(arg1, M2C_UNK **, 4) = var_r7;
-    M2C_FIELD(arg1, M2C_UNK **, 0) = var_r6;
-    if (var_r7 != NULL) {
-        M2C_FIELD(var_r7, M2C_UNK **, 0) = arg1;
-        if ((void *) (arg1 + (M2C_FIELD(arg1, s32 *, 8))) == var_r7) {
-            M2C_FIELD(arg1, s32 *, 8) = (s32) ((M2C_FIELD(arg1, s32 *, 8)) + M2C_FIELD(var_r7, s32 *, 8));
-            var_r7 = M2C_FIELD(var_r7, M2C_UNK **, 4);
-            M2C_FIELD(arg1, M2C_UNK **, 4) = var_r7;
-            if (var_r7 != NULL) {
-                /* draft: did not compile: *var_r7 = arg1; */
-            }
-        }
-    }
-    if (var_r6 != NULL) {
-        M2C_FIELD(var_r6, M2C_UNK **, 4) = arg1;
-        temp_r5_2 = M2C_FIELD(var_r6, s32 *, 8);
-        if ((void *) (var_r6 + temp_r5_2) == arg1) {
-            M2C_FIELD(var_r6, s32 *, 8) = (s32) (temp_r5_2 + M2C_FIELD(arg1, s32 *, 8));
-            M2C_FIELD(var_r6, M2C_UNK **, 4) = var_r7;
-            if (var_r7 != NULL) {
-                /* draft: did not compile: *var_r7 = var_r6; */
-                return arg0;
-            }
-        }
-        return arg0;
-    }
-    return arg1;
-}
+ /* draft: stub */
 
-M2C_UNK *OSAllocFromHeap(s32 arg0, s32 arg1) { return 0; } /* draft: stub */
 
-void OSFreeToHeap(s32 arg0, s32 arg1) { } /* draft: stub */
-
-s32 fn_800ABB64(s32 arg0) {
-    s32 temp_r0;
-
-    temp_r0 = lbl_8034FE78;
-    lbl_8034FE78 = arg0;
-    return temp_r0;
-}
-
-void fn_800ABB74(s32 arg0, s32 arg1, s32 arg2) {
-    s32 var_r6;
-    s32 var_r8;
-    void *temp_r9;
-
-    var_r6 = 0;
-    lbl_8035079C = arg0;
-    var_r8 = 0;
-    lbl_80350798 = arg2;
-loop_2:
-    if (var_r8 < (s32) lbl_80350798) {
-        var_r8 += 1;
-        /* draft: did not compile: temp_r9 = lbl_8035079C + var_r6; */
-        var_r6 += 0xC;
-        M2C_FIELD(temp_r9, s32 *, 0) = -1;
-        M2C_FIELD(temp_r9, s32 *, 8) = 0;
-        M2C_FIELD(temp_r9, s32 *, 4) = 0;
-        goto loop_2;
-    }
-    lbl_80350790 = arg1 & 0xFFFFFFE0;
-    lbl_8034FE78 = -1;
-    lbl_80350794 = (lbl_8035079C + (arg2 * 0xC) + 0x1F) & 0xFFFFFFE0;
-}

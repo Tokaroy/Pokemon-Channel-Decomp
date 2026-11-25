@@ -1,11 +1,13 @@
 /* Automatic first draft: m2c output made compilable. Not matching yet. */
 #include "draft.h"
+void Scr_PushString();
+u32 GetTextOrDefault();
 
 u8 fn_8007C844();
-M2C_UNK fn_8008065C();
-s32 fn_80080738();
-M2C_UNK fn_80103060(M2C_UNK, s32);
-M2C_UNK fn_8010310C(M2C_UNK, s32, M2C_UNK, M2C_UNK, u32);
+void Scr_PushInt();
+s32 Scr_PopInt();
+M2C_UNK HSD_PadRumbleRemoveId(M2C_UNK, s32);
+M2C_UNK HSD_PadRumbleAdd(M2C_UNK, s32, M2C_UNK, M2C_UNK, u32);
 extern M2C_UNK lbl_8022A0BC;
 extern s32 lbl_803506F0;
 M2C_UNK fn_80102F7C(u8);
@@ -17,36 +19,36 @@ extern M2C_UNK lbl_802CE700;
 M2C_UNK EnableReset();
 M2C_UNK DisableReset();
 M2C_UNK PadSetXlatRatio();
-M2C_UNK fn_80080764();
+M2C_UNK Scr_PopFloat();
 M2C_UNK PadSetNormalXlatRatio();
 extern M2C_UNK lbl_801CDAE0;
 extern s32 lbl_803519E0;
 u8 GetGlobalFlag(s32);
-M2C_UNK fn_80012CF8();
-s32 fn_8007B144();
-s32 fn_80080790();
+M2C_UNK string_assign_n();
+s32 FindObjectByID();
+s32 Scr_PopString();
 M2C_UNK fn_800A3244();
 s32 strlen();
 M2C_UNK fn_8003475C();
 s32 fn_800962A4();
 extern M2C_UNK lbl_8034FC60;
-void *get_up_vector_for_viewing_mtx(M2C_UNK);
+void *__nw__FUl(M2C_UNK);
 void *fn_800224DC(s32);
-M2C_UNK fn_80022584(M2C_UNK);
+M2C_UNK fn_80022584();
 M2C_UNK fn_80022948(void *, s32);
 M2C_UNK fn_80022978(void *);
 M2C_UNK fn_8002298C(void *, s32);
-s32 fn_8007FC40();
+s32 Scr_FetchInt();
 M2C_UNK fn_8009C728(void *, s32, M2C_UNK, M2C_UNK, M2C_UNK);
 M2C_UNK fn_80022F64(s32);
 M2C_UNK fn_80022FCC(s32);
 u8 fn_800230C4();
 s32 fn_80023104(u32);
-M2C_UNK fn_80080698(void *, f32);
+void Scr_PushFloat();
 extern f32 lbl_80351AC0;
 extern f32 lbl_80351AC4;
 u8 IsStreamPlaying(s32);
-M2C_UNK SetStreamAudioTrack(s32, s32);
+void SetStreamAudioTrack();
 s32 GetStreamAudioTrack();
 M2C_UNK method_zoomScreen(s32);
 
@@ -63,10 +65,10 @@ s32 scr_DisableReset(s32 arg0);
 s32 scr_PadSetXlatRatio(s32 arg0);
 s32 scr_PadSetNormalXlatRatio(s32 arg0);
 s32 *fn_80095240(s32 arg0);
-void scr_GetPokemonProperty();
+s32 scr_GetPokemonProperty(void *arg0);
 s32 fn_800954DC(s32 arg0);
 s32 CountNiceCards(s32 arg0);
-s32 scr_CountNiceCards(s32 arg0);
+s32 scr_CountNiceCards(void *arg0);
 s32 scr_method_startProgram(s32 arg0);
 s32 scr_method_stopProgram(s32 arg0);
 s32 scr_StartStream(void *arg0, M2C_UNK arg_sp0);
@@ -87,40 +89,40 @@ s32 scr_PadRumble(s32 arg0) {
     s32 temp_r3;
     u32 var_r31;
 
-    temp_r3 = fn_80080738();
+    temp_r3 = Scr_PopInt();
     var_r31 = 0U;
     if ((temp_r3 > 0) && (temp_r3 < 4)) {
         var_r31 = M2C_FIELD((&lbl_8022A0BC + (temp_r3 * 4)), u32 *, -4);
     }
     if ((var_r31 != 0U) && (fn_8007C844() != 0)) {
-        fn_80103060(0, lbl_803506F0 - 8);
-        fn_8010310C(0, lbl_803506F0, -2, 0, var_r31);
+        HSD_PadRumbleRemoveId(0, lbl_803506F0 - 8);
+        HSD_PadRumbleAdd(0, lbl_803506F0, -2, 0, var_r31);
         lbl_803506F0 += 1;
     }
-    fn_8008065C(arg0, 0);
+    Scr_PushInt(arg0, 0);
     return 0;
 }
 
 s32 scr_PadRumbleOn(s32 arg0) {
     s32 temp_r31;
 
-    temp_r31 = fn_80080738();
+    temp_r31 = Scr_PopInt();
     if (fn_8007C844() != 0) {
         fn_80102F7C(temp_r31);
     }
-    fn_8008065C(arg0, 0);
+    Scr_PushInt(arg0, 0);
     return 0;
 }
 
 s32 scr_PadRumbleOffN(s32 arg0) {
-    PadRumbleOffN(fn_80080738());
-    fn_8008065C(arg0, 0);
+    PadRumbleOffN(Scr_PopInt());
+    Scr_PushInt(arg0, 0);
     return 0;
 }
 
 s32 scr_PadRumbleOffH(s32 arg0) {
-    PadRumbleOffH(fn_80080738());
-    fn_8008065C(arg0, 0);
+    PadRumbleOffH(Scr_PopInt());
+    Scr_PushInt(arg0, 0);
     return 0;
 }
 
@@ -128,18 +130,18 @@ s32 scr_PadSetClampAnalogLR(s32 arg0) {
     u8 temp_r31;
     u8 temp_r30;
 
-    temp_r31 = fn_80080738();
-    temp_r30 = fn_80080738(arg0);
-    M2C_FIELD(&lbl_8031E920, u8 *, 0x20) = fn_80080738(arg0);
+    temp_r31 = Scr_PopInt();
+    temp_r30 = Scr_PopInt(arg0);
+    M2C_FIELD(&lbl_8031E920, u8 *, 0x20) = Scr_PopInt(arg0);
     M2C_FIELD(&lbl_8031E920, u8 *, 0x21) = temp_r30;
     M2C_FIELD(&lbl_8031E920, u8 *, 0x22) = temp_r31;
-    fn_8008065C((long)(arg0), (long)(0));
+    Scr_PushInt((long)(arg0), (long)(0));
     return 0;
 }
 
 s32 scr_PadGetDevClass(s32 arg0) {
-    fn_80080738();
-    fn_8008065C(arg0, PadGetDevClass());
+    Scr_PopInt();
+    Scr_PushInt(arg0, PadGetDevClass());
     return 0;
 }
 
@@ -147,10 +149,10 @@ s32 scr_EnableButtons(s32 arg0) {
     s32 temp_r31;
     s32 temp_r6;
 
-    temp_r31 = fn_80080738();
-    temp_r6 = fn_80080738(arg0) * 4;
+    temp_r31 = Scr_PopInt();
+    temp_r6 = Scr_PopInt(arg0) * 4;
     *(&lbl_802CE700 + temp_r6) = *(&lbl_802CE700 + temp_r6) | temp_r31;
-    fn_8008065C((long)(arg0), (long)(0));
+    Scr_PushInt((long)(arg0), (long)(0));
     return 0;
 }
 
@@ -158,36 +160,36 @@ s32 scr_DisableButtons(s32 arg0) {
     s32 temp_r31;
     s32 temp_r6;
 
-    temp_r31 = fn_80080738();
-    temp_r6 = fn_80080738(arg0) * 4;
+    temp_r31 = Scr_PopInt();
+    temp_r6 = Scr_PopInt(arg0) * 4;
     *(&lbl_802CE700 + temp_r6) = *(&lbl_802CE700 + temp_r6) & ~temp_r31;
-    fn_8008065C((long)(arg0), (long)(0));
+    Scr_PushInt((long)(arg0), (long)(0));
     return 0;
 }
 
 s32 scr_EnableReset(s32 arg0) {
     EnableReset();
-    fn_8008065C(arg0, 0);
+    Scr_PushInt(arg0, 0);
     return 0;
 }
 
 s32 scr_DisableReset(s32 arg0) {
     DisableReset();
-    fn_8008065C(arg0, 0);
+    Scr_PushInt(arg0, 0);
     return 0;
 }
 
 s32 scr_PadSetXlatRatio(s32 arg0) {
-    fn_80080764();
+    Scr_PopFloat();
     PadSetXlatRatio();
-    fn_8008065C(arg0, 0);
+    Scr_PushInt(arg0, 0);
     return 0;
 }
 
 s32 scr_PadSetNormalXlatRatio(s32 arg0) {
-    fn_80080764();
+    Scr_PopFloat();
     PadSetNormalXlatRatio();
-    fn_8008065C(arg0, 0);
+    Scr_PushInt(arg0, 0);
     return 0;
 }
 
@@ -224,7 +226,91 @@ loop_5:
     return NULL;
 }
 
-void scr_GetPokemonProperty() { } /* draft: stub */
+s32 scr_GetPokemonProperty(void *arg0) {
+    f32 temp_f1;
+    s32 temp_r31;
+    s32 var_r4;
+    u8 *temp_r3;
+
+    temp_r31 = Scr_PopInt((s32) arg0);
+    temp_r3 = (unsigned char *)(fn_80095240(Scr_PopInt((s32) arg0)));
+    if (temp_r3 == NULL) {
+        Scr_PushInt(arg0, 0);
+    } else if ((u32) temp_r31 <= 0x13U) {
+        switch (temp_r31) {
+        case 0:
+            Scr_PushString(arg0, GetTextOrDefault(M2C_FIELD(temp_r3, s32 *, 4), M2C_FIELD(temp_r3, u32 *, 8)));
+            break;
+        case 1:
+            Scr_PushString(arg0, M2C_FIELD(temp_r3, s32 *, 0xC));
+            break;
+        case 2:
+            Scr_PushString(arg0, GetTextOrDefault(M2C_FIELD(temp_r3, s32 *, 0x10), M2C_FIELD(temp_r3, u32 *, 0x14)));
+            break;
+        case 3:
+            Scr_PushFloat(arg0, M2C_FIELD(temp_r3, f32 *, 0x18));
+            break;
+        case 4:
+            Scr_PushFloat(arg0, M2C_FIELD(temp_r3, f32 *, 0x20));
+            break;
+        case 5:
+            Scr_PushInt(arg0, M2C_FIELD(temp_r3, s32 *, 0x28));
+            break;
+        case 6:
+            Scr_PushInt(arg0, M2C_FIELD(temp_r3, s32 *, 0x2C));
+            break;
+        case 7:
+            Scr_PushInt(arg0, M2C_FIELD(temp_r3, s32 *, 0x30));
+            break;
+        case 8:
+            Scr_PushInt(arg0, M2C_FIELD(temp_r3, s32 *, 0x34));
+            break;
+        case 9:
+            Scr_PushInt(arg0, M2C_FIELD(temp_r3, s32 *, 0x38));
+            break;
+        case 10:
+            Scr_PushInt(arg0, M2C_FIELD(temp_r3, s32 *, 0x3C));
+            break;
+        case 11:
+            Scr_PushInt(arg0, M2C_FIELD(temp_r3, s32 *, 0x40));
+            break;
+        case 12:
+            Scr_PushInt(arg0, M2C_FIELD(temp_r3, s32 *, 0x44));
+            break;
+        case 14:
+            Scr_PushFloat(arg0, M2C_FIELD(temp_r3, f32 *, 0x4C));
+            break;
+        case 15:
+            Scr_PushFloat(arg0, M2C_FIELD(temp_r3, f32 *, 0x50));
+            break;
+        case 16:
+            Scr_PushFloat(arg0, M2C_FIELD(temp_r3, f32 *, 0x54));
+            break;
+        case 17:
+            Scr_PushFloat(arg0, M2C_FIELD(temp_r3, f32 *, 0x58));
+            break;
+        case 18:
+            Scr_PushFloat(arg0, M2C_FIELD(temp_r3, f32 *, 0x5C));
+            break;
+        case 19:
+            Scr_PushFloat(arg0, M2C_FIELD(temp_r3, f32 *, 0x60));
+            break;
+        case 13:
+            temp_f1 = M2C_FIELD(temp_r3, f32 *, 0x54);
+            var_r4 = M2C_FIELD(temp_r3, s32 *, 0x48);
+            if (temp_f1 < M2C_BITWISE(f32, -4.0)) {
+                var_r4 |= 1;
+            } else if (temp_f1 > M2C_BITWISE(f32, 4.0)) {
+                var_r4 |= 2;
+            }
+            Scr_PushInt(arg0, var_r4);
+            break;
+        }
+    } else {
+        Scr_PushInt(arg0, 0);
+    }
+    return 0;
+}
 
 s32 fn_800954DC(s32 arg0) {
     s32 var_r31;
@@ -261,16 +347,15 @@ s32 CountNiceCards(s32 arg0) {
     case 0xC2:
     case 0x130:
     case 0x54:
-        var_r31 = fn_800954DC((long)(0));
+        var_r31 = fn_800954DC(arg0);
         break;
     }
     return var_r31;
 }
 #pragma pop
 
-s32 scr_CountNiceCards(s32 arg0) {
-    fn_80080738();
-    fn_8008065C(arg0, CountNiceCards((long)(0)));
+s32 scr_CountNiceCards(void *arg0) {
+    Scr_PushInt(arg0, CountNiceCards(Scr_PopInt((s32) arg0)));
     return 0;
 }
 
@@ -278,12 +363,12 @@ s32 scr_method_startProgram(s32 arg0) {
     s32 temp_r30;
     s32 temp_r31;
 
-    temp_r30 = fn_80080790();
-    fn_80080738(arg0);
-    temp_r31 = fn_8007B144();
+    temp_r30 = Scr_PopString();
+    Scr_PopInt(arg0);
+    temp_r31 = FindObjectByID();
     fn_800A3244();
-    fn_80012CF8(temp_r31 + 0x1EC, temp_r30, strlen(temp_r30));
-    fn_8008065C(arg0, 0);
+    string_assign_n(temp_r31 + 0x1EC, temp_r30, strlen(temp_r30));
+    Scr_PushInt(arg0, 0);
     return 0;
 }
 
@@ -293,8 +378,8 @@ s32 scr_method_stopProgram(s32 arg0) {
     temp_r31 = fn_800962A4();
     fn_800A3244();
     fn_8003475C();
-    fn_80012CF8(temp_r31 + 0x1EC, &lbl_8034FC60, strlen(&lbl_8034FC60));
-    fn_8008065C(arg0, 0);
+    string_assign_n(temp_r31 + 0x1EC, &lbl_8034FC60, strlen(&lbl_8034FC60));
+    Scr_PushInt(arg0, 0);
     return 0;
 }
 
@@ -308,16 +393,16 @@ s32 scr_StartStream(void *arg0, M2C_UNK arg_sp0) {
     s32 temp_r25;
     void *temp_r3_2;
 
-    temp_r3 = fn_8007FC40();
+    temp_r3 = Scr_FetchInt();
     var_r27 = 0;
     var_r26 = -1;
     if (temp_r3 >= 3) {
-        var_r26 = fn_80080738(arg0) - 1;
+        var_r26 = Scr_PopInt(arg0) - 1;
     }
     if (temp_r3 >= 2) {
-        var_r27 = fn_80080738(arg0) - 1;
+        var_r27 = Scr_PopInt(arg0) - 1;
     }
-    temp_r25 = fn_80080790(arg0);
+    temp_r25 = Scr_PopString(arg0);
     temp_r30 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2E0), void **, 0x38);
     temp_r3_2 = M2C_FIELD(temp_r30, void **, 0x10);
     if (temp_r3_2 != NULL) {
@@ -326,7 +411,7 @@ s32 scr_StartStream(void *arg0, M2C_UNK arg_sp0) {
         var_r29 = 0;
     }
     fn_80022584(1);
-    var_r28 = get_up_vector_for_viewing_mtx(0x180);
+    var_r28 = __nw__FUl(0x180);
     if (var_r28 != NULL) {
         var_r28 = fn_800224DC(temp_r25);
     }
@@ -340,11 +425,19 @@ s32 scr_StartStream(void *arg0, M2C_UNK arg_sp0) {
         fn_80022948(var_r28, var_r26);
         fn_8002298C(var_r28, var_r27);
     }
-    fn_8008065C(arg0, 0);
+    Scr_PushInt(arg0, 0);
     return 0;
 }
 
-s32 scr_StopStream(void *arg0) { return 0; } /* draft: stub */
+s32 scr_StopStream(void *arg0) {
+    u8 *temp_r5;
+
+    fn_80022584(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x2E0), u8 **, 0x38), s32 *, 0x10), 1);
+    temp_r5 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x2E0), u8 **, 0x38);
+    M2C_FIELD(temp_r5, s32 *, 0x10) = 0;
+    Scr_PushInt(arg0, 0, temp_r5);
+    return 0;
+}
 
 s32 scr_PauseStream(void *arg0) {
     s32 temp_r31;
@@ -352,12 +445,13 @@ s32 scr_PauseStream(void *arg0) {
 
     temp_r4 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2E0), void **, 0x38);
     temp_r31 = M2C_FIELD(temp_r4, s32 *, 0x10);
-    if (fn_80080738(temp_r4) != 0) {
+    temp_r4 = arg0;
+    if (Scr_PopInt(temp_r4) != 0) {
         fn_80022FCC(temp_r31);
     } else {
         fn_80022F64(temp_r31);
     }
-    fn_8008065C(arg0, 0);
+    Scr_PushInt(temp_r4, 0);
     return 0;
 }
 
@@ -373,7 +467,7 @@ s32 scr_GetStreamGopNumber(void *arg0) {
             var_r30 = -1;
         }
     }
-    fn_8008065C(arg0, var_r30);
+    Scr_PushInt(arg0, var_r30);
     return 0;
 }
 
@@ -390,55 +484,55 @@ s32 scr_GetStreamFrame(void *arg0) {
             var_r30 = -1;
         }
     }
-    fn_8008065C(arg0, var_r30);
+    Scr_PushInt(arg0, var_r30);
     return 0;
 }
 
 s32 scr_GetStreamTime(void *arg0) {
+    unsigned int temp;
     f32 var_f31;
     u32 temp_r31;
 
     var_f31 = lbl_80351AC0;
+    temp = 1000;
     temp_r31 = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2E0), void **, 0x38), u32 *, 0x10);
     if ((temp_r31 != 0U) && (fn_800230C4(temp_r31) != 0)) {
-        var_f31 = (f32) (fn_80023104(temp_r31) / 1000) / lbl_80351AC4;
+        var_f31 = ((f32) (fn_80023104(temp_r31) / temp)) / lbl_80351AC4;
     }
-    fn_80080698(arg0, var_f31);
+    Scr_PushFloat(arg0, var_f31);
     return 0;
 }
 
 s32 scr_IsStreamReady(void *arg0) {
-    fn_8008065C(M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2E0), void **, 0x38), void **, 0x10), s32 *, 0x18) != 0);
+    Scr_PushInt(arg0, M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x2E0), u8 **, 0x38), u8 **, 0x10), s32 *, 0x18) != 0);
     return 0;
 }
 
 s32 scr_IsStreamPlaying(void *arg0) {
-    fn_8008065C(arg0, IsStreamPlaying(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2E0), void **, 0x38), s32 *, 0x10)));
+    Scr_PushInt(arg0, IsStreamPlaying(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2E0), void **, 0x38), s32 *, 0x10)));
     return 0;
 }
 
 s32 scr_IsStreamDone(void *arg0) {
     u8 var_r0;
-    void *temp_r4;
+    u8 *temp_r4;
 
-    temp_r4 = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2E0), void **, 0x38), void **, 0x10);
+    temp_r4 = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x2E0), u8 **, 0x38), u8 **, 0x10);
     if (temp_r4 != NULL) {
         var_r0 = M2C_FIELD(temp_r4, u8 *, 9);
     } else {
         var_r0 = 0;
     }
-    fn_8008065C(var_r0);
+    Scr_PushInt(arg0, (s32) var_r0);
     return 0;
 }
 
 s32 scr_SetStreamAudioTrack(void *arg0) {
-    s32 temp_r31;
-    void *temp_r4;
+    u8 *temp_r31;
 
-    temp_r4 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2E0), void **, 0x38);
-    temp_r31 = M2C_FIELD(temp_r4, s32 *, 0x10);
-    SetStreamAudioTrack(temp_r31, fn_80080738(temp_r4));
-    fn_8008065C(arg0, 0);
+    temp_r31 = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x2E0), u8 **, 0x38), u8 **, 0x10);
+    SetStreamAudioTrack(temp_r31, Scr_PopInt((s32) arg0));
+    Scr_PushInt(arg0, 0);
     return 0;
 }
 
@@ -449,18 +543,22 @@ s32 scr_GetStreamAudioTrack(void *arg0) {
     if ((u32) M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2E0), void **, 0x38), u32 *, 0x10) != 0U) {
         var_r4 = GetStreamAudioTrack();
     }
-    fn_8008065C(arg0, var_r4);
+    Scr_PushInt(arg0, var_r4);
     return 0;
 }
 
-s32 scr_SetStreamVolume(void *arg0) { return 0; } /* draft: stub */
+s32 scr_SetStreamVolume(void *arg0) {
+    fn_8009C728((void *)(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x2E0), s32 *, 0x38)), Scr_PopInt(), 0, -1, -1);
+    Scr_PushInt(arg0, 0);
+    return 0;
+}
 
 s32 scr_method_zoomScreen(s32 arg0) {
     s32 temp_r31;
 
-    temp_r31 = fn_80080738();
+    temp_r31 = Scr_PopInt();
     fn_800962A4(arg0);
     method_zoomScreen(temp_r31 != 0);
-    fn_8008065C(arg0, 0);
+    Scr_PushInt(arg0, 0);
     return 0;
 }

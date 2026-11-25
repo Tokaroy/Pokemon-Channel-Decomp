@@ -1,0 +1,242 @@
+/* From https://github.com/zcanann/FFCC-Decomp, src/gx/GXBump.c (CC0-1.0, see THIRD_PARTY.md). Names are mapped to this project's symbols. */
+/* end of name map */
+#include <dolphin/gx.h>
+#include <dolphin/os.h>
+
+#include "dolphin/gx/__gx.h"
+
+#if DEBUG
+#define GX_WRITE_SOME_REG5(a, b) \
+do { \
+    GX_WRITE_U8(a); \
+    GX_WRITE_U32(b); \
+    __gxVerif->rasRegs[(b >> 24) & 0xFF] = b; \
+} while (0)
+#else
+#define GX_WRITE_SOME_REG5(a, b) \
+do { \
+    GX_WRITE_U8(a); \
+    GX_WRITE_U32(b); \
+} while (0)
+#endif
+
+void GXSetTevIndirect(GXTevStageID tev_stage, GXIndTexStageID ind_stage, GXIndTexFormat format, GXIndTexBiasSel bias_sel, GXIndTexMtxID matrix_sel, GXIndTexWrap wrap_s, GXIndTexWrap wrap_t, GXBool add_prev, GXBool utc_lod, GXIndTexAlphaSel alpha_sel) {
+    u32 reg;
+
+    CHECK_GXBEGIN(146, "GXInitIndTexture");
+    reg = 0;
+    SET_REG_FIELD(148, reg, 2, 0, ind_stage);
+    SET_REG_FIELD(149, reg, 2, 2, format);
+    SET_REG_FIELD(150, reg, 3, 4, bias_sel);
+    SET_REG_FIELD(151, reg, 2, 7, alpha_sel);
+    SET_REG_FIELD(152, reg, 4, 9, matrix_sel);
+    SET_REG_FIELD(153, reg, 3, 13, wrap_s);
+    SET_REG_FIELD(154, reg, 3, 16, wrap_t);
+    SET_REG_FIELD(155, reg, 1, 19, utc_lod);
+    SET_REG_FIELD(156, reg, 1, 20, add_prev);
+    SET_REG_FIELD(157, reg, 8, 24, tev_stage + 16);
+    GX_WRITE_SOME_REG5(GX_LOAD_BP_REG, reg);
+    gx->bpSentNot = 0;
+}
+
+void GXSetIndTexMtx(GXIndTexMtxID mtx_id, const f32 offset[2][3], s8 scale_exp) {
+    u32 reg0;
+    u32 reg1;
+    u32 reg2;
+    s32 mtx[2][3];
+
+    CHECK_GXBEGIN(186, "GXSetIndTexMtx");
+
+    switch (mtx_id) {
+    case GX_ITM_0:
+    case GX_ITM_1:
+    case GX_ITM_2:
+        mtx_id = (GXIndTexMtxID)(mtx_id - 1);
+        break;
+    case GX_ITM_S0:
+    case GX_ITM_S1:
+    case GX_ITM_S2:
+        mtx_id = (GXIndTexMtxID)(mtx_id - 5);
+        break;
+    case GX_ITM_T0:
+    case GX_ITM_T1:
+    case GX_ITM_T2:
+        mtx_id = (GXIndTexMtxID)(mtx_id - 9);
+        break;
+    default:
+        mtx_id = (GXIndTexMtxID)0;
+        break;
+    }
+
+    mtx_id = (GXIndTexMtxID)(mtx_id * 3);
+    scale_exp += 17;
+
+    mtx[0][0] = (s32)(GXIndTexMtxScale1024[0] * offset[0][0]);
+    mtx[1][0] = (s32)(GXIndTexMtxScale1024[0] * offset[1][0]);
+    reg0 = mtx[0][0] & 0x7FF;
+    reg0 = (reg0 & 0xFFC007FF) | ((mtx[1][0] & 0x7FF) << 11);
+    reg0 = (reg0 & 0xFF3FFFFF) | (((u32)(s8)scale_exp & 3) << 22);
+    reg0 = (reg0 & 0x00FFFFFF) | ((mtx_id + 6) << 24);
+    GX_WRITE_SOME_REG5(GX_LOAD_BP_REG, reg0);
+
+    mtx[0][1] = (s32)(GXIndTexMtxScale1024[0] * offset[0][1]);
+    mtx[1][1] = (s32)(GXIndTexMtxScale1024[0] * offset[1][1]);
+    reg1 = mtx[0][1] & 0x7FF;
+    reg1 = (reg1 & 0xFFC007FF) | ((mtx[1][1] & 0x7FF) << 11);
+    reg1 = (reg1 & 0xFF3FFFFF) | (((u32)(s8)scale_exp & 0xC) << 20);
+    reg1 = (reg1 & 0x00FFFFFF) | ((mtx_id + 7) << 24);
+    GX_WRITE_SOME_REG5(GX_LOAD_BP_REG, reg1);
+
+    mtx[0][2] = (s32)(GXIndTexMtxScale1024[0] * offset[0][2]);
+    mtx[1][2] = (s32)(GXIndTexMtxScale1024[0] * offset[1][2]);
+    reg2 = mtx[0][2] & 0x7FF;
+    reg2 = (reg2 & 0xFFC007FF) | ((mtx[1][2] & 0x7FF) << 11);
+    reg2 = (reg2 & 0xFF3FFFFF) | (((u32)(s8)scale_exp & 0x30) << 18);
+    reg2 = (reg2 & 0x00FFFFFF) | ((mtx_id + 8) << 24);
+    GX_WRITE_SOME_REG5(GX_LOAD_BP_REG, reg2);
+
+    gx->bpSentNot = 0;
+}
+
+void GXSetIndTexCoordScale(GXIndTexStageID ind_state, GXIndTexScale scale_s, GXIndTexScale scale_t) {
+    CHECK_GXBEGIN(249, "GXSetIndTexScale");
+
+    switch (ind_state) {
+    case GX_INDTEXSTAGE0:
+        gx->IndTexScale0 = (gx->IndTexScale0 & 0xFFFFFFF0) | (u32)scale_s;
+        gx->IndTexScale0 = (gx->IndTexScale0 & 0xFFFFFF0F) | ((u32)scale_t << 4);
+        gx->IndTexScale0 = (gx->IndTexScale0 & 0x00FFFFFF) | 0x25000000;
+        GX_WRITE_SOME_REG5(GX_LOAD_BP_REG, gx->IndTexScale0);
+        break;
+    case GX_INDTEXSTAGE1:
+        gx->IndTexScale0 = (gx->IndTexScale0 & 0xFFFFF0FF) | ((u32)scale_s << 8);
+        gx->IndTexScale0 = (gx->IndTexScale0 & 0xFFFF0FFF) | ((u32)scale_t << 12);
+        gx->IndTexScale0 = (gx->IndTexScale0 & 0x00FFFFFF) | 0x25000000;
+        GX_WRITE_SOME_REG5(GX_LOAD_BP_REG, gx->IndTexScale0);
+        break;
+    case GX_INDTEXSTAGE2:
+        gx->IndTexScale1 = (gx->IndTexScale1 & 0xFFFFFFF0) | (u32)scale_s;
+        gx->IndTexScale1 = (gx->IndTexScale1 & 0xFFFFFF0F) | ((u32)scale_t << 4);
+        gx->IndTexScale1 = (gx->IndTexScale1 & 0x00FFFFFF) | 0x26000000;
+        GX_WRITE_SOME_REG5(GX_LOAD_BP_REG, gx->IndTexScale1);
+        break;
+    case GX_INDTEXSTAGE3:
+        gx->IndTexScale1 = (gx->IndTexScale1 & 0xFFFFF0FF) | ((u32)scale_s << 8);
+        gx->IndTexScale1 = (gx->IndTexScale1 & 0xFFFF0FFF) | ((u32)scale_t << 12);
+        gx->IndTexScale1 = (gx->IndTexScale1 & 0x00FFFFFF) | 0x26000000;
+        GX_WRITE_SOME_REG5(GX_LOAD_BP_REG, gx->IndTexScale1);
+        break;
+    default:
+        ASSERTMSGLINE(277, 0, "GXSetIndTexCoordScale: Invalid Indirect Stage Id");
+        break;
+    }
+    gx->bpSentNot = 0;
+}
+
+/*
+ * --INFO--
+ * PAL Address: 0x801a4ebc
+ * PAL Size: 276b
+ * EN Address: TODO
+ * EN Size: TODO
+ * JP Address: TODO
+ * JP Size: TODO
+ */
+void GXSetIndTexOrder(GXIndTexStageID ind_stage, GXTexCoordID tex_coord, GXTexMapID tex_map) {
+    CHECK_GXBEGIN(302, "GXSetIndTexOrder");
+
+    ASSERTMSGLINE(314, tex_map < GX_MAX_TEXMAP, "GXSetIndTexOrder: Invalid direct texture Id");
+    ASSERTMSGLINE(315, tex_coord < GX_MAX_TEXCOORD, "GXSetIndTexOrder: Invalid texture coord");
+
+    switch (ind_stage) {
+    case GX_INDTEXSTAGE0:
+        gx->iref = (gx->iref & 0xFFFFFFF8) | (u32)tex_map;
+        gx->iref = (gx->iref & 0xFFFFFFC7) | ((u32)tex_coord << 3);
+        break;
+    case GX_INDTEXSTAGE1:
+        gx->iref = (gx->iref & 0xFFFFFE3F) | ((u32)tex_map << 6);
+        gx->iref = (gx->iref & 0xFFFFF1FF) | ((u32)tex_coord << 9);
+        break;
+    case GX_INDTEXSTAGE2:
+        gx->iref = (gx->iref & 0xFFFF8FFF) | ((u32)tex_map << 12);
+        gx->iref = (gx->iref & 0xFFFC7FFF) | ((u32)tex_coord << 15);
+        break;
+    case GX_INDTEXSTAGE3:
+        gx->iref = (gx->iref & 0xFFE3FFFF) | ((u32)tex_map << 18);
+        gx->iref = (gx->iref & 0xFF1FFFFF) | ((u32)tex_coord << 21);
+        break;
+    default:
+        ASSERTMSGLINE(335, 0, "GXSetIndTexOrder: Invalid Indirect Stage Id");
+        break;
+    }
+    GX_WRITE_SOME_REG5(GX_LOAD_BP_REG, gx->iref);
+    gx->dirtyState |= 3;
+    gx->bpSentNot = 0;
+}
+
+void GXSetNumIndStages(u8 nIndStages) {
+    u32 reg;
+
+    CHECK_GXBEGIN(353, "GXSetNumIndStages");
+    ASSERTMSGLINE(355, nIndStages <= 4, "GXSetNumIndStages: Exceeds max. number of indirect texture stages");
+
+    reg = gx->genMode;
+    reg = (reg & 0xFFF8FFFFU) | ((u32)nIndStages << 16);
+    gx->genMode = reg;
+
+    gx->dirtyState |= 6;
+}
+
+void GXSetTevDirect(GXTevStageID tev_stage) {
+    CHECK_GXBEGIN(373, "GXSetTevDirect");
+    GXSetTevIndirect(tev_stage, GX_INDTEXSTAGE0, GX_ITF_8, GX_ITB_NONE, GX_ITM_OFF, GX_ITW_OFF, GX_ITW_OFF, GX_FALSE, GX_FALSE, GX_ITBA_OFF);
+}
+
+void GXSetTevIndWarp(GXTevStageID tev_stage, GXIndTexStageID ind_stage, u8 signed_offset, u8 replace_mode, GXIndTexMtxID matrix_sel) {
+    GXIndTexWrap wrap = (replace_mode != 0) ? GX_ITW_0 : GX_ITW_OFF;
+
+    CHECK_GXBEGIN(395, "GXSetTevIndWarp");
+    GXSetTevIndirect(tev_stage, ind_stage, GX_ITF_8, (signed_offset != 0) ? GX_ITB_STU : GX_ITB_NONE, matrix_sel, wrap, wrap, GX_FALSE, GX_FALSE, GX_ITBA_OFF);
+}
+
+
+
+void __GXUpdateBPMask(void) {
+    int i;
+    u32 texMap;
+    u32 mask;
+    u32 numStages;
+
+    mask = 0;
+    numStages = (gx->genMode >> 16) & 7;
+
+    for (i = 0; i < numStages; i++) {
+        switch (i) {
+        case 0:
+            texMap = gx->iref & 7;
+            break;
+        case 1:
+            texMap = (gx->iref >> 6) & 7;
+            break;
+        case 2:
+            texMap = (gx->iref >> 12) & 7;
+            break;
+        case 3:
+            texMap = (gx->iref >> 18) & 7;
+            break;
+        }
+        mask |= (1 << texMap);
+    }
+
+    if (((gx->bpMask & 0xFF) == mask)) {
+        return;
+    }
+
+    gx->bpMask = (gx->bpMask & 0xFFFFFF00) | mask;
+    GX_WRITE_SOME_REG5(GX_LOAD_BP_REG, gx->bpMask);
+    gx->bpSentNot = 0;
+}
+
+
+
+const f32 GXIndTexMtxScale1024[2] = {1024.0f, 0.0f};

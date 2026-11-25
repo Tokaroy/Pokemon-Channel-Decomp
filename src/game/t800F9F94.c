@@ -1,5 +1,27 @@
 /* Automatic first draft: m2c output made compilable. Not matching yet. */
 #include "draft.h"
+M2C_UNK HSD_JObjClearFlags(M2C_UNK);
+M2C_UNK HSD_JObjSetFlags(M2C_UNK);
+M2C_UNK HSD_MtxGetTranslate(M2C_UNK *, void *);
+M2C_UNK HSD_MtxInverseConcat(s32, void *, M2C_UNK *);
+void *HSD_RObjGetByType(s32, M2C_UNK, M2C_UNK);
+M2C_UNK PSMTXCopy(void *, M2C_UNK *);
+M2C_UNK fn_800FBFC0(M2C_UNK);
+M2C_UNK fn_800FC334(M2C_UNK);
+M2C_UNK HSD_JObjSetMtxDirtySub(void *);
+M2C_UNK fn_80104500(M2C_UNK *, void *);
+M2C_UNK fn_8010483C(M2C_UNK *, void *);
+M2C_UNK splArcLengthPoint(f32 *, u32, f32);
+extern M2C_UNK lbl_80350188;
+extern void *lbl_80350C74;
+extern f64 lbl_80351F58;
+extern f32 lbl_80351F60;
+extern f64 lbl_80351F68;
+extern f32 lbl_80351F70;
+extern f64 lbl_80351F78;
+extern s32 lbl_80350C78;
+extern s32 lbl_80350C7C;
+extern s32 lbl_80350C80;
 
 M2C_UNK HSD_DObjAnimAll(s32);
 M2C_UNK HSD_AObjInterpretAnim(s32, void *, s32);
@@ -34,12 +56,12 @@ extern M2C_UNK lbl_802A9994;
 extern M2C_UNK lbl_802A99BC;
 M2C_UNK OSReport(void *);
 
-void fn_800F9F94();
+void fn_800F9F94(void *arg0, u32 arg1, void *arg2);
 void HSD_JObjAnim(void *arg0);
 void JObjAnimAll(void *arg0);
 void HSD_JObjAnimAll(s32 arg0);
 void fn_800FADC0(void *arg0, void *arg1, s32 arg2);
-void fn_800FAEF0(void *arg0, M2C_UNK *arg1, s32 arg2, s32 arg3, M2C_UNK arg_sp0);
+void HSD_JObjDispAll(void *arg0, M2C_UNK *arg1, s32 arg2, s32 arg3, M2C_UNK arg_sp0);
 s32 HSD_CObjGetViewingMtxPtrDirect(s32 arg0);
 void fn_800FB43C(void *arg0);
 s32 fn_800FB4AC(void *arg0, void *arg1);
@@ -48,12 +70,466 @@ void HSD_JObjResolveRefs(void *arg0, void *arg1);
 void HSD_JObjResolveRefsAll(void *arg0, void *arg1, M2C_UNK arg_sp0);
 void HSD_JObjRef(void *arg0);
 void HSD_IDGetData(s32 arg0, s32 arg1);
-void fn_800FBB9C(void *arg0);
+void ref_INC_nocheck(void *arg0);
 void HSD_JObjUnref(void *arg0);
 void HSD_JObjUnrefThis(void *arg0);
 void HSD_JObjAddChild(void *arg0, void *arg1);
 
-void fn_800F9F94() { } /* draft: stub */
+void fn_800F9F94(void *arg0, u32 arg1, void *arg2) {
+    s32 sp10;
+    s32 spC;
+    M2C_UNK sp14;
+    f32 sp8;
+    f32 temp_f31;
+    f32 temp_f31_2;
+    f32 temp_f31_3;
+    f32 temp_f31_4;
+    f32 temp_f31_5;
+    f32 temp_f31_6;
+    f32 temp_f31_7;
+    f32 temp_f31_8;
+    f32 temp_f31_9;
+    f32 temp_r0;
+    s32 temp_cr0_eq;
+    s32 temp_cr0_eq_10;
+    s32 temp_cr0_eq_11;
+    s32 temp_cr0_eq_12;
+    s32 temp_cr0_eq_2;
+    s32 temp_cr0_eq_3;
+    s32 temp_cr0_eq_4;
+    s32 temp_cr0_eq_5;
+    s32 temp_cr0_eq_6;
+    s32 temp_cr0_eq_7;
+    s32 temp_cr0_eq_8;
+    s32 temp_cr0_eq_9;
+    s32 temp_r4;
+    s32 temp_r4_10;
+    s32 temp_r4_11;
+    s32 temp_r4_12;
+    s32 temp_r4_2;
+    s32 temp_r4_3;
+    s32 temp_r4_4;
+    s32 temp_r4_5;
+    s32 temp_r4_6;
+    s32 temp_r4_7;
+    s32 temp_r4_8;
+    s32 temp_r4_9;
+    s32 var_r3;
+    s32 var_r3_10;
+    s32 var_r3_11;
+    s32 var_r3_12;
+    s32 var_r3_2;
+    s32 var_r3_3;
+    s32 var_r3_4;
+    s32 var_r3_5;
+    s32 var_r3_6;
+    s32 var_r3_7;
+    s32 var_r3_8;
+    s32 var_r3_9;
+    u32 temp_r3_2;
+    u8 *temp_r28;
+    u8 *temp_r3;
+    u8 *var_r28;
+    u8 *var_r28_2;
+
+    if (arg0 != NULL) {
+        switch (arg1) {
+        case 0x4:
+            if (M2C_FIELD(arg2, f32 *, 0) < (f32) lbl_80351F58) {
+                M2C_FIELD(arg2, f32 *, 0) = (f32) lbl_80351F60;
+            }
+            if ((f32) lbl_80351F68 < M2C_FIELD(arg2, f32 *, 0)) {
+                M2C_FIELD(arg2, f32 *, 0) = (f32) lbl_80351F70;
+            }
+            if ((u8 *) M2C_FIELD(arg0, u8 **, 0x7C) == NULL) {
+                __assert(&lbl_80350180, 0x24E, (long *)((u8 *)&lbl_802A97A8 + 0x64));
+            }
+            temp_r28 = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x7C), u8 **, 0x18);
+            if (temp_r28 == NULL) {
+                __assert(&lbl_80350180, 0x250, &lbl_80350188);
+            }
+            if ((u32) M2C_FIELD(temp_r28, u32 *, 0x18) == 0U) {
+                __assert(&lbl_80350180, 0x251, (long *)((u8 *)&lbl_802A97A8 + 0x70));
+            }
+            splArcLengthPoint(&sp8, M2C_FIELD(temp_r28, u32 *, 0x18), M2C_FIELD(arg2, f32 *, 0));
+            if (arg0 == NULL) {
+                __assert(&lbl_80350170, 0x3B8, &lbl_80350178);
+            }
+            M2C_FIELD(arg0, f32 *, 0x38) = sp8;
+            if (!(M2C_FIELD(arg0, s32 *, 0x14) & 0x02000000)) {
+                temp_cr0_eq = arg0 == NULL;
+                if (temp_cr0_eq == 0) {
+                    if (temp_cr0_eq != 0) {
+                        __assert(&lbl_80350170, 0x25D, &lbl_80350178);
+                    }
+                    temp_r4 = M2C_FIELD(arg0, s32 *, 0x14);
+                    var_r3 = 0;
+                    if (!(temp_r4 & 0x800000) && (temp_r4 & 0x40)) {
+                        var_r3 = 1;
+                    }
+                    if (var_r3 == 0) {
+                        HSD_JObjSetMtxDirtySub(arg0);
+                    }
+                }
+            }
+            if (arg0 == NULL) {
+                __assert(&lbl_80350170, 0x3C6, &lbl_80350178);
+            }
+            M2C_FIELD(arg0, f32 *, 0x3C) = spC;
+            if (!(M2C_FIELD(arg0, s32 *, 0x14) & 0x02000000)) {
+                temp_cr0_eq_2 = arg0 == NULL;
+                if (temp_cr0_eq_2 == 0) {
+                    if (temp_cr0_eq_2 != 0) {
+                        __assert(&lbl_80350170, 0x25D, &lbl_80350178);
+                    }
+                    temp_r4_2 = M2C_FIELD(arg0, s32 *, 0x14);
+                    var_r3_2 = 0;
+                    if (!(temp_r4_2 & 0x800000) && (temp_r4_2 & 0x40)) {
+                        var_r3_2 = 1;
+                    }
+                    if (var_r3_2 == 0) {
+                        HSD_JObjSetMtxDirtySub(arg0);
+                    }
+                }
+            }
+            if (arg0 == NULL) {
+                __assert(&lbl_80350170, 0x3D4, &lbl_80350178);
+            }
+            M2C_FIELD(arg0, f32 *, 0x40) = sp10;
+            if (!(M2C_FIELD(arg0, s32 *, 0x14) & 0x02000000) && (temp_cr0_eq_3 = arg0 == NULL, (temp_cr0_eq_3 == 0))) {
+                if (temp_cr0_eq_3 != 0) {
+                    __assert(&lbl_80350170, 0x25D, &lbl_80350178);
+                }
+                temp_r4_3 = M2C_FIELD(arg0, s32 *, 0x14);
+                var_r3_3 = 0;
+                if (!(temp_r4_3 & 0x800000) && (temp_r4_3 & 0x40)) {
+                    var_r3_3 = 1;
+                }
+                if (var_r3_3 == 0) {
+                    HSD_JObjSetMtxDirtySub(arg0);
+                    return;
+                }
+            }
+            break;
+        case 0x1:
+            if (M2C_FIELD(arg0, s32 *, 0x14) & 0x200000) {
+                temp_r3 = HSD_RObjGetByType(M2C_FIELD(arg0, s32 *, 0x80), 0x40000000, 0);
+                if (temp_r3 != NULL) {
+                    M2C_FIELD(temp_r3, f32 *, 0xC) = (f32) M2C_FIELD(arg2, f32 *, 0);
+                }
+            }
+            temp_f31 = M2C_FIELD(arg2, f32 *, 0);
+            if (arg0 == NULL) {
+                __assert(&lbl_80350170, 0x2A4, &lbl_80350178);
+            }
+            if (M2C_FIELD(arg0, s32 *, 0x14) & 0x20000) {
+                __assert(&lbl_80350170, 0x2A5, (long *)((u8 *)&lbl_802A97A8 + 0x80));
+            }
+            M2C_FIELD(arg0, f32 *, 0x1C) = temp_f31;
+            if (!(M2C_FIELD(arg0, s32 *, 0x14) & 0x02000000) && (temp_cr0_eq_4 = arg0 == NULL, (temp_cr0_eq_4 == 0))) {
+                if (temp_cr0_eq_4 != 0) {
+                    __assert(&lbl_80350170, 0x25D, &lbl_80350178);
+                }
+                temp_r4_4 = M2C_FIELD(arg0, s32 *, 0x14);
+                var_r3_4 = 0;
+                if (!(temp_r4_4 & 0x800000) && (temp_r4_4 & 0x40)) {
+                    var_r3_4 = 1;
+                }
+                if (var_r3_4 == 0) {
+                    HSD_JObjSetMtxDirtySub(arg0);
+                    return;
+                }
+            }
+            break;
+        case 0x2:
+            temp_f31_2 = M2C_FIELD(arg2, f32 *, 0);
+            if (arg0 == NULL) {
+                __assert(&lbl_80350170, 0x2B8, &lbl_80350178);
+            }
+            if (M2C_FIELD(arg0, s32 *, 0x14) & 0x20000) {
+                __assert(&lbl_80350170, 0x2B9, (long *)((u8 *)&lbl_802A97A8 + 0x80));
+            }
+            M2C_FIELD(arg0, f32 *, 0x20) = temp_f31_2;
+            if (!(M2C_FIELD(arg0, s32 *, 0x14) & 0x02000000) && (temp_cr0_eq_5 = arg0 == NULL, (temp_cr0_eq_5 == 0))) {
+                if (temp_cr0_eq_5 != 0) {
+                    __assert(&lbl_80350170, 0x25D, &lbl_80350178);
+                }
+                temp_r4_5 = M2C_FIELD(arg0, s32 *, 0x14);
+                var_r3_5 = 0;
+                if (!(temp_r4_5 & 0x800000) && (temp_r4_5 & 0x40)) {
+                    var_r3_5 = 1;
+                }
+                if (var_r3_5 == 0) {
+                    HSD_JObjSetMtxDirtySub(arg0);
+                    return;
+                }
+            }
+            break;
+        case 0x3:
+            temp_f31_3 = M2C_FIELD(arg2, f32 *, 0);
+            if (arg0 == NULL) {
+                __assert(&lbl_80350170, 0x2CC, &lbl_80350178);
+            }
+            if (M2C_FIELD(arg0, s32 *, 0x14) & 0x20000) {
+                __assert(&lbl_80350170, 0x2CD, (long *)((u8 *)&lbl_802A97A8 + 0x80));
+            }
+            M2C_FIELD(arg0, f32 *, 0x24) = temp_f31_3;
+            if (!(M2C_FIELD(arg0, s32 *, 0x14) & 0x02000000) && (temp_cr0_eq_6 = arg0 == NULL, (temp_cr0_eq_6 == 0))) {
+                if (temp_cr0_eq_6 != 0) {
+                    __assert(&lbl_80350170, 0x25D, &lbl_80350178);
+                }
+                temp_r4_6 = M2C_FIELD(arg0, s32 *, 0x14);
+                var_r3_6 = 0;
+                if (!(temp_r4_6 & 0x800000) && (temp_r4_6 & 0x40)) {
+                    var_r3_6 = 1;
+                }
+                if (var_r3_6 == 0) {
+                    HSD_JObjSetMtxDirtySub(arg0);
+                    return;
+                }
+            }
+            break;
+        case 0x5:
+            temp_f31_4 = M2C_FIELD(arg2, f32 *, 0);
+            if (arg0 == NULL) {
+                __assert(&lbl_80350170, 0x3B8, &lbl_80350178);
+            }
+            M2C_FIELD(arg0, f32 *, 0x38) = temp_f31_4;
+            if (!(M2C_FIELD(arg0, s32 *, 0x14) & 0x02000000) && (temp_cr0_eq_7 = arg0 == NULL, (temp_cr0_eq_7 == 0))) {
+                if (temp_cr0_eq_7 != 0) {
+                    __assert(&lbl_80350170, 0x25D, &lbl_80350178);
+                }
+                temp_r4_7 = M2C_FIELD(arg0, s32 *, 0x14);
+                var_r3_7 = 0;
+                if (!(temp_r4_7 & 0x800000) && (temp_r4_7 & 0x40)) {
+                    var_r3_7 = 1;
+                }
+                if (var_r3_7 == 0) {
+                    HSD_JObjSetMtxDirtySub(arg0);
+                    return;
+                }
+            }
+            break;
+        case 0x6:
+            temp_f31_5 = M2C_FIELD(arg2, f32 *, 0);
+            if (arg0 == NULL) {
+                __assert(&lbl_80350170, 0x3C6, &lbl_80350178);
+            }
+            M2C_FIELD(arg0, f32 *, 0x3C) = temp_f31_5;
+            if (!(M2C_FIELD(arg0, s32 *, 0x14) & 0x02000000) && (temp_cr0_eq_8 = arg0 == NULL, (temp_cr0_eq_8 == 0))) {
+                if (temp_cr0_eq_8 != 0) {
+                    __assert(&lbl_80350170, 0x25D, &lbl_80350178);
+                }
+                temp_r4_8 = M2C_FIELD(arg0, s32 *, 0x14);
+                var_r3_8 = 0;
+                if (!(temp_r4_8 & 0x800000) && (temp_r4_8 & 0x40)) {
+                    var_r3_8 = 1;
+                }
+                if (var_r3_8 == 0) {
+                    HSD_JObjSetMtxDirtySub(arg0);
+                    return;
+                }
+            }
+            break;
+        case 0x7:
+            temp_f31_6 = M2C_FIELD(arg2, f32 *, 0);
+            if (arg0 == NULL) {
+                __assert(&lbl_80350170, 0x3D4, &lbl_80350178);
+            }
+            M2C_FIELD(arg0, f32 *, 0x40) = temp_f31_6;
+            if (!(M2C_FIELD(arg0, s32 *, 0x14) & 0x02000000) && (temp_cr0_eq_9 = arg0 == NULL, (temp_cr0_eq_9 == 0))) {
+                if (temp_cr0_eq_9 != 0) {
+                    __assert(&lbl_80350170, 0x25D, &lbl_80350178);
+                }
+                temp_r4_9 = M2C_FIELD(arg0, s32 *, 0x14);
+                var_r3_9 = 0;
+                if (!(temp_r4_9 & 0x800000) && (temp_r4_9 & 0x40)) {
+                    var_r3_9 = 1;
+                }
+                if (var_r3_9 == 0) {
+                    HSD_JObjSetMtxDirtySub(arg0);
+                    return;
+                }
+            }
+            break;
+        case 0x8:
+            temp_f31_7 = M2C_FIELD(arg2, f32 *, 0);
+            if (arg0 == NULL) {
+                __assert(&lbl_80350170, 0x325, &lbl_80350178);
+            }
+            M2C_FIELD(arg0, f32 *, 0x2C) = temp_f31_7;
+            if (!(M2C_FIELD(arg0, s32 *, 0x14) & 0x02000000) && (temp_cr0_eq_10 = arg0 == NULL, (temp_cr0_eq_10 == 0))) {
+                if (temp_cr0_eq_10 != 0) {
+                    __assert(&lbl_80350170, 0x25D, &lbl_80350178);
+                }
+                temp_r4_10 = M2C_FIELD(arg0, s32 *, 0x14);
+                var_r3_10 = 0;
+                if (!(temp_r4_10 & 0x800000) && (temp_r4_10 & 0x40)) {
+                    var_r3_10 = 1;
+                }
+                if (var_r3_10 == 0) {
+                    HSD_JObjSetMtxDirtySub(arg0);
+                    return;
+                }
+            }
+            break;
+        case 0x9:
+            temp_f31_8 = M2C_FIELD(arg2, f32 *, 0);
+            if (arg0 == NULL) {
+                __assert(&lbl_80350170, 0x333, &lbl_80350178);
+            }
+            M2C_FIELD(arg0, f32 *, 0x30) = temp_f31_8;
+            if (!(M2C_FIELD(arg0, s32 *, 0x14) & 0x02000000) && (temp_cr0_eq_11 = arg0 == NULL, (temp_cr0_eq_11 == 0))) {
+                if (temp_cr0_eq_11 != 0) {
+                    __assert(&lbl_80350170, 0x25D, &lbl_80350178);
+                }
+                temp_r4_11 = M2C_FIELD(arg0, s32 *, 0x14);
+                var_r3_11 = 0;
+                if (!(temp_r4_11 & 0x800000) && (temp_r4_11 & 0x40)) {
+                    var_r3_11 = 1;
+                }
+                if (var_r3_11 == 0) {
+                    HSD_JObjSetMtxDirtySub(arg0);
+                    return;
+                }
+            }
+            break;
+        case 0xA:
+            temp_f31_9 = M2C_FIELD(arg2, f32 *, 0);
+            if (arg0 == NULL) {
+                __assert(&lbl_80350170, 0x341, &lbl_80350178);
+            }
+            M2C_FIELD(arg0, f32 *, 0x34) = temp_f31_9;
+            if (!(M2C_FIELD(arg0, s32 *, 0x14) & 0x02000000) && (temp_cr0_eq_12 = arg0 == NULL, (temp_cr0_eq_12 == 0))) {
+                if (temp_cr0_eq_12 != 0) {
+                    __assert(&lbl_80350170, 0x25D, &lbl_80350178);
+                }
+                temp_r4_12 = M2C_FIELD(arg0, s32 *, 0x14);
+                var_r3_12 = 0;
+                if (!(temp_r4_12 & 0x800000) && (temp_r4_12 & 0x40)) {
+                    var_r3_12 = 1;
+                }
+                if (var_r3_12 == 0) {
+                    HSD_JObjSetMtxDirtySub(arg0);
+                    return;
+                }
+            }
+            break;
+        case 0xC:
+            if (M2C_FIELD(arg2, f32 *, 0) > (f32) lbl_80351F78) {
+                fn_800FC334(0x10);
+                return;
+            }
+            fn_800FBFC0(0x10);
+            return;
+        case 0xB:
+            if (M2C_FIELD(arg2, f32 *, 0) > (f32) lbl_80351F78) {
+                HSD_JObjClearFlags(0x10);
+                return;
+            }
+            HSD_JObjSetFlags(0x10);
+            return;
+        case 0x14:
+        case 0x15:
+        case 0x16:
+        case 0x17:
+        case 0x18:
+        case 0x19:
+        case 0x1A:
+        case 0x1B:
+        case 0x1C:
+        case 0x1D:
+            var_r28 = lbl_80350C74;
+loop_162:
+            if (var_r28 != NULL) {
+                M2C_FIELD(var_r28, M2C_UNK (**)(u8 *, u32, f32), 4)(arg0, arg1, (f32) M2C_FIELD(arg2, f32 *, 0));
+                var_r28 = M2C_FIELD(var_r28, u8 **, 0);
+                goto loop_162;
+            }
+            return;
+        case 0x1E:
+        case 0x1F:
+        case 0x20:
+        case 0x21:
+        case 0x22:
+        case 0x23:
+        case 0x24:
+        case 0x25:
+        case 0x26:
+        case 0x27:
+            var_r28_2 = lbl_80350C74;
+loop_166:
+            if (var_r28_2 != NULL) {
+                M2C_FIELD(var_r28_2, M2C_UNK (**)(u8 *, u32, f32), 4)(arg0, arg1, M2C_FIELD(arg2, f32 *, 0));
+                var_r28_2 = M2C_FIELD(var_r28_2, u8 **, 0);
+                goto loop_166;
+            }
+            return;
+        case 0x28:
+            temp_r0 = M2C_FIELD(arg2, f32 *, 0);
+            if (((M2C_UNK (*)(M2C_UNK, s32, s32, u8 *)) lbl_80350C78) != NULL) {
+                /* draft: did not compile: lbl_80350C78(0, M2C_BITWISE(s32, temp_r0) & 0x3F, (M2C_BITWISE(u32, temp_r0) >> 6U) & 0xFFFFFF, arg0); */
+                return;
+            }
+            break;
+        case 0x29:
+            if (((M2C_UNK (*)(f32)) lbl_80350C7C) != NULL) {
+                /* draft: did not compile: lbl_80350C7C(M2C_FIELD(arg2, f32 *, 0)); */
+                return;
+            }
+            break;
+        case 0x2A:
+            if (((M2C_UNK (*)(f32)) lbl_80350C80) != NULL) {
+                /* draft: did not compile: lbl_80350C80(M2C_FIELD(arg2, f32 *, 0)); */
+                return;
+            }
+            break;
+        case 0x32:
+            M2C_FIELD(arg0, f32 *, 0x44) = (f32) M2C_FIELD(arg2, f32 *, 0);
+            M2C_FIELD(arg0, f32 *, 0x54) = (f32) M2C_FIELD(arg2, f32 *, 4);
+            M2C_FIELD(arg0, f32 *, 0x64) = (f32) M2C_FIELD(arg2, f32 *, 8);
+            return;
+        case 0x33:
+            M2C_FIELD(arg0, f32 *, 0x48) = (f32) M2C_FIELD(arg2, f32 *, 0);
+            M2C_FIELD(arg0, f32 *, 0x58) = (f32) M2C_FIELD(arg2, f32 *, 4);
+            M2C_FIELD(arg0, f32 *, 0x68) = (f32) M2C_FIELD(arg2, f32 *, 8);
+            return;
+        case 0x34:
+            M2C_FIELD(arg0, f32 *, 0x4C) = (f32) M2C_FIELD(arg2, f32 *, 0);
+            M2C_FIELD(arg0, f32 *, 0x5C) = (f32) M2C_FIELD(arg2, f32 *, 4);
+            M2C_FIELD(arg0, f32 *, 0x6C) = (f32) M2C_FIELD(arg2, f32 *, 8);
+            return;
+        case 0x35:
+            M2C_FIELD(arg0, f32 *, 0x50) = (f32) M2C_FIELD(arg2, f32 *, 0);
+            M2C_FIELD(arg0, f32 *, 0x60) = (f32) M2C_FIELD(arg2, f32 *, 4);
+            M2C_FIELD(arg0, f32 *, 0x70) = (f32) M2C_FIELD(arg2, f32 *, 8);
+            return;
+        case 0x36:
+        case 0x37:
+        case 0x38:
+        case 0x39:
+            temp_r3_2 = M2C_FIELD(arg0, u32 *, 0xC);
+            if (temp_r3_2 != 0U) {
+                HSD_MtxInverseConcat(temp_r3_2 + 0x44, (void *)(((s32)arg0) + 0x44), &sp14);
+            } else {
+                PSMTXCopy((void *)(((s32)arg0) + 0x44), &sp14);
+            }
+            if ((arg1 == 0x36) || (arg1 == 0x38)) {
+                HSD_MtxGetTranslate(&sp14, (void *)(((s32)arg0) + 0x38));
+            }
+            if ((arg1 == 0x36) || (arg1 == 0x37)) {
+                fn_80104500(&sp14, (void *)(((s32)arg0) + 0x1C));
+            }
+            if ((arg1 == 0x36) || (arg1 == 0x39)) {
+                fn_8010483C(&sp14, (void *)(((s32)arg0) + 0x2C));
+            }
+            break;
+        }
+    } else {
+    /* draft: did not compile: default: */
+    ;
+    }
+}
 
 void HSD_JObjAnim(void *arg0) {
     s32 var_r3;
@@ -256,380 +732,20 @@ loop_60:
 
 #pragma push
 #pragma peephole off
-void HSD_JObjAnimAll(s32 arg0) {
-    if (arg0 != 0) {
-        HSD_AObjInitEndCallBack();
-        /* draft: did not compile: JObjAnimAll(arg0); */
-        HSD_AObjInvokeCallBacks();
-    }
-}
 #pragma pop
 
-void fn_800FADC0(void *arg0, void *arg1, s32 arg2) {
-    s32 temp_cr0_eq;
-    s32 temp_cr0_eq_2;
-    s32 var_r3_2;
-    s32 temp_r4_2;
-    s32 var_r3;
-    s32 temp_r4;
-    u32 temp_r3;
-    void *temp_r31;
 
-    temp_cr0_eq = arg1 == NULL;
-    if (temp_cr0_eq == 0) {
-        if (temp_cr0_eq != 0) {
-            __assert(&lbl_80350170, 0x25D, &lbl_80350178);
-        }
-        temp_r4 = M2C_FIELD(arg1, s32 *, 0x14);
-        var_r3 = 0;
-        if (!(temp_r4 & 0x800000) && (temp_r4 & 0x40)) {
-            var_r3 = 1;
-        }
-        if (var_r3 != 0) {
-            HSD_JObjSetupMatrixSub(arg1);
-        }
-    }
-    temp_r31 = M2C_FIELD(arg1, void **, 0x10);
-    temp_cr0_eq_2 = temp_r31 == NULL;
-    if (temp_cr0_eq_2 == 0) {
-        if (temp_cr0_eq_2 != 0) {
-            __assert(&lbl_80350170, 0x25D, &lbl_80350178);
-        }
-        temp_r4_2 = M2C_FIELD(temp_r31, s32 *, 0x14);
-        var_r3_2 = 0;
-        if (!(temp_r4_2 & 0x800000) && (temp_r4_2 & 0x40)) {
-            var_r3_2 = 1;
-        }
-        if (var_r3_2 != 0) {
-            HSD_JObjSetupMatrixSub(temp_r31);
-        }
-    }
-    /* draft: did not compile: PSMTXInverse(M2C_FIELD(arg1, void **, 0x10) + 0x44, arg2); */
-    /* draft: did not compile: PSMTXConcat(arg1 + 0x44, arg2, arg2); */
-    if (arg0 != NULL) {
-        PSMTXConcat(arg0, arg2, arg2);
-        return;
-    }
-    temp_r3 = HSD_CObjGetCurrent();
-    if (temp_r3 != 0U) {
-        PSMTXConcat(temp_r3 + 0x54, arg2, arg2);
-    }
-}
+ /* draft: stub */
 
-void fn_800FAEF0(void *arg0, M2C_UNK *arg1, s32 arg2, s32 arg3, M2C_UNK arg_sp0) { } /* draft: stub */
 
-s32 HSD_CObjGetViewingMtxPtrDirect(s32 arg0) {
-    return arg0 + 0x54;
-}
 
-void fn_800FB43C(void *arg0) {
-    s32 temp_cr0_eq;
-    s32 var_r3;
-    s32 temp_r4;
 
-    temp_cr0_eq = arg0 == NULL;
-    if (temp_cr0_eq == 0) {
-        if (temp_cr0_eq != 0) {
-            __assert(&lbl_80350170, 0x25D, &lbl_80350178);
-        }
-        temp_r4 = M2C_FIELD(arg0, s32 *, 0x14);
-        var_r3 = 0;
-        if (!(temp_r4 & 0x800000) && (temp_r4 & 0x40)) {
-            var_r3 = 1;
-        }
-        if (var_r3 == 0) {
-            return;
-        }
-        HSD_JObjSetupMatrixSub(arg0);
-    }
-}
 
-s32 fn_800FB4AC(void *arg0, void *arg1) {
-    s32 temp_r4;
-    u32 temp_r3;
-    void **var_r31;
-    void *temp_r6;
-    void *var_r29;
-    void *var_r3;
 
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, u32 *, 0x14) = (u32) (M2C_FIELD(arg0, u32 *, 0x14) | M2C_FIELD(arg1, s32 *, 4));
-    temp_r3 = M2C_FIELD(arg0, u32 *, 0x14);
-    if ((temp_r3 >> 0xEU) & 1) {
-        M2C_FIELD(arg0, void **, 0x18) = (void *) M2C_FIELD(arg1, void **, 0x10);
-    } else if (temp_r3 & 0x20) {
-        M2C_FIELD(arg0, void **, 0x18) = (void *) M2C_FIELD(arg1, void **, 0x10);
-        var_r3 = M2C_FIELD(arg1, void **, 0x10);
-loop_5:
-        if (var_r3 != NULL) {
-            M2C_FIELD(var_r3, s32 *, 4) = (s32) (M2C_FIELD(var_r3, s32 *, 4) | 0x80000000);
-            var_r3 = M2C_FIELD(var_r3, void **, 0);
-            goto loop_5;
-        }
-    } else {
-        M2C_FIELD(arg0, void **, 0x18) = HSD_DObjLoadDesc(M2C_FIELD(arg1, void **, 0x10));
-    }
-    M2C_FIELD(arg0, s32 *, 0x80) = HSD_RObjLoadDesc(M2C_FIELD(arg1, s32 *, 0x3C));
-    M2C_FIELD(arg0, f32 *, 0x1C) = (f32) M2C_FIELD(arg1, f32 *, 0x14);
-    M2C_FIELD(arg0, f32 *, 0x20) = (f32) M2C_FIELD(arg1, f32 *, 0x18);
-    M2C_FIELD(arg0, f32 *, 0x24) = (f32) M2C_FIELD(arg1, f32 *, 0x1C);
-    M2C_FIELD(arg0, s32 *, 0x2C) = (s32) M2C_FIELD(arg1, s32 *, 0x20);
-    M2C_FIELD(arg0, s32 *, 0x30) = (s32) M2C_FIELD(arg1, s32 *, 0x24);
-    M2C_FIELD(arg0, s32 *, 0x34) = (s32) M2C_FIELD(arg1, s32 *, 0x28);
-    temp_r4 = M2C_FIELD(arg1, s32 *, 0x2C);
-    M2C_FIELD(arg0, s32 *, 0x38) = temp_r4;
-    M2C_FIELD(arg0, s32 *, 0x3C) = (s32) M2C_FIELD(arg1, s32 *, 0x30);
-    M2C_FIELD(arg0, s32 *, 0x40) = (s32) M2C_FIELD(arg1, s32 *, 0x34);
-    /* draft: did not compile: PSMTXIdentity(arg0 + 0x44, temp_r4); */
-    M2C_FIELD(arg0, s32 *, 0x74) = 0;
-    if ((u32) M2C_FIELD(arg1, u32 *, 0x38) != 0U) {
-        M2C_FIELD(arg0, s32 *, 0x78) = HSD_MtxAlloc();
-        /* draft: did not compile: memcpy(M2C_FIELD(arg0, s32 *, 0x78), M2C_FIELD(arg1, u32 *, 0x38), 0x30); */
-    }
-    HSD_IDInsertToTable(0, arg1, arg0);
-    M2C_FIELD(arg0, void **, 0x84) = arg1;
-    if (!(M2C_FIELD(arg1, s32 *, 4) & 0x1000)) {
-        var_r29 = M2C_FIELD(arg1, void **, 8);
-loop_23:
-        if (var_r29 == NULL) {
-            goto block_24;
-        }
-        if (var_r29 == NULL) {
-            var_r31 = NULL;
-        } else {
-            if (((u32) M2C_FIELD(var_r29, u32 *, 0) == 0U) || (hsdSearchClassInfo() == 0U)) {
-                var_r31 = HSD_JObjAlloc();
-            } else {
-                var_r31 = hsdNew();
-                if (var_r31 == NULL) {
-                    __assert(&lbl_80350180, 0x3D5, &lbl_80350178);
-                }
-            }
-            temp_r6 = *var_r31;
-            M2C_FIELD(temp_r6, M2C_UNK (**)(void **, void *, void *, void *), 0x3C)(var_r31, var_r29, arg0, temp_r6);
-        }
-        if (var_r31 == NULL) {
-            return -1;
-        }
-        HSD_JObjAddChild(arg0, var_r31);
-        var_r29 = M2C_FIELD(var_r29, void **, 0xC);
-        goto loop_23;
-    }
-block_24:
-    return 0;
-}
+ /* draft: stub */
 
-void **HSD_JObjLoadJoint(u32 *arg0) {
-    void **var_r31;
-    void *temp_r6;
 
-    if (arg0 == NULL) {
-        var_r31 = NULL;
-    } else {
-        if (((u32) *arg0 == 0U) || (hsdSearchClassInfo() == 0U)) {
-            var_r31 = HSD_JObjAlloc();
-        } else {
-            var_r31 = hsdNew();
-            if (var_r31 == NULL) {
-                __assert(&lbl_80350180, 0x3D5, &lbl_80350178);
-            }
-        }
-        temp_r6 = *var_r31;
-        M2C_FIELD(temp_r6, M2C_UNK (**)(void **, u32 *, M2C_UNK, void *), 0x3C)(var_r31, arg0, 0, temp_r6);
-    }
-    HSD_JObjResolveRefsAll((void *)(var_r31), (void *)(arg0), (long)(0));
-    return var_r31;
-}
 
-void HSD_JObjResolveRefs(void *arg0, void *arg1) {
-    void *temp_r4;
 
-    if (arg0 != NULL) {
-        if (arg1 == NULL) {
-            return;
-        }
-        HSD_RObjResolveRefsAll(M2C_FIELD(arg0, s32 *, 0x80), M2C_FIELD(arg1, s32 *, 0x3C));
-        if (M2C_FIELD(arg0, s32 *, 0x14) & 0x1000) {
-            HSD_JObjUnref(M2C_FIELD(arg0, void **, 0x10));
-            M2C_FIELD(arg0, void **, 0x10) = HSD_IDGetDataFromTable(0, M2C_FIELD(arg1, s32 *, 8), 0);
-            if ((void *) M2C_FIELD(arg0, void **, 0x10) == NULL) {
-                __assert(&lbl_80350180, 0x45F, &lbl_802A97A8 + 0x1D4);
-            }
-            temp_r4 = M2C_FIELD(arg0, void **, 0x10);
-            if (temp_r4 != NULL) {
-                M2C_FIELD(temp_r4, u16 *, 4) = (u16) (M2C_FIELD(temp_r4, u16 *, 4) + 1);
-                if ((u16) M2C_FIELD(temp_r4, u16 *, 4) == -1U) {
-                    __assert(&lbl_802A97A8 + 0x1E0, 0x5D, &lbl_802A97A8 + 0x1EC);
-                }
-            }
-        }
-        if (!(M2C_FIELD(arg0, s32 *, 0x14) & 0x4020)) {
-            HSD_DObjResolveRefsAll(M2C_FIELD(arg0, s32 *, 0x18), M2C_FIELD(arg1, s32 *, 0x10));
-        }
-    }
-}
 
-void HSD_JObjResolveRefsAll(void *arg0, void *arg1, M2C_UNK arg_sp0) { } /* draft: stub */
 
-void HSD_JObjRef(void *arg0) {
-    if (arg0 != NULL) {
-        M2C_FIELD(arg0, u16 *, 4) = (u16) (M2C_FIELD(arg0, u16 *, 4) + 1);
-        if ((u16) M2C_FIELD(arg0, u16 *, 4) == -1U) {
-            __assert(&lbl_802A9988, 0x5D, &lbl_802A9994);
-        }
-    }
-}
-
-void HSD_IDGetData(s32 arg0, s32 arg1) {
-    HSD_IDGetDataFromTable(0, arg0, arg1);
-}
-
-void fn_800FBB9C(void *arg0) {
-    M2C_FIELD(arg0, u16 *, 4) = (u16) (M2C_FIELD(arg0, u16 *, 4) + 1);
-    if ((u16) M2C_FIELD(arg0, u16 *, 4) == -1U) {
-        __assert(&lbl_802A9988, 0x5D, &lbl_802A9994);
-    }
-}
-
-void HSD_JObjUnref(void *arg0) {
-    s32 var_r0;
-    s32 var_r0_2;
-    u16 temp_r3;
-    u16 temp_r3_2;
-    u16 temp_r4;
-    void *temp_r4_2;
-    void *temp_r4_3;
-    void *temp_r4_4;
-    void *temp_r4_5;
-    void *temp_r4_6;
-
-    if (arg0 != NULL) {
-        temp_r4 = M2C_FIELD(arg0, u16 *, 4);
-        var_r0 = temp_r4 == 0xFFFF;
-        if (var_r0 != 0) {
-
-        } else {
-            M2C_FIELD(arg0, u16 *, 4) = (u16) (temp_r4 - 1);
-            var_r0 = temp_r4 == 0;
-        }
-        if (var_r0 != 0) {
-            temp_r3 = M2C_FIELD(arg0, u16 *, 6);
-            if ((temp_r3 - 1) < 0) {
-                if (arg0 != NULL) {
-                    temp_r4_2 = M2C_FIELD(arg0, void **, 0);
-                    M2C_FIELD(temp_r4_2, M2C_UNK (**)(void *, void *), 0x30)(arg0, temp_r4_2);
-                    temp_r4_3 = M2C_FIELD(arg0, void **, 0);
-                    M2C_FIELD(temp_r4_3, M2C_UNK (**)(void *, void *), 0x34)(arg0, temp_r4_3);
-                }
-            } else {
-                M2C_FIELD(arg0, u16 *, 6) = (u16) (temp_r3 + 1);
-                if ((u16) M2C_FIELD(arg0, u16 *, 6) == 0) {
-                    __assert(&lbl_802A9988, 0x9E, &lbl_802A99BC);
-                }
-                temp_r4_4 = M2C_FIELD(arg0, void **, 0);
-                M2C_FIELD(temp_r4_4, M2C_UNK (**)(void *, void *), 0x4C)(arg0, temp_r4_4);
-                temp_r3_2 = M2C_FIELD(arg0, u16 *, 6);
-                var_r0_2 = temp_r3_2 == 0;
-                if (var_r0_2 != 0) {
-
-                } else {
-                    M2C_FIELD(arg0, u16 *, 6) = (u16) (temp_r3_2 - 1);
-                    var_r0_2 = M2C_FIELD(arg0, u16 *, 6) == 0;
-                }
-                if ((var_r0_2 != 0) && (arg0 != NULL)) {
-                    temp_r4_5 = M2C_FIELD(arg0, void **, 0);
-                    M2C_FIELD(temp_r4_5, M2C_UNK (**)(void *, void *), 0x30)(arg0, temp_r4_5);
-                    temp_r4_6 = M2C_FIELD(arg0, void **, 0);
-                    M2C_FIELD(temp_r4_6, M2C_UNK (**)(void *, void *), 0x34)(arg0, temp_r4_6);
-                }
-            }
-        }
-    }
-}
-
-void HSD_JObjUnrefThis(void *arg0) {
-    s32 var_r0;
-    u16 temp_r3;
-    u16 temp_r3_2;
-    u32 var_r0_2;
-    void *temp_r4;
-    void *temp_r4_2;
-
-    if (arg0 != NULL) {
-        temp_r3 = M2C_FIELD(arg0, u16 *, 6);
-        var_r0 = temp_r3 == 0;
-        if (var_r0 != 0) {
-
-        } else {
-            M2C_FIELD(arg0, u16 *, 6) = (u16) (temp_r3 - 1);
-            var_r0 = M2C_FIELD(arg0, u16 *, 6) == 0;
-        }
-        if (var_r0 != 0) {
-            temp_r3_2 = M2C_FIELD(arg0, u16 *, 4);
-            var_r0_2 = -1U;
-            if (temp_r3_2 != -1U) {
-                var_r0_2 = temp_r3_2;
-            }
-            if (((s32) var_r0_2 < 0) && (arg0 != NULL)) {
-                temp_r4 = M2C_FIELD(arg0, void **, 0);
-                M2C_FIELD(temp_r4, M2C_UNK (**)(void *, void *), 0x30)(arg0, temp_r4);
-                temp_r4_2 = M2C_FIELD(arg0, void **, 0);
-                M2C_FIELD(temp_r4_2, M2C_UNK (**)(void *, void *), 0x34)(arg0, temp_r4_2);
-            }
-        }
-    }
-}
-
-void HSD_JObjAddChild(void *arg0, void *arg1) {
-    s32 temp_r3;
-    s32 temp_r3_2;
-    s32 temp_r4;
-    void *var_r30;
-    void *var_r5;
-
-    if (arg0 != NULL) {
-        if (arg1 == NULL) {
-            return;
-        }
-        if ((void *) M2C_FIELD(arg1, void **, 0xC) != NULL) {
-            OSReport(&lbl_802A97A8 + 0x250);
-            __assert(&lbl_80350180, 0x549, &lbl_802A97A8 + 0x26C);
-        }
-        if ((u32) M2C_FIELD(arg1, u32 *, 8) != 0U) {
-            OSReport(&lbl_802A97A8 + 0x284);
-            __assert(&lbl_80350180, 0x54A, &lbl_802A97A8 + 0x23C);
-        }
-        if ((void *) M2C_FIELD(arg0, void **, 0x10) == NULL) {
-            M2C_FIELD(arg0, void **, 0x10) = arg1;
-        } else {
-            if (M2C_FIELD(arg0, s32 *, 0x14) & 0x1000) {
-                __assert(&lbl_80350180, 0x550, &lbl_802A97A8 + 0x2A4);
-            }
-            var_r30 = M2C_FIELD(arg0, void **, 0x10);
-loop_15:
-            if ((void *) M2C_FIELD(var_r30, void **, 8) != NULL) {
-                if (var_r30 == arg1) {
-                    __assert(&lbl_80350180, 0x553, &lbl_802A97A8 + 0x2C4);
-                }
-                var_r30 = M2C_FIELD(var_r30, void **, 8);
-                goto loop_15;
-            }
-            M2C_FIELD(var_r30, void **, 8) = arg1;
-        }
-        M2C_FIELD(arg1, void **, 0xC) = arg0;
-        var_r5 = arg0;
-        temp_r3 = M2C_FIELD(arg1, s32 *, 0x14);
-        temp_r4 = (temp_r3 | (temp_r3 << 0xA)) & 0x70000000;
-loop_20:
-        if (var_r5 != NULL) {
-            temp_r3_2 = M2C_FIELD(var_r5, s32 *, 0x14);
-            if (temp_r4 & ~temp_r3_2) {
-                M2C_FIELD(var_r5, s32 *, 0x14) = (s32) (temp_r3_2 | temp_r4);
-                var_r5 = M2C_FIELD(var_r5, void **, 0xC);
-                goto loop_20;
-            }
-        }
-    }
-}

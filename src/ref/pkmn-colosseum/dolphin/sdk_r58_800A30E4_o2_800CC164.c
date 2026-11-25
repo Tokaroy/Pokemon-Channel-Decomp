@@ -1,0 +1,13 @@
+/* From https://github.com/dougchansan/pkmn-colosseum, src/dolphin/sdk_r58_800A30E4_o2.c (MIT, see THIRD_PARTY.md). Names are mapped to this project's symbols. */
+/* end of name map */
+/* Score instrumentation only; not evidence of a retail TU boundary. */
+#define SDK_MTX_IDENTITY_COPY_EXCLUDE
+#define SDK_PSMTXROTRAD_EXCLUDE
+#define SDK_PSMTXROTAXIS_INTERNAL_EXCLUDE
+#define SDK_PSMTXROTAXISRAD_EXCLUDE
+#define SDK_PSMTXTRANS_EXCLUDE
+#define SDK_PSMTXTRANSAPPLY_EXCLUDE
+#define SDK_PSMTXSCALE_EXCLUDE
+#define SDK_PSMTXSCALEAPPLY_EXCLUDE
+#define SDK_PSMTXQUAT_EXCLUDE
+#include "src/dolphin/sdk_candidate_800A2D38_prefix.c"

@@ -1,10 +1,11 @@
 /* Automatic first draft: m2c output made compilable. Not matching yet. */
 #include "draft.h"
+s32 DVDReadAsyncPrio();
 
-M2C_UNK VIWaitForRetrace();
+void VIWaitForRetrace();
 extern u8 lbl_80350488;
 extern u8 lbl_80350489;
-M2C_UNK OSDisableInterrupts(M2C_UNK *, M2C_UNK, u8 *, s32);
+M2C_UNK OSDisableInterrupts();
 M2C_UNK OSRestoreInterrupts(s32);
 extern M2C_UNK lbl_8015EC80;
 extern u8 lbl_802C0088;
@@ -28,7 +29,7 @@ extern u8 lbl_8034E2F5;
 M2C_UNK fn_800254AC(M2C_UNK *, M2C_UNK *);
 M2C_UNK OSExitThread(M2C_UNK);
 M2C_UNK DVDClose(M2C_UNK *);
-s32 DVDReadPrio(M2C_UNK *, s32, s32, M2C_UNK, M2C_UNK);
+s32 DVDReadPrio();
 M2C_UNK strcat();
 M2C_UNK strcpy();
 extern s32 *lbl_801DB948;
@@ -37,8 +38,8 @@ extern s8 lbl_80350494;
 extern M2C_UNK lbl_802C0148;
 extern s32 lbl_8035047C;
 extern u8 lbl_80350481;
-M2C_UNK fn_80126348(s32, u8, M2C_UNK, s32, s32);
-M2C_UNK fn_80126674();
+M2C_UNK sndPushGroup(s32, u8, M2C_UNK, s32, s32);
+M2C_UNK sndPopGroup();
 extern M2C_UNK lbl_801DB954;
 extern M2C_UNK lbl_801DB964;
 extern M2C_UNK lbl_802BFD70;
@@ -48,11 +49,11 @@ extern s32 lbl_80350474;
 extern s32 lbl_80350478;
 extern s32 lbl_80350490;
 extern M2C_UNK lbl_8015EB50;
-s32 fn_80119B38(M2C_UNK, M2C_UNK, M2C_UNK);
+s32 sndFXStartEx();
 M2C_UNK sndFXKeyOff();
-s32 fn_80119BBC();
-u8 fn_80119A38(M2C_UNK, s32);
-u8 fn_80119A98(M2C_UNK, s32);
+s32 sndFXCheck();
+u8 fn_80119A38();
+u8 fn_80119A98();
 
 void fn_80014C98(void);
 s32 StackSfxGroup(s32 arg0);
@@ -67,11 +68,11 @@ void fn_80015448(void);
 void fn_800154A8(u8 arg0);
 void fn_80015508(u8 arg0);
 u8 GetMusicVolume(void);
-s32 fn_80015570(s32 arg1, s32 arg2);
+s32 fn_80015570(s32 arg0, u8 arg1, s32 arg2);
 void fn_800155D0(s32 arg0);
 u32 CheckSound(void);
-u8 fn_80015644(s32 arg1);
-u8 PitchBendSound(s32 arg1);
+u8 fn_80015644();
+u8 PitchBendSound(s32 arg0, s32 arg1);
 u8 fn_8001569C(s32 arg0, u8 arg1);
 
 void fn_80014C98(void) {
@@ -93,34 +94,32 @@ loop_3:
 s32 StackSfxGroup(s32 arg0) { return 0; } /* draft: stub */
 
 void fn_80014F18(s32 arg0) {
-    u8 *var_r3;
     s32 temp_r4;
     s32 temp_r4_2;
     s32 var_ctr;
     s32 var_r31;
     s32 var_r5;
+    u8 *var_r3;
     u8 *var_r3_2;
 
     if ((u8) lbl_80350480 == 0) {
-        temp_r4 = *(&lbl_8015EC80 + (arg0 * 4));
+        temp_r4 = *((u8 *)&lbl_8015EC80 + (arg0 * 4));
         if ((temp_r4 != -1) && (temp_r4 != 0x3E) && (temp_r4 != 0x3F) && (temp_r4 != 0x7D) && (temp_r4 != 0x7E) && (temp_r4 != 0x39)) {
             var_r5 = 0;
             var_r3 = &lbl_802C0088;
 loop_11:
             if (var_r5 < (s32) lbl_8035048C) {
                 if ((s32) *var_r3 == temp_r4) {
-                    *(&lbl_802C00C8 + var_r5) = *(&lbl_802C00C8 + var_r5) - 1;
+                    *((u8 *)&lbl_802C00C8 + var_r5) = *((u8 *)&lbl_802C00C8 + var_r5) - 1;
                 } else {
                     var_r3 += 1;
                     var_r5 += 1;
                     goto loop_11;
                 }
             }
-            var_r31 = lbl_8035048C;
-            var_r31 -= 1;
-            /* draft: did not compile: var_r3_2 = &lbl_802C00C8 + var_r31; */
-            var_ctr = 1;
-            var_ctr += var_r31;
+            var_r31 = lbl_8035048C - 1;
+            var_r3_2 = (u8 *)&lbl_802C00C8 + var_r31;
+            var_ctr = var_r31 + 1;
             if (var_r31 >= 0) {
 loop_13:
                 if ((u8) *var_r3_2 == 0) {
@@ -133,7 +132,7 @@ loop_13:
                 }
             }
             if (var_r31 != (s32) (lbl_8035048C - 1)) {
-                OSDisableInterrupts((long *)(0), (long)(0), (unsigned char *)(0), (long)(0));
+                OSDisableInterrupts();
                 temp_r4_2 = var_r31 + 1;
                 lbl_8035048C = temp_r4_2;
                 lbl_80350489 = 1;
@@ -146,7 +145,7 @@ loop_13:
 void fn_80015030(void) { } /* draft: stub */
 
 void fn_8001508C(M2C_UNK arg_sp0) {
-    s32 sp3C;
+    u8 sp3C;
     M2C_UNK sp8;
     s32 **var_r27;
     s32 **var_r28;
@@ -193,11 +192,14 @@ void fn_80015170(s32 arg0) {
 }
 
 s32 fn_800151A0(s32 arg0, s32 arg1) {
+    s32 temp_r5;
+
+    temp_r5 = (arg1 + 0x1F) & 0xFFFFFFE0;
     if ((u8) lbl_80350481 != 0) {
-        DVDReadPrio((long *)(&lbl_802C0148), (long)(lbl_8035047C), (long)(2), (long)(0), (long)(0));
+        DVDReadPrio(&lbl_802C0148, lbl_8035047C, temp_r5, arg0, 2);
     } else {
         lbl_80350494 = 0;
-        DVDReadAsyncPrio(&lbl_802C0148, lbl_8035047C, fn_80015170, 2);
+        DVDReadAsyncPrio(&lbl_802C0148, lbl_8035047C, temp_r5, arg0, (s32) fn_80015170, 2);
 loop_4:
         if ((u8) lbl_80350494 == 0) {
             VIWaitForRetrace();
@@ -208,7 +210,7 @@ loop_4:
 }
 
 void fn_80015228(void) {
-    s32 var_r29;
+    u32 var_r29;
     s32 var_r30;
     u8 *var_r4;
     u8 *var_r5;
@@ -240,7 +242,7 @@ loop_7:
         var_r29 = lbl_80350490 - 1;
 loop_11:
         if (var_r29 >= var_r30) {
-            fn_80126674();
+            sndPopGroup();
             var_r29 -= 1;
             goto loop_11;
         }
@@ -250,7 +252,7 @@ loop_11:
         } else {
             temp_r29 = *(&lbl_802BFD70 + 0x318 + var_r30);
             fn_80126328(fn_800151A0, 0x20000);
-            fn_80126348(lbl_80350474, temp_r29, 0, lbl_80350478, lbl_80350470);
+            sndPushGroup(lbl_80350474, temp_r29, 0, lbl_80350478, lbl_80350470);
             *(&lbl_802BFD70 + 0x398 + var_r30) = temp_r29;
             lbl_80350490 = var_r30 + 1;
             if ((s32) temp_r29 == (s32) *(&lbl_8015EC80 + (lbl_8034E2EC * 4))) {
@@ -315,14 +317,14 @@ void fn_80015448(void) {
 void fn_800154A8(u8 arg0) {
     lbl_8034E2F4 = arg0;
     if ((s32) lbl_8034E2E8 != -1) {
-        fn_80015644((long)(lbl_8034E2E8));
+        fn_80015644(lbl_8034E2E8, (u8) ((arg0 * lbl_8034E2F5) / 127), arg0);
     }
 }
 
 void fn_80015508(u8 arg0) {
     lbl_8034E2F5 = arg0;
     if ((s32) lbl_8034E2E8 != -1) {
-        fn_80015644((long)(lbl_8034E2E8));
+        fn_80015644(lbl_8034E2E8, (u8) ((arg0 * lbl_8034E2F4) / 127), arg0);
     }
 }
 
@@ -330,35 +332,35 @@ u8 GetMusicVolume(void) {
     return lbl_8034E2F4;
 }
 
-s32 fn_80015570(s32 arg1, s32 arg2) {
-    s32 temp_r31;
+s32 fn_80015570(s32 arg0, u8 arg1, s32 arg2) {
+    s32 temp_r3;
 
-    temp_r31 = fn_80119B38(0x7F, 0xFF, 0);
-    fn_80015644(arg1);
-    fn_8001569C(temp_r31, arg2);
-    return temp_r31;
+    temp_r3 = sndFXStartEx(arg0, 0x7F, 0xFF, 0);
+    fn_80015644(temp_r3, (s32) arg1);
+    fn_8001569C(temp_r3, (u8) arg2);
+    return temp_r3;
 }
 
 void fn_800155D0(s32 arg0) {
     if ((u32) (arg0 + 0x10000) != -1U) {
         sndFXKeyOff();
-        fn_80015644((long)(arg0));
+        fn_80015644(arg0, 0);
     }
 }
 
 u32 CheckSound(void) {
     s32 temp_r3;
 
-    temp_r3 = fn_80119BBC();
+    temp_r3 = sndFXCheck();
     return (u32) ((-1 - temp_r3) | (temp_r3 + 1)) >> 0x1FU;
 }
 
-u8 fn_80015644(s32 arg1) {
-    return fn_80119A38(7, arg1);
+u8 fn_80015644(s32 arg0, s32 arg1) {
+    return fn_80119A38(arg0, 7, arg1);
 }
 
-u8 PitchBendSound(s32 arg1) {
-    return fn_80119A98(0x80, arg1);
+u8 PitchBendSound(s32 arg0, s32 arg1) {
+    return fn_80119A98(arg0, 0x80, arg1);
 }
 
 #pragma push

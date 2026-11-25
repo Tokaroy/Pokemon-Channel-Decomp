@@ -165,7 +165,7 @@ s32 PadGetButton(s32 arg0) {
     s32 var_r31;
 
     var_r31 = fn_8007B4A0();
-    if ((s32) *(&lbl_80223DF0 + (arg0 * 4)) >= 0) {
+    if ((s32) *((u8 *)&lbl_80223DF0 + (arg0 * 4)) >= 0) {
         var_r31 += fn_8007B4A0();
     }
     return var_r31;
@@ -175,7 +175,7 @@ s32 PadGetTrigger(s32 arg0) {
     s32 var_r31;
 
     var_r31 = fn_8007B51C();
-    if ((s32) *(&lbl_80223DF0 + (arg0 * 4)) >= 0) {
+    if ((s32) *((u8 *)&lbl_80223DF0 + (arg0 * 4)) >= 0) {
         var_r31 += fn_8007B51C();
     }
     return var_r31;
@@ -185,7 +185,7 @@ s32 PadGetRepeat(s32 arg0) {
     s32 var_r31;
 
     var_r31 = fn_8007B5B0();
-    if ((s32) *(&lbl_80223DF0 + (arg0 * 4)) >= 0) {
+    if ((s32) *((u8 *)&lbl_80223DF0 + (arg0 * 4)) >= 0) {
         var_r31 += fn_8007B5B0();
     }
     return var_r31;
@@ -195,7 +195,7 @@ s32 PadGetRelease(s32 arg0) {
     s32 var_r31;
 
     var_r31 = fn_8007B608();
-    if ((s32) *(&lbl_80223DF0 + (arg0 * 4)) >= 0) {
+    if ((s32) *((u8 *)&lbl_80223DF0 + (arg0 * 4)) >= 0) {
         var_r31 += fn_8007B608();
     }
     return var_r31;
@@ -206,7 +206,7 @@ f32 PadGetNormalAnalogA(s32 arg0) {
     f32 var_f31;
     s32 temp_r31;
 
-    var_f31 = fn_8007B69C((long)(0));
+    var_f31 = fn_8007B69C(arg0);
     temp_r31 = *(&lbl_80223DF0 + (arg0 * 4));
     if (temp_r31 >= 0) {
         if (var_f31 > fn_8007B69C(temp_r31)) {
@@ -224,7 +224,7 @@ f32 PadGetNormalAnalogB(s32 arg0) {
     f32 var_f31;
     s32 temp_r31;
 
-    var_f31 = fn_8007B6F4((long)(0));
+    var_f31 = fn_8007B6F4(arg0);
     temp_r31 = *(&lbl_80223DF0 + (arg0 * 4));
     if (temp_r31 >= 0) {
         if (var_f31 > fn_8007B6F4(temp_r31)) {
@@ -242,7 +242,7 @@ f32 PadGetNormalAnalogL(s32 arg0) {
     f32 var_f31;
     s32 temp_r31;
 
-    var_f31 = fn_8007B74C((long)(0));
+    var_f31 = fn_8007B74C(arg0);
     temp_r31 = *(&lbl_80223DF0 + (arg0 * 4));
     if (temp_r31 >= 0) {
         if (var_f31 > fn_8007B74C(temp_r31)) {
@@ -297,10 +297,12 @@ f32 PadGetNormalStickY(s32 arg0) {
 #pragma dont_inline on
 f32 PadGetNormalSubStickX(s32 arg0) {
     f32 var_f31;
+    s32 temp_r3;
 
-    var_f31 = fn_8007B90C((unsigned char)(0));
-    if ((s32) *(&lbl_80223DF0 + (arg0 * 4)) >= 0) {
-        var_f31 += fn_8007B90C((unsigned char)(0));
+    var_f31 = fn_8007B90C((u8) arg0);
+    temp_r3 = *((u8 *)&lbl_80223DF0 + (arg0 * 4));
+    if (temp_r3 >= 0) {
+        var_f31 += fn_8007B90C((u8) temp_r3);
     }
     return var_f31;
 }

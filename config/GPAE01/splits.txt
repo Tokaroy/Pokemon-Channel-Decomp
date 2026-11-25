@@ -194,7 +194,31 @@ game/t80062BA8.c:
 	.text       start:0x80062BA8 end:0x80063040
 
 game/t80063040.c:
-	.text       start:0x80063040 end:0x80063ED0
+	.text       start:0x80063040 end:0x80063238
+
+ref/pkmn-colosseum/musyx/runtime/hardware_80063238.c:
+	.text       start:0x80063238 end:0x8006325C
+
+game/t8006325C.c:
+	.text       start:0x8006325C end:0x80063408
+
+ref/pkmn-colosseum/musyx/runtime/hardware_80063408.c:
+	.text       start:0x80063408 end:0x8006342C
+
+game/t8006342C.c:
+	.text       start:0x8006342C end:0x80063948
+
+ref/pkmn-colosseum/musyx/runtime/hardware_80063948.c:
+	.text       start:0x80063948 end:0x8006396C
+
+game/t8006396C.c:
+	.text       start:0x8006396C end:0x80063A1C
+
+ref/pkmn-colosseum/musyx/runtime/hardware_80063A1C.c:
+	.text       start:0x80063A1C end:0x80063A40
+
+game/t80063A40.c:
+	.text       start:0x80063A40 end:0x80063ED0
 
 game/t80063ED0.c:
 	.text       start:0x80063ED0 end:0x80065D98
@@ -353,250 +377,1222 @@ game/t800A67E4.c:
 	.text       start:0x800A67E4 end:0x800A8608
 
 game/t800A8608.c:
-	.text       start:0x800A8608 end:0x800A958C
+	.text       start:0x800A8608 end:0x800A8E64
+
+ref/pkmn-colosseum/game/gs_range_80101910_800A8E64.c:
+	.text       start:0x800A8E64 end:0x800A8E88
+
+game/t800A8E88.c:
+	.text       start:0x800A8E88 end:0x800A958C
 
 game/t800A958C.c:
 	.text       start:0x800A958C end:0x800AAE38
 
 game/t800AAE38.c:
-	.text       start:0x800AAE38 end:0x800ABBE4
+	.text       start:0x800AAE38 end:0x800AB91C
+
+ref/ac-decomp/static/dolphin/os/OSAlloc_800AB91C.c:
+	.text       start:0x800AB91C end:0x800ABA1C
+
+game/t800ABA1C.c:
+	.text       start:0x800ABA1C end:0x800ABBE4
 
 game/t800ABBE4.c:
-	.text       start:0x800ABBE4 end:0x800AD97C
+	.text       start:0x800ABBE4 end:0x800ABC64
+
+ref/ttyd/dolsdk2004/src/os/OSAlloc_800ABC64.c:
+	.text       start:0x800ABC64 end:0x800ABFD4
+
+game/t800ABFD4.c:
+	.text       start:0x800ABFD4 end:0x800AD97C
 
 game/t800AD97C.c:
-	.text       start:0x800AD97C end:0x800AF904
+	.text       start:0x800AD97C end:0x800AEF24
 
-game/t800AF904.c:
-	.text       start:0x800AF904 end:0x800B1898
+ref/afe-decomp/static/JSystem/JUtility/EXIBios_800AEF24.c:
+	.text       start:0x800AEF24 end:0x800B09DC
+
+game/t800B09DC.c:
+	.text       start:0x800B09DC end:0x800B1898
 
 game/t800B1898.c:
-	.text       start:0x800B1898 end:0x800B33A4
+	.text       start:0x800B1898 end:0x800B2F6C
+
+ref/afe-decomp/static/JSystem/JUtility/exidrv_800B2F6C.c:
+	.text       start:0x800B2F6C end:0x800B2F7C
+
+game/t800B2F7C.c:
+	.text       start:0x800B2F7C end:0x800B33A4
 
 game/t800B33A4.c:
 	.text       start:0x800B33A4 end:0x800B4E20
 
 game/t800B4E20.c:
-	.text       start:0x800B4E20 end:0x800B6DA0
+	.text       start:0x800B4E20 end:0x800B6648
 
-game/t800B6DA0.c:
-	.text       start:0x800B6DA0 end:0x800B8D3C
+ref/afe-decomp/static/JSystem/JUtility/fs_cardrst_800B6648.c:
+	.text       start:0x800B6648 end:0x800B6670
+
+ref/afe-decomp/static/JSystem/JUtility/fs_cldr_800B6670.c:
+	.text       start:0x800B6670 end:0x800B67B8
+
+game/t800B67B8.c:
+	.text       start:0x800B67B8 end:0x800B6D20
+
+ref/afe-decomp/static/JSystem/JUtility/fs_drv_800B6D20.c:
+	.text       start:0x800B6D20 end:0x800B6EB0
+
+ref/xd-decomp/dolphin/src/ai/ai_800B6EB0.c:
+	.text       start:0x800B6EB0 end:0x800B6ED0
+
+game/t800B6ED0.c:
+	.text       start:0x800B6ED0 end:0x800B8D3C
 
 game/t800B8D3C.c:
-	.text       start:0x800B8D3C end:0x800BACB0
+	.text       start:0x800B8D3C end:0x800B98E8
 
-game/t800BACB0.c:
-	.text       start:0x800BACB0 end:0x800BCC1C
+ref/afe-decomp/static/JSystem/JUtility/fs_mount_800B98E8.c:
+	.text       start:0x800B98E8 end:0x800BB400
+
+game/t800BB400.c:
+	.text       start:0x800BB400 end:0x800BB888
+
+ref/afe-decomp/static/JSystem/JUtility/fs_open_800BB888.c:
+	.text       start:0x800BB888 end:0x800BCB74
+
+game/t800BCB74.c:
+	.text       start:0x800BCB74 end:0x800BCC1C
 
 game/t800BCC1C.c:
-	.text       start:0x800BCC1C end:0x800BEAE0
+	.text       start:0x800BCC1C end:0x800BD304
 
-game/t800BEAE0.c:
-	.text       start:0x800BEAE0 end:0x800C09F8
+ref/afe-decomp/static/JSystem/JUtility/fs_read_800BD304.c:
+	.text       start:0x800BD304 end:0x800BD42C
 
-game/t800C09F8.c:
-	.text       start:0x800C09F8 end:0x800C28E4
+ref/afe-decomp/static/JSystem/JUtility/fs_seek_800BD42C.c:
+	.text       start:0x800BD42C end:0x800BD6B4
 
-game/t800C28E4.c:
-	.text       start:0x800C28E4 end:0x800C3840
+ref/afe-decomp/static/JSystem/JUtility/fs_subd_800BD6B4.c:
+	.text       start:0x800BD6B4 end:0x800C1FC4
 
-game/t800C3840.c:
-	.text       start:0x800C3840 end:0x800C4B3C
+ref/afe-decomp/static/JSystem/JUtility/fs_sync_800C1FC4.c:
+	.text       start:0x800C1FC4 end:0x800C2104
 
-game/t800C4B3C.c:
-	.text       start:0x800C4B3C end:0x800C61A8
+game/t800C2104.c:
+	.text       start:0x800C2104 end:0x800C2788
+
+ref/afe-decomp/static/JSystem/JUtility/fs_write_800C2788.c:
+	.text       start:0x800C2788 end:0x800C3430
+
+ref/afe-decomp/static/JSystem/JUtility/time_800C3430.c:
+	.text       start:0x800C3430 end:0x800C34B4
+
+ref/xd-decomp/dolphin/src/base/PPCArch_800C34B4.c:
+	.text       start:0x800C34B4 end:0x800C35C8
+
+ref/FFCC-Decomp/os/OS_800C35C8.c:
+	.text       start:0x800C35C8 end:0x800C3EF8
+
+game/t800C3EF8.c:
+	.text       start:0x800C3EF8 end:0x800C4074
+
+ref/ac-decomp/static/dolphin/os/OS_800C4074.c:
+	.text       start:0x800C4074 end:0x800C4088
+
+game/t800C4088.c:
+	.text       start:0x800C4088 end:0x800C47B0
+
+ref/xd-decomp/dolphin/src/os/OSAudioSystem_800C47B0.c:
+	.text       start:0x800C47B0 end:0x800C4A44
+
+ref/mssb-dtk/Dolphin/os/OSCache_800C4A44.c:
+	.text       start:0x800C4A44 end:0x800C4D08
+
+game/t800C4D08.c:
+	.text       start:0x800C4D08 end:0x800C4E60
+
+ref/xd-decomp/dolphin/src/os/OSCache_800C4E60.c:
+	.text       start:0x800C4E60 end:0x800C4E74
+
+ref/ac-decomp/static/dolphin/os/OSCache_800C4E74.c:
+	.text       start:0x800C4E74 end:0x800C5160
+
+ref/xd-decomp/dolphin/src/os/OSContext_800C5160.c:
+	.text       start:0x800C5160 end:0x800C5AFC
+
+ref/xd-decomp/dolphin/src/os/OSError_800C5AFC.c:
+	.text       start:0x800C5AFC end:0x800C61A8
 
 game/t800C61A8.c:
-	.text       start:0x800C61A8 end:0x800C772C
+	.text       start:0x800C61A8 end:0x800C6684
 
-game/t800C772C.c:
-	.text       start:0x800C772C end:0x800C8B6C
+ref/xd-decomp/dolphin/src/os/OSInterrupt_800C6684.c:
+	.text       start:0x800C6684 end:0x800C66EC
 
-game/t800C8B6C.c:
-	.text       start:0x800C8B6C end:0x800CAB64
+game/t800C66EC.c:
+	.text       start:0x800C66EC end:0x800C6700
 
-game/t800CAB64.c:
-	.text       start:0x800CAB64 end:0x800CC164
+ref/xd-decomp/dolphin/src/os/OSInterrupt_800C6700.c:
+	.text       start:0x800C6700 end:0x800C6EF0
 
-game/t800CC164.c:
-	.text       start:0x800CC164 end:0x800CD4D8
+ref/ac-decomp/static/dolphin/os/OSLink_800C6EF0.c:
+	.text       start:0x800C6EF0 end:0x800C6F08
+
+ref/ac-decomp/static/dolphin/os/OSMessage_800C6F08.c:
+	.text       start:0x800C6F08 end:0x800C6F68
+
+ref/xd-decomp/dolphin/src/os/OSMemory_800C6F68.c:
+	.text       start:0x800C6F68 end:0x800C724C
+
+ref/xd-decomp/dolphin/src/os/OSMutex_800C724C.c:
+	.text       start:0x800C724C end:0x800C72BC
+
+ref/bfbb/dolphin/src/os/OSReboot_800C72BC.c:
+	.text       start:0x800C72BC end:0x800C72CC
+
+game/t800C72CC.c:
+	.text       start:0x800C72CC end:0x800C72D8
+
+ref/bfbb/dolphin/src/os/OSReboot_800C72D8.c:
+	.text       start:0x800C72D8 end:0x800C7618
+
+game/t800C7618.c:
+	.text       start:0x800C7618 end:0x800C7638
+
+ref/ac-decomp/static/dolphin/os/OSReset_800C7638.c:
+	.text       start:0x800C7638 end:0x800C7A2C
+
+ref/ac-decomp/static/dolphin/os/OSResetSW_800C7A2C.c:
+	.text       start:0x800C7A2C end:0x800C7DD8
+
+ref/pikmin/os/OSRtc_800C7DD8.c:
+	.text       start:0x800C7DD8 end:0x800C848C
+
+game/t800C848C.c:
+	.text       start:0x800C848C end:0x800C849C
+
+ref/pikmin/os/OSRtc_800C849C.c:
+	.text       start:0x800C849C end:0x800C8760
+
+ref/tssm/dolphin/src/os/OSSemaphore_800C8760.c:
+	.text       start:0x800C8760 end:0x800C8888
+
+ref/pkmn-colosseum/dolphin/sdk_range_800A0D00_800C8888.c:
+	.text       start:0x800C8888 end:0x800C890C
+
+game/t800C890C.c:
+	.text       start:0x800C890C end:0x800C8910
+
+ref/xd-decomp/dolphin/src/os/OSThread_800C8910.c:
+	.text       start:0x800C8910 end:0x800C9C1C
+
+ref/xd-decomp/dolphin/src/os/OSTime_800C9C1C.c:
+	.text       start:0x800C9C1C end:0x800CA040
+
+game/t800CA040.c:
+	.text       start:0x800CA040 end:0x800CA0B8
+
+ref/xd-decomp/dolphin/src/ai/ai_800CA0B8.c:
+	.text       start:0x800CA0B8 end:0x800CA0D8
+
+game/t800CA0D8.c:
+	.text       start:0x800CA0D8 end:0x800CA364
+
+ref/xd-decomp/dolphin/src/si/SIBios_800CA364.c:
+	.text       start:0x800CA364 end:0x800CBBC4
+
+ref/pikmin/si/SISamplingRate_800CBBC4.c:
+	.text       start:0x800CBBC4 end:0x800CBCA8
+
+game/t800CBCA8.c:
+	.text       start:0x800CBCA8 end:0x800CBD68
+
+ref/pkmn-colosseum/trk/trk_range_800C4470_800CBD68.c:
+	.text       start:0x800CBD68 end:0x800CBDB8
+
+game/t800CBDB8.c:
+	.text       start:0x800CBDB8 end:0x800CBDE4
+
+ref/dolsdk2001/mtx/mtx_800CBDE4.c:
+	.text       start:0x800CBDE4 end:0x800CC164
+
+ref/pkmn-colosseum/dolphin/sdk_r58_800A30E4_o2_800CC164.c:
+	.text       start:0x800CC164 end:0x800CC214
+
+ref/pkmn-colosseum/dolphin/sdk_r59_800A3194_prefix_800CC214.c:
+	.text       start:0x800CC214 end:0x800CC334
+
+game/t800CC334.c:
+	.text       start:0x800CC334 end:0x800CC368
+
+ref/xd-decomp/dolphin/src/mtx/mtx_800CC368.c:
+	.text       start:0x800CC368 end:0x800CC60C
+
+ref/xd-decomp/dolphin/src/mtx/mtxvec_800CC60C.c:
+	.text       start:0x800CC60C end:0x800CC6B4
+
+ref/xd-decomp/dolphin/src/mtx/mtx44_800CC6B4.c:
+	.text       start:0x800CC6B4 end:0x800CC8B8
+
+ref/xd-decomp/dolphin/src/mtx/vec_800CC8B8.c:
+	.text       start:0x800CC8B8 end:0x800CCA40
+
+game/t800CCA40.c:
+	.text       start:0x800CCA40 end:0x800CCA94
+
+ref/xd-decomp/dolphin/src/mtx/quat_800CCA94.c:
+	.text       start:0x800CCA94 end:0x800CCC08
+
+ref/xd-decomp/dolphin/src/dvd/dvdlow_800CCC08.c:
+	.text       start:0x800CCC08 end:0x800CCF28
+
+game/t800CCF28.c:
+	.text       start:0x800CCF28 end:0x800CCFAC
+
+ref/xd-decomp/dolphin/src/dvd/dvdlow_800CCFAC.c:
+	.text       start:0x800CCFAC end:0x800CD4D8
 
 game/t800CD4D8.c:
-	.text       start:0x800CD4D8 end:0x800CE964
+	.text       start:0x800CD4D8 end:0x800CD504
+
+ref/xd-decomp/dolphin/src/dvd/dvdlow_800CD504.c:
+	.text       start:0x800CD504 end:0x800CD9D8
+
+game/t800CD9D8.c:
+	.text       start:0x800CD9D8 end:0x800CDA80
+
+ref/xd-decomp/dolphin/src/dvd/dvdfs_800CDA80.c:
+	.text       start:0x800CDA80 end:0x800CE300
+
+game/t800CE300.c:
+	.text       start:0x800CE300 end:0x800CE5C0
+
+ref/xd-decomp/dolphin/src/dvd/dvd_800CE5C0.c:
+	.text       start:0x800CE5C0 end:0x800CE61C
+
+game/t800CE61C.c:
+	.text       start:0x800CE61C end:0x800CE6D0
+
+ref/bfbb/dolphin/src/dvd/dvd_800CE6D0.c:
+	.text       start:0x800CE6D0 end:0x800CE964
 
 game/t800CE964.c:
-	.text       start:0x800CE964 end:0x800D0734
+	.text       start:0x800CE964 end:0x800CF0CC
+
+ref/bfbb/dolphin/src/dvd/dvd_800CF0CC.c:
+	.text       start:0x800CF0CC end:0x800CF1DC
+
+game/t800CF1DC.c:
+	.text       start:0x800CF1DC end:0x800D0734
 
 game/t800D0734.c:
-	.text       start:0x800D0734 end:0x800D1FE8
+	.text       start:0x800D0734 end:0x800D0804
 
-game/t800D1FE8.c:
-	.text       start:0x800D1FE8 end:0x800D3F8C
+ref/xd-decomp/dolphin/src/dvd/dvd_800D0804.c:
+	.text       start:0x800D0804 end:0x800D0A20
 
-game/t800D3F8C.c:
-	.text       start:0x800D3F8C end:0x800D51A0
+ref/xd-decomp/dolphin/src/dvd/dvdqueue_800D0A20.c:
+	.text       start:0x800D0A20 end:0x800D0C18
 
-game/t800D51A0.c:
-	.text       start:0x800D51A0 end:0x800D6F28
+ref/xd-decomp/dolphin/src/dvd/dvderror_800D0C18.c:
+	.text       start:0x800D0C18 end:0x800D0DB0
+
+ref/pkmn-colosseum/dolphin/vi/VI_exact_800A8178_800D0DB0.c:
+	.text       start:0x800D0DB0 end:0x800D0ED8
+
+ref/xd-decomp/dolphin/src/dvd/fstload_800D0ED8.c:
+	.text       start:0x800D0ED8 end:0x800D1118
+
+game/t800D1118.c:
+	.text       start:0x800D1118 end:0x800D13D0
+
+ref/FFCC-Decomp/vi/vi_800D13D0.c:
+	.text       start:0x800D13D0 end:0x800D1B74
+
+game/t800D1B74.c:
+	.text       start:0x800D1B74 end:0x800D1FE8
+
+ref/pkmn-colosseum/dolphin/vi/vi_800D1FE8.c:
+	.text       start:0x800D1FE8 end:0x800D2810
+
+game/t800D2810.c:
+	.text       start:0x800D2810 end:0x800D2940
+
+ref/xd-decomp/dolphin/src/vi/vi_800D2940.c:
+	.text       start:0x800D2940 end:0x800D2A28
+
+game/t800D2A28.c:
+	.text       start:0x800D2A28 end:0x800D2A30
+
+ref/pkmn-colosseum/dolphin/vi/vi_800D2A30.c:
+	.text       start:0x800D2A30 end:0x800D2C7C
+
+ref/xd-decomp/dolphin/src/pad/Pad_800D2C7C.c:
+	.text       start:0x800D2C7C end:0x800D2E20
+
+game/t800D2E20.c:
+	.text       start:0x800D2E20 end:0x800D3CA4
+
+ref/xd-decomp/dolphin/src/pad/Pad_800D3CA4.c:
+	.text       start:0x800D3CA4 end:0x800D4384
+
+game/t800D4384.c:
+	.text       start:0x800D4384 end:0x800D4518
+
+ref/ac-decomp/static/dolphin/pad/Pad_800D4518.c:
+	.text       start:0x800D4518 end:0x800D4648
+
+game/t800D4648.c:
+	.text       start:0x800D4648 end:0x800D468C
+
+ref/xd-decomp/dolphin/src/ai/ai_800D468C.c:
+	.text       start:0x800D468C end:0x800D4A44
+
+game/t800D4A44.c:
+	.text       start:0x800D4A44 end:0x800D4BB0
+
+ref/xd-decomp/dolphin/src/ai/ai_800D4BB0.c:
+	.text       start:0x800D4BB0 end:0x800D4F14
+
+game/t800D4F14.c:
+	.text       start:0x800D4F14 end:0x800D4F58
+
+ref/xd-decomp/dolphin/src/ar/ar_800D4F58.c:
+	.text       start:0x800D4F58 end:0x800D5048
+
+game/t800D5048.c:
+	.text       start:0x800D5048 end:0x800D5128
+
+ref/xd-decomp/dolphin/src/ar/ar_800D5128.c:
+	.text       start:0x800D5128 end:0x800D6994
+
+game/t800D6994.c:
+	.text       start:0x800D6994 end:0x800D6D58
+
+ref/pkmn-colosseum/dolphin/ar_dsp_exact_800AE3F0_800D6D58.c:
+	.text       start:0x800D6D58 end:0x800D6F28
 
 game/t800D6F28.c:
-	.text       start:0x800D6F28 end:0x800D8C80
+	.text       start:0x800D6F28 end:0x800D734C
 
-game/t800D8C80.c:
-	.text       start:0x800D8C80 end:0x800DAAA8
+ref/xd-decomp/dolphin/src/dsp/dsp_task_800D734C.c:
+	.text       start:0x800D734C end:0x800D7678
 
-game/t800DAAA8.c:
-	.text       start:0x800DAAA8 end:0x800DCA2C
+game/t800D7678.c:
+	.text       start:0x800D7678 end:0x800D77B0
 
-game/t800DCA2C.c:
-	.text       start:0x800DCA2C end:0x800DE8CC
+ref/xd-decomp/dolphin/src/card/CARDBios_800D77B0.c:
+	.text       start:0x800D77B0 end:0x800D7E00
+
+ref/pkmn-colosseum/dolphin/sdk_range_800AF8A0_800D7E00.c:
+	.text       start:0x800D7E00 end:0x800D86CC
+
+game/t800D86CC.c:
+	.text       start:0x800D86CC end:0x800D86D4
+
+ref/xd-decomp/dolphin/src/card/CARDBios_800D86D4.c:
+	.text       start:0x800D86D4 end:0x800D8B14
+
+ref/xd-decomp/dolphin/src/card/CARDUnlock_800D8B14.c:
+	.text       start:0x800D8B14 end:0x800D8DC4
+
+game/t800D8DC4.c:
+	.text       start:0x800D8DC4 end:0x800D8E88
+
+ref/xd-decomp/dolphin/src/card/CARDUnlock_800D8E88.c:
+	.text       start:0x800D8E88 end:0x800D9D74
+
+ref/pikmin/card/CARDRdwr_800D9D74.c:
+	.text       start:0x800D9D74 end:0x800D9EB4
+
+game/t800D9EB4.c:
+	.text       start:0x800D9EB4 end:0x800DA00C
+
+ref/xd-decomp/dolphin/src/card/CARDBlock_800DA00C.c:
+	.text       start:0x800DA00C end:0x800DA0E8
+
+game/t800DA0E8.c:
+	.text       start:0x800DA0E8 end:0x800DA1B0
+
+ref/pikmin/card/CARDBlock_800DA1B0.c:
+	.text       start:0x800DA1B0 end:0x800DA410
+
+ref/xd-decomp/dolphin/src/card/CARDDir_800DA410.c:
+	.text       start:0x800DA410 end:0x800DA4E8
+
+game/t800DA4E8.c:
+	.text       start:0x800DA4E8 end:0x800DA5B0
+
+ref/pikmin/card/CARDDir_800DA5B0.c:
+	.text       start:0x800DA5B0 end:0x800DA674
+
+ref/xd-decomp/dolphin/src/card/CARDCheck_800DA674.c:
+	.text       start:0x800DA674 end:0x800DB604
+
+ref/xd-decomp/dolphin/src/card/CARDMount_800DB604.c:
+	.text       start:0x800DB604 end:0x800DB84C
+
+game/t800DB84C.c:
+	.text       start:0x800DB84C end:0x800DBC5C
+
+ref/xd-decomp/dolphin/src/card/CARDMount_800DBC5C.c:
+	.text       start:0x800DBC5C end:0x800DBF34
+
+game/t800DBF34.c:
+	.text       start:0x800DBF34 end:0x800DBF7C
+
+ref/pikmin/card/CARDMount_800DBF7C.c:
+	.text       start:0x800DBF7C end:0x800DC0C4
+
+ref/xd-decomp/dolphin/src/card/CARDFormat_800DC0C4.c:
+	.text       start:0x800DC0C4 end:0x800DC8FC
+
+ref/ac-decomp/static/dolphin/card/CARDOpen_800DC8FC.c:
+	.text       start:0x800DC8FC end:0x800DCEB0
+
+ref/xd-decomp/dolphin/src/card/CARDCreate_800DCEB0.c:
+	.text       start:0x800DCEB0 end:0x800DD200
+
+ref/xd-decomp/dolphin/src/card/CARDRead_800DD200.c:
+	.text       start:0x800DD200 end:0x800DD530
+
+game/t800DD530.c:
+	.text       start:0x800DD530 end:0x800DD6C0
+
+ref/xd-decomp/dolphin/src/card/CARDWrite_800DD6C0.c:
+	.text       start:0x800DD6C0 end:0x800DD9F4
+
+game/t800DD9F4.c:
+	.text       start:0x800DD9F4 end:0x800DDA3C
+
+ref/xd-decomp/dolphin/src/card/CARDDelete_800DDA3C.c:
+	.text       start:0x800DDA3C end:0x800DDBF0
+
+game/t800DDBF0.c:
+	.text       start:0x800DDBF0 end:0x800DDC38
+
+ref/ac-decomp/static/dolphin/card/CARDStat_800DDC38.c:
+	.text       start:0x800DDC38 end:0x800DE118
+
+ref/ac-decomp/static/dolphin/card/CARDRename_800DE118.c:
+	.text       start:0x800DE118 end:0x800DE314
+
+ref/ac-decomp/static/dolphin/card/CARDStatEx_800DE314.c:
+	.text       start:0x800DE314 end:0x800DE66C
+
+ref/ac-decomp/static/dolphin/card/CARDNet_800DE66C.c:
+	.text       start:0x800DE66C end:0x800DE82C
+
+game/t800DE82C.c:
+	.text       start:0x800DE82C end:0x800DE8CC
 
 game/t800DE8CC.c:
-	.text       start:0x800DE8CC end:0x800E083C
+	.text       start:0x800DE8CC end:0x800DEA5C
 
-game/t800E083C.c:
-	.text       start:0x800E083C end:0x800E1CC0
+ref/pkmn-colosseum/dolphin/sdk_candidate_800B5C5C_800DEA5C.c:
+	.text       start:0x800DEA5C end:0x800DFBB0
+
+game/t800DFBB0.c:
+	.text       start:0x800DFBB0 end:0x800DFCE4
+
+ref/xd-decomp/dolphin/src/gx/GXFifo_800DFCE4.c:
+	.text       start:0x800DFCE4 end:0x800DFDCC
+
+game/t800DFDCC.c:
+	.text       start:0x800DFDCC end:0x800E01E4
+
+ref/ac-decomp/static/dolphin/gx/GXAttr_800E01E4.c:
+	.text       start:0x800E01E4 end:0x800E068C
+
+game/t800E068C.c:
+	.text       start:0x800E068C end:0x800E06E0
+
+ref/FFCC-Decomp/gx/GXAttr_800E06E0.c:
+	.text       start:0x800E06E0 end:0x800E0F0C
+
+game/t800E0F0C.c:
+	.text       start:0x800E0F0C end:0x800E1034
+
+ref/ac-decomp/static/dolphin/gx/GXAttr_800E1034.c:
+	.text       start:0x800E1034 end:0x800E1314
+
+ref/pkmn-colosseum/dolphin/gx/GX_exact_800B884C_800E1314.c:
+	.text       start:0x800E1314 end:0x800E15B0
+
+game/t800E15B0.c:
+	.text       start:0x800E15B0 end:0x800E15FC
+
+ref/xd-decomp/dolphin/src/gx/GXMisc_800E15FC.c:
+	.text       start:0x800E15FC end:0x800E167C
+
+game/t800E167C.c:
+	.text       start:0x800E167C end:0x800E16E4
+
+ref/FFCC-Decomp/gx/GXMisc_800E16E4.c:
+	.text       start:0x800E16E4 end:0x800E176C
+
+game/t800E176C.c:
+	.text       start:0x800E176C end:0x800E179C
+
+ref/FFCC-Decomp/gx/GXMisc_800E179C.c:
+	.text       start:0x800E179C end:0x800E1804
+
+game/t800E1804.c:
+	.text       start:0x800E1804 end:0x800E1AB8
+
+ref/pkmn-colosseum/dolphin/sdk_exact_800B8E98_800E1AB8.c:
+	.text       start:0x800E1AB8 end:0x800E1C30
+
+game/t800E1C30.c:
+	.text       start:0x800E1C30 end:0x800E1CC0
 
 game/t800E1CC0.c:
-	.text       start:0x800E1CC0 end:0x800E3294
+	.text       start:0x800E1CC0 end:0x800E1DC8
 
-game/t800E3294.c:
-	.text       start:0x800E3294 end:0x800E4748
+ref/pkmn-colosseum/dolphin/sdk_range_800B9578_800E1DC8.c:
+	.text       start:0x800E1DC8 end:0x800E2078
 
-game/t800E4748.c:
-	.text       start:0x800E4748 end:0x800E58B4
+game/t800E2078.c:
+	.text       start:0x800E2078 end:0x800E20A0
 
-game/t800E58B4.c:
-	.text       start:0x800E58B4 end:0x800E7514
+ref/pkmn-colosseum/dolphin/sdk_range_800B9578_800E20A0.c:
+	.text       start:0x800E20A0 end:0x800E278C
+
+game/t800E278C.c:
+	.text       start:0x800E278C end:0x800E2A08
+
+ref/FFCC-Decomp/gx/GXLight_800E2A08.c:
+	.text       start:0x800E2A08 end:0x800E2CA4
+
+game/t800E2CA4.c:
+	.text       start:0x800E2CA4 end:0x800E2CE8
+
+ref/FFCC-Decomp/gx/GXLight_800E2CE8.c:
+	.text       start:0x800E2CE8 end:0x800E2DB4
+
+ref/FFCC-Decomp/gx/GXTexture_800E2DB4.c:
+	.text       start:0x800E2DB4 end:0x800E38B0
+
+game/t800E38B0.c:
+	.text       start:0x800E38B0 end:0x800E38D8
+
+ref/FFCC-Decomp/gx/GXTexture_800E38D8.c:
+	.text       start:0x800E38D8 end:0x800E3D4C
+
+ref/FFCC-Decomp/gx/GXBump_800E3D4C.c:
+	.text       start:0x800E3D4C end:0x800E4378
+
+game/t800E4378.c:
+	.text       start:0x800E4378 end:0x800E439C
+
+ref/xd-decomp/dolphin/src/gx/GXTev_800E439C.c:
+	.text       start:0x800E439C end:0x800E4580
+
+game/t800E4580.c:
+	.text       start:0x800E4580 end:0x800E45F4
+
+ref/pkmn-colosseum/dolphin/gx/GXTev_800E45F4.c:
+	.text       start:0x800E45F4 end:0x800E4668
+
+game/t800E4668.c:
+	.text       start:0x800E4668 end:0x800E46DC
+
+ref/pkmn-colosseum/dolphin/gx/GXTev_800E46DC.c:
+	.text       start:0x800E46DC end:0x800E4808
+
+game/t800E4808.c:
+	.text       start:0x800E4808 end:0x800E4978
+
+ref/ac-decomp/static/dolphin/gx/GXTev_800E4978.c:
+	.text       start:0x800E4978 end:0x800E4B50
+
+game/t800E4B50.c:
+	.text       start:0x800E4B50 end:0x800E5064
+
+ref/xd-decomp/dolphin/src/gx/GXPixel_800E5064.c:
+	.text       start:0x800E5064 end:0x800E5144
+
+game/t800E5144.c:
+	.text       start:0x800E5144 end:0x800E53F4
+
+ref/FFCC-Decomp/gx/GXTransform_800E53F4.c:
+	.text       start:0x800E53F4 end:0x800E5754
+
+game/t800E5754.c:
+	.text       start:0x800E5754 end:0x800E5858
+
+ref/FFCC-Decomp/gx/GXTransform_800E5858.c:
+	.text       start:0x800E5858 end:0x800E5A30
+
+ref/FFCC-Decomp/gx/GXPerf_800E5A30.c:
+	.text       start:0x800E5A30 end:0x800E6278
+
+game/t800E6278.c:
+	.text       start:0x800E6278 end:0x800E62A0
+
+ref/kar/sysdolphin/dobj_800E62A0.c:
+	.text       start:0x800E62A0 end:0x800E699C
+
+ref/melee/sysdolphin/baselib/tobj_800E699C.c:
+	.text       start:0x800E699C end:0x800E6BC4
+
+game/t800E6BC4.c:
+	.text       start:0x800E6BC4 end:0x800E7514
 
 game/t800E7514.c:
 	.text       start:0x800E7514 end:0x800E94D8
 
 game/t800E94D8.c:
-	.text       start:0x800E94D8 end:0x800EA5F8
+	.text       start:0x800E94D8 end:0x800E96B4
 
-game/t800EA5F8.c:
-	.text       start:0x800EA5F8 end:0x800EC434
+ref/pkmn-colosseum/hsd/tobj_800E96B4.c:
+	.text       start:0x800E96B4 end:0x800E9728
 
-game/t800EC434.c:
-	.text       start:0x800EC434 end:0x800EE298
+game/t800E9728.c:
+	.text       start:0x800E9728 end:0x800E9D64
 
-game/t800EE298.c:
-	.text       start:0x800EE298 end:0x800EF7E4
+ref/melee/sysdolphin/baselib/state_800E9D64.c:
+	.text       start:0x800E9D64 end:0x800EA074
+
+game/t800EA074.c:
+	.text       start:0x800EA074 end:0x800EA5F8
+
+ref/melee/sysdolphin/baselib/tev_800EA5F8.c:
+	.text       start:0x800EA5F8 end:0x800EA9F8
+
+game/t800EA9F8.c:
+	.text       start:0x800EA9F8 end:0x800EAFE8
+
+ref/kar/sysdolphin/mobj_800EAFE8.c:
+	.text       start:0x800EAFE8 end:0x800EC404
+
+game/t800EC404.c:
+	.text       start:0x800EC404 end:0x800EC434
+
+ref/kar/sysdolphin/mobj_800EC434.c:
+	.text       start:0x800EC434 end:0x800EC5F4
+
+game/t800EC5F4.c:
+	.text       start:0x800EC5F4 end:0x800EC99C
+
+ref/melee/sysdolphin/baselib/aobj_800EC99C.c:
+	.text       start:0x800EC99C end:0x800EEF4C
+
+game/t800EEF4C.c:
+	.text       start:0x800EEF4C end:0x800EEF6C
+
+ref/kar/sysdolphin/lobj_800EEF6C.c:
+	.text       start:0x800EEF6C end:0x800EF56C
+
+game/t800EF56C.c:
+	.text       start:0x800EF56C end:0x800EF7E4
 
 game/t800EF7E4.c:
-	.text       start:0x800EF7E4 end:0x800F1768
+	.text       start:0x800EF7E4 end:0x800F05B4
 
-game/t800F1768.c:
-	.text       start:0x800F1768 end:0x800F3550
+ref/melee/sysdolphin/baselib/lobj_800F05B4.c:
+	.text       start:0x800F05B4 end:0x800F0984
+
+game/t800F0984.c:
+	.text       start:0x800F0984 end:0x800F0CF8
+
+ref/melee/sysdolphin/baselib/lobj_800F0CF8.c:
+	.text       start:0x800F0CF8 end:0x800F116C
+
+game/t800F116C.c:
+	.text       start:0x800F116C end:0x800F11F4
+
+ref/melee/sysdolphin/baselib/lobj_800F11F4.c:
+	.text       start:0x800F11F4 end:0x800F1960
+
+game/t800F1960.c:
+	.text       start:0x800F1960 end:0x800F3488
+
+ref/pkmn-colosseum/hsd/cobj_800F3488.c:
+	.text       start:0x800F3488 end:0x800F34BC
+
+game/t800F34BC.c:
+	.text       start:0x800F34BC end:0x800F3520
+
+ref/pkmn-colosseum/hsd/cobj_800F3520.c:
+	.text       start:0x800F3520 end:0x800F3550
 
 game/t800F3550.c:
-	.text       start:0x800F3550 end:0x800F4448
+	.text       start:0x800F3550 end:0x800F39A4
 
-game/t800F4448.c:
-	.text       start:0x800F4448 end:0x800F6400
+ref/pkmn-colosseum/hsd/cobj_800F39A4.c:
+	.text       start:0x800F39A4 end:0x800F39C4
+
+game/t800F39C4.c:
+	.text       start:0x800F39C4 end:0x800F3A54
+
+ref/pkmn-colosseum/hsd/cobj_800F3A54.c:
+	.text       start:0x800F3A54 end:0x800F3A8C
+
+game/t800F3A8C.c:
+	.text       start:0x800F3A8C end:0x800F4228
+
+ref/kar/sysdolphin/fobj_800F4228.c:
+	.text       start:0x800F4228 end:0x800F44E0
+
+game/t800F44E0.c:
+	.text       start:0x800F44E0 end:0x800F5C84
+
+ref/pkmn-colosseum/hsd/fobj_800F5C84.c:
+	.text       start:0x800F5C84 end:0x800F5CF4
+
+game/t800F5CF4.c:
+	.text       start:0x800F5CF4 end:0x800F5FA4
+
+ref/kar/sysdolphin/pobj_800F5FA4.c:
+	.text       start:0x800F5FA4 end:0x800F611C
+
+ref/pkmn-colosseum/hsd/pobj_800F611C.c:
+	.text       start:0x800F611C end:0x800F61C4
+
+game/t800F61C4.c:
+	.text       start:0x800F61C4 end:0x800F6400
 
 game/t800F6400.c:
-	.text       start:0x800F6400 end:0x800F8300
+	.text       start:0x800F6400 end:0x800F6498
 
-game/t800F8300.c:
-	.text       start:0x800F8300 end:0x800F9F94
+ref/pkmn-colosseum/hsd/pobj_800F6498.c:
+	.text       start:0x800F6498 end:0x800F650C
+
+game/t800F650C.c:
+	.text       start:0x800F650C end:0x800F6768
+
+ref/melee/sysdolphin/baselib/pobj_800F6768.c:
+	.text       start:0x800F6768 end:0x800F75AC
+
+game/t800F75AC.c:
+	.text       start:0x800F75AC end:0x800F7D00
+
+ref/melee/sysdolphin/baselib/pobj_800F7D00.c:
+	.text       start:0x800F7D00 end:0x800F89A8
+
+game/t800F89A8.c:
+	.text       start:0x800F89A8 end:0x800F90BC
+
+ref/melee/sysdolphin/baselib/jobj_800F90BC.c:
+	.text       start:0x800F90BC end:0x800F9734
+
+game/t800F9734.c:
+	.text       start:0x800F9734 end:0x800F9A20
+
+ref/melee/sysdolphin/baselib/jobj_800F9A20.c:
+	.text       start:0x800F9A20 end:0x800F9F94
 
 game/t800F9F94.c:
-	.text       start:0x800F9F94 end:0x800FBF24
+	.text       start:0x800F9F94 end:0x800FAD84
 
-game/t800FBF24.c:
-	.text       start:0x800FBF24 end:0x800FDB60
+ref/pkmn-colosseum/hsd/jobj_800FAD84.c:
+	.text       start:0x800FAD84 end:0x800FADC0
 
-game/t800FDB60.c:
-	.text       start:0x800FDB60 end:0x800FFA90
+game/t800FADC0.c:
+	.text       start:0x800FADC0 end:0x800FB6A8
+
+ref/melee/sysdolphin/baselib/jobj_800FB6A8.c:
+	.text       start:0x800FB6A8 end:0x800FBB70
+
+game/t800FBB70.c:
+	.text       start:0x800FBB70 end:0x800FBBE8
+
+ref/melee/sysdolphin/baselib/jobj_800FBBE8.c:
+	.text       start:0x800FBBE8 end:0x800FBFC0
+
+game/t800FBFC0.c:
+	.text       start:0x800FBFC0 end:0x800FC804
+
+ref/melee/sysdolphin/baselib/jobj_800FC804.c:
+	.text       start:0x800FC804 end:0x800FD7C8
+
+game/t800FD7C8.c:
+	.text       start:0x800FD7C8 end:0x800FDAFC
+
+ref/melee/sysdolphin/baselib/jobj_800FDAFC.c:
+	.text       start:0x800FDAFC end:0x800FE0CC
+
+game/t800FE0CC.c:
+	.text       start:0x800FE0CC end:0x800FEC68
+
+ref/melee/sysdolphin/baselib/displayfunc_800FEC68.c:
+	.text       start:0x800FEC68 end:0x800FF334
+
+game/t800FF334.c:
+	.text       start:0x800FF334 end:0x800FF688
+
+ref/melee/sysdolphin/baselib/displayfunc_800FF688.c:
+	.text       start:0x800FF688 end:0x800FF734
+
+game/t800FF734.c:
+	.text       start:0x800FF734 end:0x800FFA90
 
 game/t800FFA90.c:
-	.text       start:0x800FFA90 end:0x801014F8
+	.text       start:0x800FFA90 end:0x801004A8
 
-game/t801014F8.c:
-	.text       start:0x801014F8 end:0x801034BC
+ref/melee/sysdolphin/baselib/video_801004A8.c:
+	.text       start:0x801004A8 end:0x801009BC
+
+game/t801009BC.c:
+	.text       start:0x801009BC end:0x80101470
+
+ref/melee/sysdolphin/baselib/video_80101470.c:
+	.text       start:0x80101470 end:0x80101738
+
+game/t80101738.c:
+	.text       start:0x80101738 end:0x80103060
+
+ref/melee/sysdolphin/baselib/rumble_80103060.c:
+	.text       start:0x80103060 end:0x80103394
+
+game/t80103394.c:
+	.text       start:0x80103394 end:0x801034BC
 
 game/t801034BC.c:
-	.text       start:0x801034BC end:0x80105498
+	.text       start:0x801034BC end:0x80104088
 
-game/t80105498.c:
-	.text       start:0x80105498 end:0x8010748C
+ref/pkmn-colosseum/hsd/spline_80104088.c:
+	.text       start:0x80104088 end:0x801040D0
+
+game/t801040D0.c:
+	.text       start:0x801040D0 end:0x801053E4
+
+ref/pkmn-colosseum/hsd/mtx_801053E4.c:
+	.text       start:0x801053E4 end:0x801054F8
+
+ref/kar/sysdolphin/util_801054F8.c:
+	.text       start:0x801054F8 end:0x80105564
+
+game/t80105564.c:
+	.text       start:0x80105564 end:0x80105C00
+
+ref/kar/sysdolphin/robj_80105C00.c:
+	.text       start:0x80105C00 end:0x80105FB8
+
+game/t80105FB8.c:
+	.text       start:0x80105FB8 end:0x80106754
+
+ref/melee/sysdolphin/baselib/robj_80106754.c:
+	.text       start:0x80106754 end:0x8010695C
+
+game/t8010695C.c:
+	.text       start:0x8010695C end:0x80106DE0
+
+ref/melee/sysdolphin/baselib/robj_80106DE0.c:
+	.text       start:0x80106DE0 end:0x8010748C
 
 game/t8010748C.c:
-	.text       start:0x8010748C end:0x80108C34
+	.text       start:0x8010748C end:0x80107930
+
+ref/melee/sysdolphin/baselib/robj_80107930.c:
+	.text       start:0x80107930 end:0x80107C74
+
+game/t80107C74.c:
+	.text       start:0x80107C74 end:0x80107CD4
+
+ref/melee/sysdolphin/baselib/id_80107CD4.c:
+	.text       start:0x80107CD4 end:0x80107EF4
+
+ref/kar/sysdolphin/wobj_80107EF4.c:
+	.text       start:0x80107EF4 end:0x80108810
+
+game/t80108810.c:
+	.text       start:0x80108810 end:0x80108B18
+
+ref/melee/sysdolphin/baselib/fog_80108B18.c:
+	.text       start:0x80108B18 end:0x80108C34
 
 game/t80108C34.c:
-	.text       start:0x80108C34 end:0x80109968
+	.text       start:0x80108C34 end:0x80109694
 
-game/t80109968.c:
-	.text       start:0x80109968 end:0x8010B874
+ref/kar/sysdolphin/archive_80109694.c:
+	.text       start:0x80109694 end:0x801098A4
+
+game/t801098A4.c:
+	.text       start:0x801098A4 end:0x80109968
+
+ref/melee/sysdolphin/baselib/bytecode_80109968.c:
+	.text       start:0x80109968 end:0x8010AF30
+
+ref/kar/sysdolphin/class_8010AF30.c:
+	.text       start:0x8010AF30 end:0x8010B4FC
+
+game/t8010B4FC.c:
+	.text       start:0x8010B4FC end:0x8010B500
+
+ref/kar/sysdolphin/class_8010B500.c:
+	.text       start:0x8010B500 end:0x8010B56C
+
+game/t8010B56C.c:
+	.text       start:0x8010B56C end:0x8010B598
+
+ref/kar/sysdolphin/class_8010B598.c:
+	.text       start:0x8010B598 end:0x8010B874
 
 game/t8010B874.c:
-	.text       start:0x8010B874 end:0x8010D810
+	.text       start:0x8010B874 end:0x8010BFB4
 
-game/t8010D810.c:
-	.text       start:0x8010D810 end:0x8010F7FC
+ref/melee/sysdolphin/baselib/texp_8010BFB4.c:
+	.text       start:0x8010BFB4 end:0x8010DEDC
+
+game/t8010DEDC.c:
+	.text       start:0x8010DEDC end:0x8010E7D8
+
+ref/melee/sysdolphin/baselib/texp_8010E7D8.c:
+	.text       start:0x8010E7D8 end:0x8010EB2C
+
+game/t8010EB2C.c:
+	.text       start:0x8010EB2C end:0x8010ECDC
+
+ref/melee/sysdolphin/baselib/texpdag_8010ECDC.c:
+	.text       start:0x8010ECDC end:0x8010F34C
+
+ref/melee/sysdolphin/baselib/texpdag_8010F34C.c:
+	.text       start:0x8010F34C end:0x8010F7FC
 
 game/t8010F7FC.c:
 	.text       start:0x8010F7FC end:0x8011083C
 
 game/t8011083C.c:
-	.text       start:0x8011083C end:0x801126D0
+	.text       start:0x8011083C end:0x801122B8
+
+ref/pkmn-colosseum/hsd/texpdag_801122B8.c:
+	.text       start:0x801122B8 end:0x80112348
+
+game/t80112348.c:
+	.text       start:0x80112348 end:0x801126D0
 
 game/t801126D0.c:
 	.text       start:0x801126D0 end:0x80113C28
 
 game/t80113C28.c:
-	.text       start:0x80113C28 end:0x80115A3C
+	.text       start:0x80113C28 end:0x80114780
+
+ref/pkmn-colosseum/musyx/runtime/seq_80114780.c:
+	.text       start:0x80114780 end:0x80114998
+
+game/t80114998.c:
+	.text       start:0x80114998 end:0x8011542C
+
+ref/pkmn-colosseum/musyx/runtime/seq_8011542C.c:
+	.text       start:0x8011542C end:0x80115A3C
 
 game/t80115A3C.c:
-	.text       start:0x80115A3C end:0x801173E0
+	.text       start:0x80115A3C end:0x801165D8
 
-game/t801173E0.c:
-	.text       start:0x801173E0 end:0x80119368
+ref/pkmn-colosseum/musyx/runtime/synth_801165D8.c:
+	.text       start:0x801165D8 end:0x80116F84
+
+game/t80116F84.c:
+	.text       start:0x80116F84 end:0x801173E0
+
+ref/pkmn-colosseum/musyx/runtime/synth_801173E0.c:
+	.text       start:0x801173E0 end:0x80118370
+
+game/t80118370.c:
+	.text       start:0x80118370 end:0x801183D4
+
+ref/ttyd/musyx/src/musyx/runtime/synth_801183D4.c:
+	.text       start:0x801183D4 end:0x80118950
+
+ref/pkmn-colosseum/musyx/runtime/synth_80118950.c:
+	.text       start:0x80118950 end:0x80119368
 
 game/t80119368.c:
-	.text       start:0x80119368 end:0x8011B1D4
+	.text       start:0x80119368 end:0x80119E84
 
-game/t8011B1D4.c:
-	.text       start:0x8011B1D4 end:0x8011D124
+ref/ttyd/musyx/src/musyx/runtime/snd_synthapi_80119E84.c:
+	.text       start:0x80119E84 end:0x80119F74
+
+game/t80119F74.c:
+	.text       start:0x80119F74 end:0x8011A070
+
+ref/pkmn-colosseum/musyx/runtime/stream_8011A070.c:
+	.text       start:0x8011A070 end:0x8011A9A8
+
+game/t8011A9A8.c:
+	.text       start:0x8011A9A8 end:0x8011A9AC
+
+ref/pkmn-colosseum/musyx/runtime/stream_8011A9AC.c:
+	.text       start:0x8011A9AC end:0x8011CB70
+
+ref/ttyd/musyx/src/musyx/runtime/synthdata_8011CB70.c:
+	.text       start:0x8011CB70 end:0x8011CD60
+
+game/t8011CD60.c:
+	.text       start:0x8011CD60 end:0x8011CEDC
+
+ref/ttyd/musyx/src/musyx/runtime/synthdata_8011CEDC.c:
+	.text       start:0x8011CEDC end:0x8011D124
 
 game/t8011D124.c:
-	.text       start:0x8011D124 end:0x8011F058
+	.text       start:0x8011D124 end:0x8011D2E8
+
+ref/ttyd/musyx/src/musyx/runtime/synthdata_8011D2E8.c:
+	.text       start:0x8011D2E8 end:0x8011D4EC
+
+game/t8011D4EC.c:
+	.text       start:0x8011D4EC end:0x8011DEA0
+
+ref/ttyd/musyx/src/musyx/runtime/synthdata_8011DEA0.c:
+	.text       start:0x8011DEA0 end:0x8011E1A4
+
+game/t8011E1A4.c:
+	.text       start:0x8011E1A4 end:0x8011E428
+
+ref/ttyd/musyx/src/musyx/runtime/synthdata_8011E428.c:
+	.text       start:0x8011E428 end:0x8011E4D4
+
+game/t8011E4D4.c:
+	.text       start:0x8011E4D4 end:0x8011F058
 
 game/t8011F058.c:
-	.text       start:0x8011F058 end:0x80120F18
+	.text       start:0x8011F058 end:0x8011F7C8
+
+ref/ttyd/musyx/src/musyx/runtime/synthmacros_8011F7C8.c:
+	.text       start:0x8011F7C8 end:0x8011FB70
+
+game/t8011FB70.c:
+	.text       start:0x8011FB70 end:0x8011FC0C
+
+ref/ttyd/musyx/src/musyx/runtime/synthmacros_8011FC0C.c:
+	.text       start:0x8011FC0C end:0x8011FDDC
+
+game/t8011FDDC.c:
+	.text       start:0x8011FDDC end:0x8011FF0C
+
+ref/mssb-dtk/Musyx/synthmacros_8011FF0C.c:
+	.text       start:0x8011FF0C end:0x80120048
+
+game/t80120048.c:
+	.text       start:0x80120048 end:0x80120F18
 
 game/t80120F18.c:
-	.text       start:0x80120F18 end:0x80122ED8
+	.text       start:0x80120F18 end:0x80121748
 
-game/t80122ED8.c:
-	.text       start:0x80122ED8 end:0x80124EC8
+ref/ttyd/musyx/src/musyx/runtime/synthmacros_80121748.c:
+	.text       start:0x80121748 end:0x80122A40
+
+ref/mssb-dtk/Musyx/synthmacros_80122A40.c:
+	.text       start:0x80122A40 end:0x80123514
+
+game/t80123514.c:
+	.text       start:0x80123514 end:0x801241C0
+
+ref/ttyd/musyx/src/musyx/runtime/synthvoice_801241C0.c:
+	.text       start:0x801241C0 end:0x80124624
+
+game/t80124624.c:
+	.text       start:0x80124624 end:0x80124EC8
 
 game/t80124EC8.c:
-	.text       start:0x80124EC8 end:0x80126C18
+	.text       start:0x80124EC8 end:0x8012500C
+
+ref/mssb-dtk/Musyx/synth_ac_8012500C.c:
+	.text       start:0x8012500C end:0x8012512C
+
+game/t8012512C.c:
+	.text       start:0x8012512C end:0x80125184
+
+ref/ttyd/musyx/src/musyx/runtime/synth_adsr_80125184.c:
+	.text       start:0x80125184 end:0x801258EC
+
+game/t801258EC.c:
+	.text       start:0x801258EC end:0x801260AC
+
+ref/mssb-dtk/Musyx/s_data_801260AC.c:
+	.text       start:0x801260AC end:0x80126328
+
+game/t80126328.c:
+	.text       start:0x80126328 end:0x80126348
+
+ref/mssb-dtk/Musyx/s_data_80126348.c:
+	.text       start:0x80126348 end:0x80126C18
 
 game/t80126C18.c:
-	.text       start:0x80126C18 end:0x80127904
+	.text       start:0x80126C18 end:0x80127004
+
+ref/ttyd/musyx/src/musyx/runtime/hw_dspctrl_80127004.c:
+	.text       start:0x80127004 end:0x80127904
 
 game/t80127904.c:
 	.text       start:0x80127904 end:0x80129ABC
 
-game/t80129ABC.c:
-	.text       start:0x80129ABC end:0x8012B53C
+ref/ttyd/musyx/src/musyx/runtime/hw_dspctrl_80129ABC.c:
+	.text       start:0x80129ABC end:0x80129E84
+
+ref/pkmn-colosseum/musyx/runtime/hw_volconv_80129E84.c:
+	.text       start:0x80129E84 end:0x8012A574
+
+game/t8012A574.c:
+	.text       start:0x8012A574 end:0x8012B53C
 
 game/t8012B53C.c:
-	.text       start:0x8012B53C end:0x8012D520
+	.text       start:0x8012B53C end:0x8012BEB8
+
+ref/ttyd/musyx/src/musyx/runtime/snd_math_8012BEB8.c:
+	.text       start:0x8012BEB8 end:0x8012C018
+
+ref/mssb-dtk/Musyx/snd_midictrl_8012C018.c:
+	.text       start:0x8012C018 end:0x8012CDB0
+
+game/t8012CDB0.c:
+	.text       start:0x8012CDB0 end:0x8012D520
 
 game/t8012D520.c:
 	.text       start:0x8012D520 end:0x8012E5EC
 
 game/t8012E5EC.c:
-	.text       start:0x8012E5EC end:0x8012F40C
+	.text       start:0x8012E5EC end:0x8012E6A0
 
-game/t8012F40C.c:
-	.text       start:0x8012F40C end:0x80131310
+ref/mssb-dtk/Musyx/hardware_8012E6A0.c:
+	.text       start:0x8012E6A0 end:0x8012E960
+
+game/t8012E960.c:
+	.text       start:0x8012E960 end:0x8012EA34
+
+ref/pkmn-colosseum/musyx/runtime/hardware_8012EA34.c:
+	.text       start:0x8012EA34 end:0x8012EB68
+
+game/t8012EB68.c:
+	.text       start:0x8012EB68 end:0x8012EBD0
+
+ref/pkmn-colosseum/musyx/runtime/hardware_8012EBD0.c:
+	.text       start:0x8012EBD0 end:0x8012ECE4
+
+game/t8012ECE4.c:
+	.text       start:0x8012ECE4 end:0x8012ED04
+
+ref/pkmn-colosseum/musyx/runtime/hardware_8012ED04.c:
+	.text       start:0x8012ED04 end:0x8012ED88
+
+game/t8012ED88.c:
+	.text       start:0x8012ED88 end:0x8012EEB4
+
+ref/ttyd/musyx/src/musyx/runtime/hw_aramdma_8012EEB4.c:
+	.text       start:0x8012EEB4 end:0x8012F090
+
+game/t8012F090.c:
+	.text       start:0x8012F090 end:0x8012F0A8
+
+ref/mssb-dtk/Musyx/hw_aramdma_8012F0A8.c:
+	.text       start:0x8012F0A8 end:0x8012F394
+
+game/t8012F394.c:
+	.text       start:0x8012F394 end:0x8012F40C
+
+ref/ttyd/musyx/src/musyx/runtime/hw_aramdma_8012F40C.c:
+	.text       start:0x8012F40C end:0x8012F7C8
+
+game/t8012F7C8.c:
+	.text       start:0x8012F7C8 end:0x8012F7E0
+
+ref/ttyd/musyx/src/musyx/runtime/hw_aramdma_8012F7E0.c:
+	.text       start:0x8012F7E0 end:0x8012F8A4
+
+game/t8012F8A4.c:
+	.text       start:0x8012F8A4 end:0x80131310
 
 game/t80131310.c:
 	.text       start:0x80131310 end:0x80132A20
@@ -605,13 +1601,34 @@ game/t80132A20.c:
 	.text       start:0x80132A20 end:0x801346DC
 
 game/t801346DC.c:
-	.text       start:0x801346DC end:0x8013665C
+	.text       start:0x801346DC end:0x80136310
 
-game/t8013665C.c:
-	.text       start:0x8013665C end:0x80137FC8
+ref/xd-decomp/dolphin/src/gba/GBA_80136310.c:
+	.text       start:0x80136310 end:0x80136408
+
+game/t80136408.c:
+	.text       start:0x80136408 end:0x80136538
+
+ref/xd-decomp/dolphin/src/gba/GBARead_80136538.c:
+	.text       start:0x80136538 end:0x8013662C
+
+ref/xd-decomp/dolphin/src/gba/GBAWrite_8013662C.c:
+	.text       start:0x8013662C end:0x80136720
+
+ref/tww/dolphin/src/gba/GBAXfer_80136720.c:
+	.text       start:0x80136720 end:0x80136A34
+
+game/t80136A34.c:
+	.text       start:0x80136A34 end:0x80137FC8
 
 game/t80137FC8.c:
-	.text       start:0x80137FC8 end:0x80139DA8
+	.text       start:0x80137FC8 end:0x80139998
+
+ref/melee/sysdolphin/baselib/card_80139998.c:
+	.text       start:0x80139998 end:0x80139A38
+
+game/t80139A38.c:
+	.text       start:0x80139A38 end:0x80139DA8
 
 game/t80139DA8.c:
 	.text       start:0x80139DA8 end:0x8013A7FC
@@ -635,52 +1652,297 @@ game/t80142468.c:
 	.text       start:0x80142468 end:0x80144390
 
 game/t80144390.c:
-	.text       start:0x80144390 end:0x80146160
+	.text       start:0x80144390 end:0x80145374
+
+ref/melee/sysdolphin/baselib/crypt_80145374.c:
+	.text       start:0x80145374 end:0x80145680
+
+game/t80145680.c:
+	.text       start:0x80145680 end:0x80145B78
+
+ref/melee/sysdolphin/baselib/crypt_80145B78.c:
+	.text       start:0x80145B78 end:0x80145D18
+
+game/t80145D18.c:
+	.text       start:0x80145D18 end:0x80146160
 
 game/t80149074.c:
 	.text       start:0x80149074 end:0x80149094
 
-game/t8014AB7C.c:
+ref/xd-decomp/PowerPC_EABI_Support/Runtime/Src/__va_arg_8014AB7C.c:
 	.text       start:0x8014AB7C end:0x8014AC44
 
 game/t8014AC8C.c:
 	.text       start:0x8014AC8C end:0x8014ACA4
 
-game/t8014B048.c:
-	.text       start:0x8014B048 end:0x8014B754
+ref/mkdd/PowerPC_EABI_Support/src/Runtime/NMWException_8014ACA4.cp:
+	extab       start:0x80005718 end:0x80005728
+	extabindex  start:0x800057E4 end:0x800057FC
+	.text       start:0x8014ACA4 end:0x8014AD98
+
+ref/afe-decomp/static/Runtime.PPCEABI.H/ptmf_8014B048.c:
+	.text       start:0x8014B048 end:0x8014B070
+
+ref/xd-decomp/PowerPC_EABI_Support/Runtime/Src/runtime_8014B070.c:
+	.text       start:0x8014B070 end:0x8014B74C
+
+game/t8014B74C.c:
+	.text       start:0x8014B74C end:0x8014B754
 
 game/t8014B7C8.c:
-	.text       start:0x8014B7C8 end:0x8014D7BC
+	.text       start:0x8014B7C8 end:0x8014C24C
 
-game/t8014D7BC.c:
-	.text       start:0x8014D7BC end:0x8014F768
+ref/FFCC-Decomp/MSL_C/PPCEABI/bare/H/alloc_8014C24C.c:
+	.text       start:0x8014C24C end:0x8014C324
 
-game/t8014F768.c:
-	.text       start:0x8014F768 end:0x8015126C
+game/t8014C324.c:
+	.text       start:0x8014C324 end:0x8014C56C
 
-game/t8015126C.c:
-	.text       start:0x8015126C end:0x801531EC
+ref/FFCC-Decomp/MSL_C/PPCEABI/bare/H/alloc_8014C56C.c:
+	.text       start:0x8014C56C end:0x8014C980
+
+game/t8014C980.c:
+	.text       start:0x8014C980 end:0x8014CA88
+
+ref/xd-decomp/PowerPC_EABI_Support/MSL_C/MSL_Common_Embedded/Src/ansi_fp_8014CA88.c:
+	.text       start:0x8014CA88 end:0x8014E1FC
+
+game/t8014E1FC.c:
+	.text       start:0x8014E1FC end:0x8014E2E8
+
+ref/xd-decomp/PowerPC_EABI_Support/MSL_C/MSL_Common_Embedded/Src/ansi_fp_8014E2E8.c:
+	.text       start:0x8014E2E8 end:0x8014E6F4
+
+game/t8014E6F4.c:
+	.text       start:0x8014E6F4 end:0x8014E704
+
+ref/pkmn-colosseum/dolphin/sdk_range_800C5458_8014E704.c:
+	.text       start:0x8014E704 end:0x8014E7FC
+
+ref/pkmn-colosseum/crt/stdio_range_800C7558_8014E7FC.c:
+	.text       start:0x8014E7FC end:0x8014EB2C
+
+game/t8014EB2C.c:
+	.text       start:0x8014EB2C end:0x8014EB4C
+
+ref/tww/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common/Src/file_io_8014EB4C.c:
+	.text       start:0x8014EB4C end:0x8014ED44
+
+game/t8014ED44.c:
+	.text       start:0x8014ED44 end:0x8014F010
+
+ref/tww/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common/Src/mbstring_8014F010.c:
+	.text       start:0x8014F010 end:0x8014F154
+
+ref/pkmn-colosseum/crt/wchar_8014F154.c:
+	.text       start:0x8014F154 end:0x8014F1A0
+
+ref/pkmn-colosseum/crt/mem_range_800C811C_8014F1A0.c:
+	.text       start:0x8014F1A0 end:0x8014F1F8
+
+ref/pkmn-colosseum/crt/mem_8014F1F8.c:
+	.text       start:0x8014F1F8 end:0x8014F5A4
+
+game/t8014F5A4.c:
+	.text       start:0x8014F5A4 end:0x8014F5B4
+
+ref/tww/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common/Src/printf_8014F5B4.c:
+	.text       start:0x8014F5B4 end:0x8014F858
+
+ref/xd-decomp/PowerPC_EABI_Support/MSL_C/MSL_Common/Src/printf_8014F858.c:
+	.text       start:0x8014F858 end:0x80151770
+
+game/t80151770.c:
+	.text       start:0x80151770 end:0x80151790
+
+ref/xd-decomp/PowerPC_EABI_Support/MSL_C/MSL_Common/Src/scanf_80151790.c:
+	.text       start:0x80151790 end:0x80151820
+
+game/t80151820.c:
+	.text       start:0x80151820 end:0x801518D0
+
+ref/fsa/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common/Src/string_801518D0.c:
+	.text       start:0x801518D0 end:0x80151938
+
+game/t80151938.c:
+	.text       start:0x80151938 end:0x80151A08
+
+ref/fsa/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common/Src/string_80151A08.c:
+	.text       start:0x80151A08 end:0x80151CE4
+
+game/t80151CE4.c:
+	.text       start:0x80151CE4 end:0x80152E6C
+
+ref/xd-decomp/PowerPC_EABI_Support/MSL_C/MSL_Common/Src/strtoul_80152E6C.c:
+	.text       start:0x80152E6C end:0x801531E4
+
+game/t801531E4.c:
+	.text       start:0x801531E4 end:0x801531EC
 
 game/t801531EC.c:
-	.text       start:0x801531EC end:0x80155140
+	.text       start:0x801531EC end:0x801532B0
 
-game/t80155140.c:
-	.text       start:0x80155140 end:0x801570B4
+ref/xd-decomp/PowerPC_EABI_Support/MSL_C/MSL_Common/Src/wchar_io_801532B0.c:
+	.text       start:0x801532B0 end:0x80153338
 
-game/t801570B4.c:
-	.text       start:0x801570B4 end:0x801583F8
+game/t80153338.c:
+	.text       start:0x80153338 end:0x801538AC
 
-game/t801583F8.c:
-	.text       start:0x801583F8 end:0x8015A100
+ref/xd-decomp/PowerPC_EABI_Support/MSL_C/MSL_Common_Embedded/Math/Double_precision/e_atan2_801538AC.c:
+	.text       start:0x801538AC end:0x80153B3C
 
-game/t8015A100.c:
-	.text       start:0x8015A100 end:0x8015BE08
+game/t80153B3C.c:
+	.text       start:0x80153B3C end:0x80153D58
+
+ref/xd-decomp/PowerPC_EABI_Support/MSL_C/MSL_Common_Embedded/Math/Double_precision/e_fmod_80153D58.c:
+	.text       start:0x80153D58 end:0x80154094
+
+game/t80154094.c:
+	.text       start:0x80154094 end:0x80154CAC
+
+ref/xd-decomp/PowerPC_EABI_Support/MSL_C/MSL_Common_Embedded/Math/Double_precision/e_rem_pio2_80154CAC.c:
+	.text       start:0x80154CAC end:0x8015504C
+
+game/t8015504C.c:
+	.text       start:0x8015504C end:0x80155140
+
+ref/xd-decomp/PowerPC_EABI_Support/MSL_C/MSL_Common_Embedded/Math/Double_precision/k_rem_pio2_80155140.c:
+	.text       start:0x80155140 end:0x80155F94
+
+game/t80155F94.c:
+	.text       start:0x80155F94 end:0x80156034
+
+ref/xd-decomp/PowerPC_EABI_Support/MSL_C/MSL_Common_Embedded/Math/Double_precision/k_tan_80156034.c:
+	.text       start:0x80156034 end:0x80156248
+
+game/t80156248.c:
+	.text       start:0x80156248 end:0x8015658C
+
+ref/xd-decomp/PowerPC_EABI_Support/MSL_C/MSL_Common_Embedded/Math/Double_precision/s_copysign_8015658C.c:
+	.text       start:0x8015658C end:0x801565B4
+
+ref/xd-decomp/PowerPC_EABI_Support/MSL_C/MSL_Common_Embedded/Math/Double_precision/s_cos_801565B4.c:
+	.text       start:0x801565B4 end:0x80156688
+
+game/t80156688.c:
+	.text       start:0x80156688 end:0x801567D0
+
+ref/pkmn-colosseum/crt/math_range_800CDBE0_801567D0.c:
+	.text       start:0x801567D0 end:0x8015685C
+
+game/t8015685C.c:
+	.text       start:0x8015685C end:0x80156A20
+
+ref/pkmn-colosseum/crt/math_exact_800CE04C_80156A20.c:
+	.text       start:0x80156A20 end:0x80156B1C
+
+game/t80156B1C.c:
+	.text       start:0x80156B1C end:0x80156CA0
+
+ref/pkmn-colosseum/crt/math_exact_800CE04C_80156CA0.c:
+	.text       start:0x80156CA0 end:0x80156D78
+
+game/t80156D78.c:
+	.text       start:0x80156D78 end:0x80157078
+
+ref/marioparty4/TRK_MINNOW_DOLPHIN/nubevent_80157078.c:
+	.text       start:0x80157078 end:0x801572A0
+
+ref/marioparty4/TRK_MINNOW_DOLPHIN/nubinit_801572A0.c:
+	.text       start:0x801572A0 end:0x80157420
+
+ref/marioparty4/TRK_MINNOW_DOLPHIN/msg_80157420.c:
+	.text       start:0x80157420 end:0x801575FC
+
+ref/marioparty4/TRK_MINNOW_DOLPHIN/msgbuf_801575FC.c:
+	.text       start:0x801575FC end:0x80158028
+
+ref/marioparty4/TRK_MINNOW_DOLPHIN/serpoll_80158028.c:
+	.text       start:0x80158028 end:0x801583F4
+
+game/t801583F4.c:
+	.text       start:0x801583F4 end:0x801583F8
+
+ref/pkmn-colosseum/dolphin/sdk_range_800BF33C_801583F8.c:
+	.text       start:0x801583F8 end:0x80158480
+
+ref/marioparty4/TRK_MINNOW_DOLPHIN/dispatch_80158480.c:
+	.text       start:0x80158480 end:0x8015851C
+
+ref/marioparty4/TRK_MINNOW_DOLPHIN/msghndlr_8015851C.c:
+	.text       start:0x8015851C end:0x8015AD60
+
+game/t8015AD60.c:
+	.text       start:0x8015AD60 end:0x8015AD7C
+
+ref/marioparty4/TRK_MINNOW_DOLPHIN/support_8015AD7C.c:
+	.text       start:0x8015AD7C end:0x8015B63C
+
+game/t8015B63C.c:
+	.text       start:0x8015B63C end:0x8015B654
+
+ref/marioparty4/TRK_MINNOW_DOLPHIN/notify_8015B654.c:
+	.text       start:0x8015B654 end:0x8015B72C
+
+ref/bfbb/runtime_libs/debugger/embedded/MetroTRK/Processor/ppc/Generic/flush_cache_8015B72C.c:
+	.text       start:0x8015B72C end:0x8015B764
+
+ref/marioparty4/TRK_MINNOW_DOLPHIN/mem_TRK_8015B764.c:
+	.text       start:0x8015B764 end:0x8015B820
+
+ref/marioparty4/TRK_MINNOW_DOLPHIN/targimpl_8015B820.c:
+	.text       start:0x8015B820 end:0x8015BBB4
+
+game/t8015BBB4.c:
+	.text       start:0x8015BBB4 end:0x8015BBC4
+
+ref/marioparty4/TRK_MINNOW_DOLPHIN/targimpl_8015BBC4.c:
+	.text       start:0x8015BBC4 end:0x8015BDF8
+
+game/t8015BDF8.c:
+	.text       start:0x8015BDF8 end:0x8015BE08
 
 game/t8015BE08.c:
-	.text       start:0x8015BE08 end:0x8015D654
+	.text       start:0x8015BE08 end:0x8015BE18
+
+ref/marioparty4/TRK_MINNOW_DOLPHIN/targimpl_8015BE18.c:
+	.text       start:0x8015BE18 end:0x8015C05C
+
+game/t8015C05C.c:
+	.text       start:0x8015C05C end:0x8015C06C
+
+ref/marioparty4/TRK_MINNOW_DOLPHIN/targimpl_8015C06C.c:
+	.text       start:0x8015C06C end:0x8015D0B0
+
+game/t8015D0B0.c:
+	.text       start:0x8015D0B0 end:0x8015D210
+
+ref/bfbb/runtime_libs/debugger/embedded/MetroTRK/Processor/ppc/Generic/mpc_7xx_603e_8015D210.c:
+	.text       start:0x8015D210 end:0x8015D588
+
+game/t8015D588.c:
+	.text       start:0x8015D588 end:0x8015D654
 
 game/t8015D654.c:
-	.text       start:0x8015D654 end:0x8015E920
+	.text       start:0x8015D654 end:0x8015D7CC
+
+ref/pikmin/TRK_MINNOW_DOLPHIN/dolphin_trk_glue_8015D7CC.c:
+	.text       start:0x8015D7CC end:0x8015DA78
+
+game/t8015DA78.c:
+	.text       start:0x8015DA78 end:0x8015DAC8
+
+ref/pkmn-colosseum/trk/TRKComm_exact_800C39BC_8015DAC8.c:
+	.text       start:0x8015DAC8 end:0x8015DC40
+
+ref/pikmin/amcExi2/AmcExi_8015DC40.c:
+	.text       start:0x8015DC40 end:0x8015E280
+
+ref/pikmin/amcExi2/AmcExi2Comm_8015E280.c:
+	.text       start:0x8015E280 end:0x8015E91C
+
+game/t8015E91C.c:
+	.text       start:0x8015E91C end:0x8015E920
 
 game/t8015E920.c:
 	.text       start:0x8015E920 end:0x8015E95C
