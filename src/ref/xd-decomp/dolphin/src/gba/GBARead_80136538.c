@@ -15,6 +15,8 @@ static void ReadProc(s32 chan) {
 
 
 
+#pragma push
+#pragma peephole off
 s32 GBARead(s32 chan, u8* dst, u8* status) {
   s32 unused;
   GBAControl* gba = &__GBA[chan];
@@ -26,3 +28,4 @@ s32 GBARead(s32 chan, u8* dst, u8* status) {
   ret = __GBASync(chan);
   return ret;
 }
+#pragma pop

@@ -18,8 +18,8 @@ M2C_UNK HSD_AObjRemove();
 M2C_UNK HSD_AObjReqAnim(f32);
 u32 HSD_AObjLoadDesc(s32);
 void HSD_JObjSetupMatrixSub();
-extern M2C_UNK lbl_801DA8F8;
-extern M2C_UNK lbl_802AA018;
+extern M2C_UNK lbl_801DA8F8[];
+extern M2C_UNK lbl_802AA018[];
 extern M2C_UNK lbl_80350218;
 extern M2C_UNK lbl_80350220;
 extern M2C_UNK lbl_80350228;
@@ -34,7 +34,7 @@ extern f64 lbl_80352100;
 extern f64 lbl_80352108;
 M2C_UNK PSMTXCopy();
 f32 PSVECMag();
-extern s32 lbl_802AA024;
+extern s32 lbl_802AA024[];
 extern M2C_UNK lbl_80350230;
 M2C_UNK HSD_JObjUnrefThis();
 M2C_UNK HSD_RvalueResolveRefsAll(s32, s32);
@@ -155,25 +155,24 @@ void HSD_RObjUpdateAll(void *arg0, u32 arg1, void *arg2) {
     temp_cr0_eq = arg0 == NULL;
     if (temp_cr0_eq == 0) {
         var_r30 = 0;
-        spC = M2C_FIELD(&lbl_801DA8F8, f32 *, 0);
-        sp10 = M2C_FIELD(&lbl_801DA8F8, f32 *, 4);
-        sp14 = M2C_FIELD(&lbl_801DA8F8, f32 *, 8);
+        spC = M2C_FIELD(lbl_801DA8F8, f32 *, 0);
+        sp10 = M2C_FIELD(lbl_801DA8F8, f32 *, 4);
+        sp14 = M2C_FIELD(lbl_801DA8F8, f32 *, 8);
         if (temp_cr0_eq != 0) {
 
         } else {
             var_r29 = arg0;
-loop_19:
-            if (var_r29 != NULL) {
+            while (var_r29 != NULL) {
                 temp_r4 = M2C_FIELD(var_r29, s32 *, 4);
                 if (((temp_r4 & 0x70000000) == 0x10000000) && (temp_r4 & 0x80000000) && ((u32) (temp_r4 & 0x0FFFFFFF & ~-((var_r29 == NULL) & 1)) == 1)) {
                     if ((u8 *) M2C_FIELD(var_r29, u8 **, 8) == NULL) {
-                        __assert(&lbl_80350218, 0x1F2, (s32) &lbl_802AA018);
+                        __assert(&lbl_80350218, 0x1F2, (s32) lbl_802AA018);
                     }
                     temp_r25 = M2C_FIELD(var_r29, u8 **, 8);
                     temp_cr0_eq_2 = temp_r25 == NULL;
                     if (temp_cr0_eq_2 == 0) {
                         if (temp_cr0_eq_2 != 0) {
-                            __assert(&lbl_80350220, 0x25D, (s32) &lbl_80350228);
+                            __assert(&lbl_80350220, 0x25D);
                         }
                         temp_r4_2 = M2C_FIELD(temp_r25, s32 *, 0x14);
                         var_r3 = 0;
@@ -191,7 +190,6 @@ loop_19:
                     sp14 += M2C_FIELD(temp_r3, f32 *, 0x70);
                 }
                 var_r29 = M2C_FIELD(var_r29, u8 **, 0);
-                goto loop_19;
             }
             if (var_r30 != 0) {
                 temp_f3 = 1.0f / (f32) var_r30;
@@ -212,17 +210,19 @@ loop_19:
             var_r4 = NULL;
         } else {
             var_r4 = arg0;
-loop_34:
-            if (var_r4 == NULL) {
-                var_r4 = NULL;
-            } else {
-                temp_r5 = M2C_FIELD(var_r4, u32 *, 4);
-                if (((temp_r5 >> 0x1FU) != 0) && ((u32) ((temp_r5 & 0x70000000) + 0xF0000000) == 0U) && ((u32) (temp_r5 & 0x0FFFFFFF) == 4)) {
-
+            while (1) {
+                if (var_r4 == NULL) {
+                    var_r4 = NULL;
                 } else {
-                    var_r4 = M2C_FIELD(var_r4, u8 **, 0);
-                    goto loop_34;
+                    temp_r5 = M2C_FIELD(var_r4, u32 *, 4);
+                    if (((temp_r5 >> 0x1FU) != 0) && ((u32) ((temp_r5 & 0x70000000) + 0xF0000000) == 0U) && ((u32) (temp_r5 & 0x0FFFFFFF) == 4)) {
+
+                    } else {
+                        var_r4 = M2C_FIELD(var_r4, u8 **, 0);
+                        continue;
+                    }
                 }
+                break;
             }
         }
         if (var_r4 != NULL) {
@@ -246,7 +246,7 @@ loop_34:
             }
             PSMTXCopy(temp_r29 + 0x44, &sp30);
             var_r29_2 = 0;
-            var_r31 = &lbl_802AA024;
+            var_r31 = lbl_802AA024;
             var_r30_2 = 0;
             var_r25 = &sp30;
             do {
@@ -283,16 +283,14 @@ loop_34:
             } while (var_r29_2 < 3);
             ((M2C_UNK (*)(u32, M2C_UNK, M2C_UNK)) arg2)(arg1, 0x37, 0);
         }
-        resolveLimits(arg0, (u8 *) arg1);
+        resolveLimits(arg0, (u8 *) arg1, arg2);
         var_r25_2 = arg0;
-loop_59:
-        if (var_r25_2 != NULL) {
+        while (var_r25_2 != NULL) {
             temp_r4_4 = M2C_FIELD(var_r25_2, s32 *, 4);
             if (!(temp_r4_4 & 0x70000000) && (temp_r4_4 & 0x80000000)) {
-                fn_8010748C(var_r25_2 + 8, temp_r4_4 & 0x0FFFFFFF, (s32) arg1, arg2, M2C_ERROR(/* Read from unset register $r7 */), M2C_ERROR(/* Read from unset register $r8 */), M2C_ERROR(/* Read from unset register $r9 */), M2C_ERROR(/* Read from unset register $r10 */), M2C_ERROR(/* Read from unset register $f1 */), M2C_ERROR(/* Read from unset register $f2 */), M2C_ERROR(/* Read from unset register $f3 */), M2C_ERROR(/* Read from unset register $f4 */), M2C_ERROR(/* Read from unset register $f5 */), M2C_ERROR(/* Read from unset register $f6 */), M2C_ERROR(/* Read from unset register $f7 */), M2C_ERROR(/* Read from unset register $f8 */));
+                fn_8010748C(var_r25_2 + 8, temp_r4_4 & 0x0FFFFFFF, (s32) arg1, arg2, M2C_ERROR(/* Read from unset register $r7 */), M2C_ERROR(/* Read from unset register $r8 */), M2C_ERROR(/* Read from unset register $r9 */), M2C_ERROR(/* Read from unset register $r10 */), M2C_ERROR(/* Read from unset register $f1 */), M2C_ERROR(/* Read from unset register $f2 */), M2C_ERROR(/* Read from unset register $f3 */));
             }
             var_r25_2 = M2C_FIELD(var_r25_2, u8 **, 0);
-            goto loop_59;
         }
     }
 }

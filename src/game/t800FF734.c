@@ -83,7 +83,7 @@ M2C_UNK GXInitTexObj(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M
 M2C_UNK GXLoadTexObj(M2C_UNK *, M2C_UNK);
 M2C_UNK GXSetTevOp(M2C_UNK, M2C_UNK);
 M2C_UNK fn_800E48A0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-M2C_UNK fn_800E48F4(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, u8, u8, u8, u8);
+M2C_UNK fn_800E48F4();
 M2C_UNK GXSetTevOrder(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 M2C_UNK GXSetNumTevStages(M2C_UNK);
 M2C_UNK GXSetBlendMode(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
@@ -93,8 +93,8 @@ M2C_UNK GXSetZMode(M2C_UNK, M2C_UNK, s32);
 M2C_UNK fn_800E5144(M2C_UNK);
 M2C_UNK GXLoadPosMtxImm(M2C_UNK *, M2C_UNK);
 M2C_UNK HSD_StateInvalidate(M2C_UNK);
-extern M2C_UNK lbl_802A9BC0;
-extern M2C_UNK lbl_802A9F68;
+extern M2C_UNK lbl_802A9BC0[];
+extern M2C_UNK lbl_802A9F68[];
 extern s32 lbl_80350C88;
 
 void JObjReleaseChild(void *arg0);
@@ -153,22 +153,22 @@ void fn_800FF734(s8 arg0, s8 arg1, s8 arg2, s8 arg3) {
 }
 
 void fn_800FF74C(s32 arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, M2C_UNK arg_sp0) {
-    s32 unkspB;
     s32 unkspA;
     s32 unksp9;
     M2C_UNK spC;
-    s32 sp8;
+    u16 sp8;
+    s32 unkspB;
 
     if ((arg0 != 0) || (arg1 != 0) || (arg2 != 0)) {
         if (arg2 != 0) {
-            GXInitTexObj(&spC, &lbl_802A9BC0, 4, 4, 0x11, 1, 1, 0);
+            GXInitTexObj(&spC, lbl_802A9BC0, 4, 4, 0x11, 1, 1, 0);
             GXLoadTexObj(&spC, 0);
             GXSetNumTexGens(1);
             GXSetTexCoordGen2(0, 1, 4, 0x3C, 0, 0x7D);
             GXSetNumTevStages(1);
             GXSetTevOrder(0, 0, 0, 4);
             GXSetTevOp(0, 4);
-            fn_800E48F4((long)(2), (long)(0x11), (long)(0), (long)(0), (unsigned char)(0), (unsigned char)(0), (unsigned char)(0), (unsigned char)(0));
+            fn_800E48F4((long)(2), (long)(0x11), (long)(0), (long)(0), (unsigned char)(0), (unsigned char)(0));
         } else {
             GXSetNumTexGens(0);
             GXSetNumTevStages(1);
@@ -188,7 +188,7 @@ void fn_800FF74C(s32 arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2, 
         GXSetVtxAttrFmt(0, 9, 1, 4, 0);
         GXSetVtxAttrFmt(0, 0xB, 1, 5, 0);
         GXSetVtxAttrFmt(0, 0xD, 1, 0, 0);
-        GXLoadPosMtxImm(&lbl_802A9F68, 0);
+        GXLoadPosMtxImm(lbl_802A9F68, 0);
         GXSetCurrentMtx(0);
         GXSetVtxDesc(9, 1);
         GXSetVtxDesc(0xB, 1);
@@ -197,7 +197,7 @@ void fn_800FF74C(s32 arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2, 
         GXBegin(0x80, 0, 4);
         *(f32 *)0xCC008000 = farg2;
         *(f32 *)0xCC008000 = farg0;
-        *(f32 *)0xCC008000 = (u8) sp8;
+        *(f32 *)0xCC008000 = sp8;
         *(f32 *)0xCC008000 = farg4;
         *(f32 *)0xCC008000 = unksp9;
         *(f32 *)0xCC008000 = unkspA;
@@ -210,27 +210,27 @@ void fn_800FF74C(s32 arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2, 
         *(f32 *)0xCC008000 = (u8) sp8;
         *(f32 *)0xCC008000 = unksp9;
         *(f32 *)0xCC008000 = unkspA;
+        *(f32 *)0xCC008000 = (u8) sp8;
         *(f32 *)0xCC008000 = unkspB;
         *(f32 *)0xCC008000 = 1;
         *(f32 *)0xCC008000 = 0;
-        *(f32 *)0xCC008000 = farg3;
         *(f32 *)0xCC008000 = farg1;
         *(f32 *)0xCC008000 = farg4;
-        *(f32 *)0xCC008000 = (u8) sp8;
+        *(f32 *)0xCC008000 = farg3;
         *(f32 *)0xCC008000 = unksp9;
         *(f32 *)0xCC008000 = unkspA;
-        *(f32 *)0xCC008000 = unkspB;
         *(f32 *)0xCC008000 = 1;
+        *(f32 *)0xCC008000 = unkspB;
+        *(f32 *)0xCC008000 = farg4;
         *(f32 *)0xCC008000 = 1;
         *(f32 *)0xCC008000 = farg2;
         *(f32 *)0xCC008000 = farg1;
-        *(f32 *)0xCC008000 = farg4;
-        *(f32 *)0xCC008000 = (u8) sp8;
         *(f32 *)0xCC008000 = unksp9;
         *(f32 *)0xCC008000 = unkspA;
         *(f32 *)0xCC008000 = unkspB;
         *(f32 *)0xCC008000 = 0;
         *(f32 *)0xCC008000 = 1;
+        *(f32 *)0xCC008000 = (u8) sp8;
         fn_800E48F4(0, 0x11, 0, 0, unkspB, unkspA, unksp9, (u8) sp8);
         HSD_StateInvalidate(-1);
     }

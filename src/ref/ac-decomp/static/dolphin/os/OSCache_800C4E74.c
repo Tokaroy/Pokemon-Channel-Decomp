@@ -37,6 +37,8 @@ void L2GlobalInvalidate(void);
 
 
 
+#pragma push
+#pragma peephole off
 void L2GlobalInvalidate(void) {
     L2Disable();
     PPCMtl2cr(PPCMfl2cr() | 0x00200000);
@@ -47,6 +49,7 @@ void L2GlobalInvalidate(void) {
         DBPrintf(">>> L2 INVALIDATE : SHOULD NEVER HAPPEN\n");
     }
 }
+#pragma pop
 
 
 

@@ -1,17 +1,17 @@
 /* Automatic first draft: m2c output made compilable. Not matching yet. */
 #include "draft.h"
-M2C_UNK OSReport(void *);
+M2C_UNK OSReport(void *, ...);
 u32 *__va_arg(s32 *, M2C_UNK);
 extern s32 lbl_80350CCC;
 void fn_801094FC();
 
-M2C_UNK DVDInit();
-s32 GXInit(s32);
-M2C_UNK VIWaitForRetrace();
-M2C_UNK HSD_VIInit(s32 *, s32, s32, s32, s32, M2C_UNK, M2C_UNK, s32);
-M2C_UNK fn_80107CA4();
-extern M2C_UNK lbl_8031D300;
-extern M2C_UNK lbl_8031D30C;
+void DVDInit();
+void *GXInit();
+void VIWaitForRetrace();
+void HSD_VIInit();
+void fn_80107CA4();
+extern M2C_UNK lbl_8031D300[];
+extern M2C_UNK lbl_8031D30C[];
 extern void *lbl_803501CC;
 extern s32 lbl_803501D4;
 extern s32 lbl_803501D8;
@@ -20,9 +20,9 @@ extern s32 lbl_80350CC0;
 extern s32 lbl_80352A78;
 u32 OSAllocFromArenaLo();
 M2C_UNK HSD_Panic(M2C_UNK *, M2C_UNK, M2C_UNK *);
-extern M2C_UNK lbl_802A9C40;
-extern M2C_UNK lbl_802A9C50;
-extern M2C_UNK lbl_802A9C74;
+extern M2C_UNK lbl_802A9C40[];
+extern M2C_UNK lbl_802A9C50[];
+extern M2C_UNK lbl_802A9C74[];
 M2C_UNK GXInitLightAttn(M2C_UNK *, f32, f32, f32, f32, f32, f32);
 M2C_UNK fn_800E2A08(M2C_UNK *, f32, f32, f32);
 M2C_UNK fn_800E2A18(M2C_UNK *, f32, f32, f32);
@@ -48,8 +48,8 @@ extern u32 lbl_80350CB4;
 extern s32 lbl_80350CC4;
 extern s32 lbl_80350CC8;
 s32 fn_80005840();
-s32 OSAllocFromHeap(s32);
-M2C_UNK __assert(M2C_UNK *, M2C_UNK, M2C_UNK *);
+void *OSAllocFromHeap();
+void __assert();
 extern M2C_UNK lbl_803501E0;
 void OSFreeToHeap();
 M2C_UNK OSCheckHeap();
@@ -59,7 +59,7 @@ M2C_UNK fn_800E1034();
 M2C_UNK GXInvalidateTexAll();
 M2C_UNK fn_800E517C(s32, s32);
 M2C_UNK fn_800E5304(u8, u32);
-extern M2C_UNK lbl_8031D320;
+extern M2C_UNK lbl_8031D320[];
 extern s32 lbl_803501D0;
 extern s32 lbl_80350CBC;
 extern s32 lbl_80350CD0;
@@ -136,30 +136,27 @@ void HSD_VISetConfigure(void *arg0);
 
 void fn_800FFA90(void) {
     s32 sp8[22];
-    s32 temp_r10;
 
     DVDInit();
     fn_800FFBD0(lbl_803501D8, lbl_803501CC);
-    HSD_AllocateFifo(lbl_803501D4);
-    lbl_80350CB8 = GXInit(lbl_803501D4);
-    M2C_FIELD(&lbl_8031D30C, s32 *, 0xC) = (s32) lbl_803501D4;
-    HSD_OSInit(&lbl_8031D30C);
+    lbl_80350CB8 = (long)(GXInit(HSD_AllocateFifo(lbl_803501D4)));
+    M2C_FIELD(lbl_8031D30C, s32 *, 0xC) = (s32) lbl_803501D4;
+    HSD_OSInit();
     M2C_FIELD(sp8, s32 *, 0x0) = M2C_FIELD(lbl_803501CC, s32 *, 0);
-    M2C_FIELD(sp8, s32 *, 0x4) = M2C_FIELD(lbl_803501CC, s32 *, 4);
     M2C_FIELD(sp8, s32 *, 0x8) = M2C_FIELD(lbl_803501CC, s32 *, 8);
-    M2C_FIELD(sp8, s32 *, 0xC) = M2C_FIELD(lbl_803501CC, s32 *, 0xC);
-    M2C_FIELD(sp8, s32 *, 0x10) = M2C_FIELD(lbl_803501CC, s32 *, 0x10);
     M2C_FIELD(sp8, s32 *, 0x14) = M2C_FIELD(lbl_803501CC, s32 *, 0x14);
+    M2C_FIELD(sp8, s32 *, 0xC) = M2C_FIELD(lbl_803501CC, s32 *, 0xC);
     M2C_FIELD(sp8, s32 *, 0x18) = M2C_FIELD(lbl_803501CC, s32 *, 0x18);
     M2C_FIELD(sp8, s32 *, 0x1C) = M2C_FIELD(lbl_803501CC, s32 *, 0x1C);
+    M2C_FIELD(sp8, s32 *, 0x4) = M2C_FIELD(lbl_803501CC, s32 *, 4);
     M2C_FIELD(sp8, s32 *, 0x20) = M2C_FIELD(lbl_803501CC, s32 *, 0x20);
     M2C_FIELD(sp8, s32 *, 0x24) = M2C_FIELD(lbl_803501CC, s32 *, 0x24);
+    M2C_FIELD(sp8, s32 *, 0x10) = M2C_FIELD(lbl_803501CC, s32 *, 0x10);
     M2C_FIELD(sp8, s32 *, 0x28) = M2C_FIELD(lbl_803501CC, s32 *, 0x28);
     M2C_FIELD(sp8, s32 *, 0x2C) = M2C_FIELD(lbl_803501CC, s32 *, 0x2C);
     M2C_FIELD(sp8, s32 *, 0x30) = M2C_FIELD(lbl_803501CC, s32 *, 0x30);
     M2C_FIELD(sp8, s32 *, 0x34) = M2C_FIELD(lbl_803501CC, s32 *, 0x34);
-    temp_r10 = M2C_FIELD(lbl_803501CC, s32 *, 0x38);
-    M2C_FIELD(sp8, s32 *, 0x38) = temp_r10;
+    M2C_FIELD(sp8, s32 *, 0x38) = M2C_FIELD(lbl_803501CC, s32 *, 0x38);
     M2C_FIELD(sp8, s32 *, 0x3C) = 1;
     M2C_FIELD(sp8, s8 *, 0x40) = 1;
     M2C_FIELD(sp8, s32 *, 0x44) = 0;
@@ -168,7 +165,7 @@ void fn_800FFA90(void) {
     M2C_FIELD(sp8, s8 *, 0x50) = 1;
     M2C_FIELD(sp8, s8 *, 0x51) = 1;
     M2C_FIELD(sp8, s8 *, 0x52) = 1;
-    HSD_VIInit(sp8, M2C_FIELD(&lbl_8031D300, s32 *, 0), M2C_FIELD(&lbl_8031D300, s32 *, 4), M2C_FIELD(&lbl_8031D300, s32 *, 8), lbl_80352A78, 0, 1, temp_r10);
+    HSD_VIInit((s32) sp8, M2C_FIELD(lbl_8031D300, s32 *, 0), M2C_FIELD(lbl_8031D300, s32 *, 4), M2C_FIELD(lbl_8031D300, s32 *, 8));
     fn_800FFD54();
     fn_800FFBCC();
     fn_80107CA4();
@@ -183,35 +180,33 @@ void fn_800FFBCC(void) {
 
 u32 *fn_800FFBD0(s32 arg0, void *arg1, M2C_UNK arg_sp0) {
     s32 temp_r26;
-    u32 var_r27;
+    s32 var_r27;
     u32 *var_r28;
     u32 *var_r5;
     u32 temp_r0;
     u32 temp_r3;
     u32 var_ctr;
     u32 var_ctr_2;
-    u8 var_r3;
+    u32 var_r3;
 
     if (arg1 == NULL) {
         return NULL;
     }
-    /* draft: did not compile: var_r28 = &lbl_8031D300; */
+    var_r28 = (unsigned long *)(lbl_8031D300);
     var_r27 = 0;
     temp_r26 = ((M2C_FIELD(arg1, u16 *, 4) + 0xF) & 0xFFF0) * M2C_FIELD(arg1, u16 *, 8) * 2;
-    M2C_FIELD(&lbl_8031D30C, s32 *, 8) = (s32) (temp_r26 * arg0);
-loop_6:
-    if (var_r27 < arg0) {
+    M2C_FIELD(lbl_8031D30C, s32 *, 8) = (s32) (temp_r26 * arg0);
+    while (var_r27 < arg0) {
         temp_r3 = OSAllocFromArenaLo(temp_r26, 0x20);
         *var_r28 = temp_r3;
         if (temp_r3 == 0U) {
-            HSD_Panic(&lbl_802A9C40, 0xF0, &lbl_802A9C50);
+            HSD_Panic(lbl_802A9C40, 0xF0, lbl_802A9C50);
         }
         var_r28 += 4;
         var_r27 += 1;
-        goto loop_6;
     }
     var_r3 = 3 - arg0;
-    /* draft: did not compile: var_r5 = &(&lbl_8031D300)[arg0]; */
+    var_r5 = (unsigned long *)(&(lbl_8031D300)[arg0]);
     if (arg0 < 3) {
         temp_r0 = var_r3 >> 3U;
         var_ctr = temp_r0;
@@ -242,7 +237,7 @@ block_11:
             } while (var_ctr_2 != 0);
         }
     }
-    return 0;
+    return (unsigned long *)(lbl_8031D300);
 }
 
 s32 HSD_AllocateFifo(void) {
@@ -250,7 +245,7 @@ s32 HSD_AllocateFifo(void) {
 
     temp_r3 = OSAllocFromArenaLo(0x20);
     if (temp_r3 == 0) {
-        HSD_Panic(&lbl_802A9C40, 0x103, &lbl_802A9C74);
+        HSD_Panic(lbl_802A9C40, 0x103, lbl_802A9C74);
     }
     return temp_r3;
 }
@@ -279,83 +274,80 @@ void HSD_OSInit(void) {
     void (*sp10)();
     void (*spC)(s32);
     s32 (*sp8)(s32);
-    s32 temp_r31;
     s32 temp_r3_2;
     s32 temp_r3_3;
     s32 temp_r3_4;
     s32 temp_r3_5;
     s32 temp_r3_6;
-    u32 temp_r0;
-    u32 temp_r31_2;
+    s32 temp_r0;
+    s32 temp_r31_2;
     u32 temp_r3;
     u32 temp_r4;
 
     OSGetArenaLo();
     OSGetArenaHi();
-    M2C_FIELD(&lbl_8031D30C, s32 *, 0) = OSGetPhysicalMemSize();
-    temp_r31 = OSGetArenaLo();
-    M2C_FIELD(&lbl_8031D30C, s32 *, 4) = (s32) ((((M2C_FIELD(&lbl_8031D30C, s32 *, 0) - OSGetArenaHi()) + temp_r31) - M2C_FIELD(&lbl_8031D30C, s32 *, 8)) - M2C_FIELD(&lbl_8031D30C, s32 *, 0xC));
-    if ((s32) lbl_80350CC8 == 0) {
-        sp8 = HSD_MemAlloc;
-        spC = HSD_Free;
-        sp14 = fn_80100038;
-        sp10 = _HSD_MemClearDefaultCB;
-        sp18 = _HSD_MemCheckOwnDefaultCB;
-        fn_801094FC(&sp8, 0x14U);
-        temp_r3 = lbl_80350CB0;
-        if (temp_r3 != 0) {
-            temp_r4 = lbl_80350CB4;
-            if (temp_r4 != 0) {
-                lbl_80350CA8 = temp_r3;
-                lbl_80350CAC = temp_r4;
-                lbl_80350CB0 = 0;
-                lbl_80350CB4 = 0;
-                temp_r3_2 = fn_800ABBE4((s32) temp_r3, (s32) temp_r4);
-                lbl_803501C8 = temp_r3_2;
-                fn_800ABB64(temp_r3_2);
-                temp_r3_3 = lbl_80350CAC - lbl_80350CA8;
-                M2C_FIELD(&lbl_8031D30C, s32 *, 0x10) = temp_r3_3;
-                HSD_ObjSetHeap(temp_r3_3, 0);
-                return;
+    M2C_FIELD(lbl_8031D30C, s32 *, 0) = OSGetPhysicalMemSize();
+    M2C_FIELD(lbl_8031D30C, s32 *, 4) = (s32) ((((M2C_FIELD(lbl_8031D30C, s32 *, 0) - OSGetArenaHi()) + (s32)(OSGetArenaLo())) - M2C_FIELD(lbl_8031D30C, s32 *, 8)) - M2C_FIELD(lbl_8031D30C, s32 *, 0xC));
+    switch (lbl_80350CC8) {
+    case 0:
+            sp8 = HSD_MemAlloc;
+            spC = HSD_Free;
+            sp14 = fn_80100038;
+            sp10 = _HSD_MemClearDefaultCB;
+            sp18 = _HSD_MemCheckOwnDefaultCB;
+            fn_801094FC(&sp8, 0x14U);
+            temp_r3 = lbl_80350CB0;
+            if (temp_r3 != 0) {
+                temp_r4 = lbl_80350CB4;
+                if (temp_r4 != 0) {
+                    lbl_80350CA8 = temp_r3;
+                    lbl_80350CAC = temp_r4;
+                    lbl_80350CB0 = 0;
+                    lbl_80350CB4 = 0;
+                    temp_r3_2 = fn_800ABBE4((s32) temp_r3, (s32) temp_r4);
+                    lbl_803501C8 = temp_r3_2;
+                    fn_800ABB64(temp_r3_2);
+                    temp_r3_3 = lbl_80350CAC - lbl_80350CA8;
+                    M2C_FIELD(lbl_8031D30C, s32 *, 0x10) = temp_r3_3;
+                    HSD_ObjSetHeap(temp_r3_3, 0);
+                    return;
+                }
             }
-        }
-        temp_r31_2 = (OSGetArenaLo() + 0x1F) & 0xFFFFFFE0;
-        temp_r3_4 = OSGetArenaHi();
-        lbl_80350CA8 = temp_r31_2;
-        if ((s32) lbl_80350CC4 > 0) {
-            temp_r0 = temp_r31_2 + lbl_80350CC4;
-            lbl_80350CAC = temp_r0;
-            if (temp_r0 > (u32) temp_r3_4) {
-                lbl_80350CAC = (u32) temp_r3_4;
+            temp_r31_2 = (OSGetArenaLo() + 0x1F) & 0xFFFFFFE0;
+            temp_r3_4 = OSGetArenaHi();
+            lbl_80350CA8 = temp_r31_2;
+            if ((s32) lbl_80350CC4 > 0) {
+                temp_r0 = temp_r31_2 + lbl_80350CC4;
+                lbl_80350CAC = temp_r0;
+                if (temp_r0 > (u32) temp_r3_4) {
+                    lbl_80350CAC = (u32) temp_r3_4;
+                }
+                lbl_80350CAC &= 0xFFFFFFE0;
+            } else {
+                lbl_80350CAC = temp_r3_4 & 0xFFFFFFE0;
             }
-            lbl_80350CAC &= 0xFFFFFFE0;
-        } else {
-            lbl_80350CAC = temp_r3_4 & 0xFFFFFFE0;
-        }
-        temp_r3_5 = fn_800ABBE4((s32) lbl_80350CA8, (s32) lbl_80350CAC);
-        lbl_803501C8 = temp_r3_5;
-        fn_800ABB64(temp_r3_5);
-        temp_r3_6 = lbl_80350CAC - lbl_80350CA8;
-        M2C_FIELD(&lbl_8031D30C, s32 *, 0x10) = temp_r3_6;
-        HSD_ObjSetHeap(temp_r3_6, 0);
-        OSSetArenaLo((s32) lbl_80350CAC);
+            temp_r3_5 = fn_800ABBE4((s32) lbl_80350CA8, (s32) lbl_80350CAC);
+            lbl_803501C8 = temp_r3_5;
+            fn_800ABB64(temp_r3_5);
+            temp_r3_6 = lbl_80350CAC - lbl_80350CA8;
+            M2C_FIELD(lbl_8031D30C, s32 *, 0x10) = temp_r3_6;
+            HSD_ObjSetHeap(temp_r3_6, 0);
+            OSSetArenaLo((s32) lbl_80350CAC);
+        break;
     }
 }
 
 s32 HSD_MemAlloc(s32 arg0) {
-    s32 temp_r3;
+    u8 *temp_r3;
 
     if (arg0 == 0) {
         return 0;
     }
-    fn_80005840();
-    temp_r3 = OSAllocFromHeap(arg0);
-    switch (temp_r3) {
-    case 0:
-            __assert(&lbl_802A9C40, 0x179, &lbl_803501E0);
-        break;
+    temp_r3 = OSAllocFromHeap(fn_80005840(), arg0);
+    if (temp_r3 == NULL) {
+        __assert(lbl_802A9C40, 0x179, (s32) &lbl_803501E0);
     }
-    return temp_r3;
+    return (s32) temp_r3;
 }
 
 void HSD_Free(s32 arg0) {
@@ -395,15 +387,15 @@ s32 fn_801000E8(void) {
 
 void fn_801000F0(s32 arg0) {
     lbl_80350CD4 = arg0;
-    if ((u8) M2C_FIELD(&lbl_8031D320, u8 *, 0x19) != 0) {
+    if ((u8) M2C_FIELD(lbl_8031D320, u8 *, 0x19) != 0) {
         fn_800E517C(2, lbl_803501D0);
     } else {
         fn_800E517C(lbl_80350CBC, 0);
     }
-    fn_800E5304(M2C_FIELD(&lbl_8031D320, u8 *, 0x18), (u32) (M2C_FIELD(&lbl_8031D320, u16 *, 8) - M2C_FIELD(&lbl_8031D320, u16 *, 0x10)) >> 0x1FU);
+    fn_800E5304(M2C_FIELD(lbl_8031D320, u8 *, 0x18), (u32) (M2C_FIELD(lbl_8031D320, u16 *, 8) - M2C_FIELD(lbl_8031D320, u16 *, 0x10)) >> 0x1FU);
     if ((s32) lbl_80350CD0 != 0) {
         if (lbl_80350CD0 & 1) {
-            fn_800E1034();
+            fn_800E1034(arg0);
         }
         if (lbl_80350CD0 & 2) {
             GXInvalidateTexAll();
@@ -466,7 +458,7 @@ s32 fn_801001F0(u32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
     M2C_FIELD(sp8, s32 *, 0x1C) = arg7;
     if ((s32) lbl_80350CC0 != 0) {
         if ((s32) lbl_80350CCC == 0) {
-            OSReport((u8 *)&lbl_802A9C40 + 0xEC);
+            OSReport((u8 *)lbl_802A9C40 + 0xEC);
             lbl_80350CCC = 1;
         }
         return 0;
@@ -510,8 +502,8 @@ s32 fn_801001F0(u32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
         sp74[3] = *__va_arg(sp68, 1);
         sp74[4] = *__va_arg(sp68, 1);
         if ((u32) *__va_arg(sp68, 1) != 0U) {
-            OSReport((u8 *)&lbl_802A9C40 + 0x128);
-            OSReport((u8 *)&lbl_802A9C40 + 0x14C);
+            OSReport((u8 *)lbl_802A9C40 + 0x128);
+            OSReport((u8 *)lbl_802A9C40 + 0x14C);
         } else {
             fn_801094FC(sp74, 0x14);
             var_r30 = 1;
@@ -526,15 +518,15 @@ s32 fn_801001F0(u32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
         }
         break;
     case 2:
-        OSReport((u8 *)&lbl_802A9C40 + 0x128);
-        OSReport((u8 *)&lbl_802A9C40 + 0x188);
+        OSReport((u8 *)lbl_802A9C40 + 0x128);
+        OSReport((u8 *)lbl_802A9C40 + 0x188);
         if ((s32) *__va_arg(sp68, 1) == 0) {
             var_r30 = 1;
         }
         break;
     case 3:
-        OSReport((u8 *)&lbl_802A9C40 + 0x128);
-        OSReport((u8 *)&lbl_802A9C40 + 0x1C0);
+        OSReport((u8 *)lbl_802A9C40 + 0x128);
+        OSReport((u8 *)lbl_802A9C40 + 0x1C0);
         break;
     }
     return var_r30;

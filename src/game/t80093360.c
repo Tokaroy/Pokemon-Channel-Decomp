@@ -8,14 +8,14 @@ s32 Scr_PopInt();
 M2C_UNK fn_800A7008(s32, void *);
 f32 Scr_PopFloat();
 void *Scr_PopObject();
-M2C_UNK Scr_PushFloat(s32, f32);
+void Scr_PushFloat();
 extern f64 lbl_80351A98;
 extern f32 lbl_80351AA0;
 extern f32 lbl_80351AA4;
 void fn_80070D60();
 s32 fn_80071314();
 f32 PSMTXMultVecSR();
-extern M2C_UNK lbl_801DA060;
+extern M2C_UNK lbl_801DA060[];
 extern f32 lbl_80351AA8;
 M2C_UNK PSMTXMultVec(M2C_UNK *, f32 *, f32 *);
 M2C_UNK PSVECAdd(s32, f32 *, s32);
@@ -28,17 +28,17 @@ s32 scr_method_setPos(void *arg0);
 s32 scr_method_movePos(void *arg0);
 s32 scr_method_copyPos(s32 arg0);
 s32 fn_800936D0(s32 arg0, s32 arg1);
-void scr_method_getPosX(void);
-void scr_method_getPosY(void);
-void scr_method_getPosZ(void);
+void scr_method_getPosX(s32 arg0);
+void scr_method_getPosY(s32 arg0);
+void scr_method_getPosZ(s32 arg0);
 s32 fn_800937E0(s32 arg0, u8 arg1);
 void scr_method_setRotate(s32 arg0);
 void scr_method_setRotateDeg(s32 arg0);
 s32 scr_method_copyRotate(s32 arg0);
 s32 fn_800939B0(s32 arg0, s32 arg1, u8 arg2);
-void scr_method_getRotateX(void);
-void scr_method_getRotateY(void);
-void scr_method_getRotateZ(void);
+void scr_method_getRotateX(s32 arg0);
+void scr_method_getRotateY(s32 arg0);
+void scr_method_getRotateZ(s32 arg0);
 void fn_80093AF0(void *arg0, s32 arg1);
 s32 scr_method_getNormalizedRotateX(s32 arg0);
 s32 scr_method_getNormalizedRotateY(s32 arg0);
@@ -71,11 +71,7 @@ s32 scr_method_removeObject(void *arg0) {
         }
         goto block_9;
     }
-    if (temp_r3 & 2) {
-
-    } else {
-        var_r31 = NULL;
-    }
+    var_r31 = temp_r3 & 2 ? var_r31 : NULL;
     if (var_r31 != NULL) {
         fn_80079B1C(M2C_FIELD(temp_r30, s32 *, 0x38), M2C_FIELD(var_r31, s32 *, 0), 1);
         fn_800A7008(M2C_FIELD(var_r31, s32 *, 0x24), var_r31);
@@ -138,7 +134,7 @@ s32 scr_method_movePos(void *arg0) {
     f32 temp_f4;
     u8 *temp_r3;
 
-    temp_f30 = Scr_PopFloat((s32) arg0);
+    temp_f30 = Scr_PopFloat();
     temp_f31 = Scr_PopFloat((s32) arg0);
     sp8 = Scr_PopFloat((s32) arg0);
     spC = temp_f31;
@@ -167,8 +163,8 @@ s32 scr_method_copyPos(s32 arg0) {
 
     temp_r31 = Scr_PopObject();
     temp_r31_2 = Scr_PopObject(arg0);
-    M2C_FIELD(M2C_FIELD(temp_r31, u8 **, 0x20), M2C_UNK (**)(u8 *, M2C_UNK *), 0x3C)(temp_r31, &sp8);
     M2C_FIELD(M2C_FIELD(temp_r31_2, u8 **, 0x20), M2C_UNK (**)(u8 *, M2C_UNK *), 0x38)(temp_r31_2, &sp8);
+    M2C_FIELD(M2C_FIELD(temp_r31, u8 **, 0x20), M2C_UNK (**)(u8 *, M2C_UNK *), 0x3C)(temp_r31, &sp8);
     Scr_PushInt(arg0, 0);
     return 0;
 }
@@ -200,16 +196,16 @@ s32 fn_800936D0(s32 arg0, s32 arg1) {
 }
 #pragma pop
 
-void scr_method_getPosX(void) {
-    fn_800936D0((long)(0), (long)(0));
+void scr_method_getPosX(s32 arg0) {
+    fn_800936D0(arg0, 0);
 }
 
-void scr_method_getPosY(void) {
-    fn_800936D0((long)(1), (long)(0));
+void scr_method_getPosY(s32 arg0) {
+    fn_800936D0(arg0, 1);
 }
 
-void scr_method_getPosZ(void) {
-    fn_800936D0((long)(2), (long)(0));
+void scr_method_getPosZ(s32 arg0) {
+    fn_800936D0(arg0, 2);
 }
 
 s32 fn_800937E0(s32 arg0, u8 arg1) {
@@ -229,7 +225,7 @@ s32 fn_800937E0(s32 arg0, u8 arg1) {
     sp14[0] = sp8;
     sp14[1] = spC;
     sp14[2] = sp10;
-    temp_r3 = Scr_PopObject(arg0, spC, sp8);
+    temp_r3 = Scr_PopObject(arg0);
     if (arg1 != 0) {
         sp14[0] = (f32) ((f64) sp14[0] * lbl_80351A98);
         sp14[1] = (f32) ((f64) sp14[1] * lbl_80351A98);
@@ -288,16 +284,16 @@ s32 fn_800939B0(s32 arg0, s32 arg1, u8 arg2) {
     return 0;
 }
 
-void scr_method_getRotateX(void) {
-    fn_800939B0((long)(0), (long)(0), (unsigned char)(0));
+void scr_method_getRotateX(s32 arg0) {
+    fn_800939B0(arg0, 0, 0U);
 }
 
-void scr_method_getRotateY(void) {
-    fn_800939B0((long)(1), (long)(0), (unsigned char)(0));
+void scr_method_getRotateY(s32 arg0) {
+    fn_800939B0(arg0, 1, 0U);
 }
 
-void scr_method_getRotateZ(void) {
-    fn_800939B0((long)(2), (long)(0), (unsigned char)(0));
+void scr_method_getRotateZ(s32 arg0) {
+    fn_800939B0(arg0, 2, 0U);
 }
 
 void fn_80093AF0(void *arg0, s32 arg1) {
@@ -309,9 +305,9 @@ void fn_80093AF0(void *arg0, s32 arg1) {
 
     M2C_FIELD(M2C_FIELD(Scr_PopObject(arg0), u8 **, 0x20), M2C_UNK (**)(f32 *), 0x34)(sp14);
     fn_80070D60(&sp20, sp14[0], sp18, sp1C);
-    sp8[0] = M2C_FIELD(&lbl_801DA060, s32 *, 0);
-    sp8[1] = M2C_FIELD(&lbl_801DA060, s32 *, 4);
-    sp8[2] = M2C_FIELD(&lbl_801DA060, s32 *, 8);
+    sp8[0] = M2C_FIELD(lbl_801DA060, s32 *, 0);
+    sp8[1] = M2C_FIELD(lbl_801DA060, s32 *, 4);
+    sp8[2] = M2C_FIELD(lbl_801DA060, s32 *, 8);
     PSMTXMultVecSR((s32) &sp20, (s32) sp8, (s32) sp8);
     fn_80071314(sp8, (u8 *) arg1, 1U);
 }
@@ -319,17 +315,17 @@ void fn_80093AF0(void *arg0, s32 arg1) {
 s32 scr_method_getNormalizedRotateX(s32 arg0) {
     f32 sp8;
 
-    /* draft: did not compile: fn_80093AF0(&sp8); */
-    Scr_PushFloat(arg0, sp8);
+    fn_80093AF0((u8 *) arg0, (s32) &sp8);
+    Scr_PushFloat((u8 *) arg0, sp8);
     return 0;
 }
 
 s32 scr_method_getNormalizedRotateY(s32 arg0) {
-    s8 spC;
+    s32 spC;
     M2C_UNK sp8;
 
-    /* draft: did not compile: fn_80093AF0(&sp8); */
-    Scr_PushFloat(arg0, spC);
+    fn_80093AF0((u8 *) arg0, (s32) &sp8);
+    Scr_PushFloat((u8 *) arg0);
     return 0;
 }
 
@@ -371,26 +367,26 @@ void fn_80093C40(s32 arg0, s32 arg1) {
 s32 scr_method_localToWorldX(s32 arg0) {
     f32 sp8;
 
-    /* draft: did not compile: fn_80093C40(&sp8); */
-    Scr_PushFloat(arg0, sp8);
+    fn_80093C40((long)((u8 *) arg0), (s32) &sp8);
+    Scr_PushFloat((u8 *) arg0, sp8);
     return 0;
 }
 
 s32 scr_method_localToWorldY(s32 arg0) {
-    s8 spC;
+    s32 spC;
     M2C_UNK sp8;
 
-    /* draft: did not compile: fn_80093C40(&sp8); */
-    Scr_PushFloat(arg0, spC);
+    fn_80093C40((long)((u8 *) arg0), (s32) &sp8);
+    Scr_PushFloat((u8 *) arg0);
     return 0;
 }
 
 s32 scr_method_localToWorldZ(s32 arg0) {
-    s8 sp10;
+    s32 sp10;
     M2C_UNK sp8;
 
-    /* draft: did not compile: fn_80093C40(&sp8); */
-    Scr_PushFloat(arg0, sp10);
+    fn_80093C40((long)((u8 *) arg0), (s32) &sp8);
+    Scr_PushFloat((u8 *) arg0);
     return 0;
 }
 

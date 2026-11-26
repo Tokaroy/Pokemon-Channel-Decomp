@@ -1,7 +1,7 @@
 /* Automatic first draft: m2c output made compilable. Not matching yet. */
 #include "draft.h"
 
-extern M2C_UNK gTRKState;
+extern M2C_UNK gTRKState[];
 M2C_UNK TRK_flush_cache();
 M2C_UNK TRKConstructEvent(M2C_UNK *, M2C_UNK);
 M2C_UNK TRKPostEvent(M2C_UNK *);
@@ -74,7 +74,7 @@ void TRK_main(void);
 void TRKLoadContext(void *arg0, s32 arg1);
 
 s32 TRKTargetStopped(void) {
-    return M2C_FIELD(&gTRKState, s32 *, 0x98);
+    return M2C_FIELD(gTRKState, s32 *, 0x98);
 }
 
 

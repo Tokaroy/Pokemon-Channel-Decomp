@@ -64,17 +64,16 @@ void __OSUnhandledException();
 
 
 u32 fn_800C4D08(s32 arg0, s32 arg1, s32 arg2) {
-    s32 var_r28;
+    u32 var_r31;
     s32 var_r29;
     u32 temp_r3;
-    u32 var_r31;
+    s32 var_r28;
 
     var_r28 = arg0;
     var_r29 = arg1;
     temp_r3 = (u32) (arg2 + 0x1F) >> 5U;
     var_r31 = temp_r3;
-loop_6:
-    if (var_r31 != 0) {
+    while (var_r31 != 0) {
         if (var_r31 < 0x80U) {
             LCLoadBlocks(var_r28, var_r29, var_r31);
             var_r31 = 0;
@@ -84,23 +83,21 @@ loop_6:
             var_r28 += 0x1000;
             var_r29 += 0x1000;
         }
-        goto loop_6;
     }
     return (u32) (temp_r3 + 0x7F) >> 7U;
 }
 
 u32 LCStoreData(s32 arg0, s32 arg1, s32 arg2) {
-    s32 var_r28;
+    u32 var_r31;
     s32 var_r29;
     u32 temp_r3;
-    u32 var_r31;
+    s32 var_r28;
 
     var_r28 = arg0;
     var_r29 = arg1;
     temp_r3 = (u32) (arg2 + 0x1F) >> 5U;
     var_r31 = temp_r3;
-loop_6:
-    if (var_r31 != 0) {
+    while (var_r31 != 0) {
         if (var_r31 < 0x80U) {
             LCStoreBlocks(var_r28, var_r29, var_r31);
             var_r31 = 0;
@@ -110,7 +107,6 @@ loop_6:
             var_r28 += 0x1000;
             var_r29 += 0x1000;
         }
-        goto loop_6;
     }
     return (u32) (temp_r3 + 0x7F) >> 7U;
 }

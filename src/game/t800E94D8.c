@@ -3,7 +3,7 @@
 extern M2C_UNK lbl_80350090;
 M2C_UNK HSD_Panic(M2C_UNK *, M2C_UNK, M2C_UNK *);
 M2C_UNK OSReport(M2C_UNK *, u32, M2C_UNK *);
-extern M2C_UNK lbl_802A866C;
+extern M2C_UNK lbl_802A866C[];
 extern M2C_UNK lbl_8035009C;
 
 s32 hsdNew(M2C_UNK *);
@@ -146,7 +146,7 @@ s32 HSD_Index2TexMtx(u32 arg0) {
     case 10:
         return 0x3C;
     default:
-        OSReport(&lbl_802A866C, arg0, &lbl_802A866C);
+        OSReport(lbl_802A866C, arg0, lbl_802A866C);
         HSD_Panic(&lbl_80350078, 0x76F, &lbl_8035009C);
         return 0x3C;
     }

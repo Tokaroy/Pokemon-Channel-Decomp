@@ -1,7 +1,7 @@
 /* Automatic first draft: m2c output made compilable. Not matching yet. */
 #include "draft.h"
 
-extern M2C_UNK lbl_8033AE00;
+extern M2C_UNK lbl_8033AE00[];
 extern M2C_UNK lbl_8033AE40;
 extern f32 lbl_80352260;
 M2C_UNK __cvt_fp2unsigned();
@@ -125,7 +125,7 @@ void fn_80124EC8(void) {
         /* draft: did not compile: var_r5 = temp_r5 + 0x10; */
         var_ctr -= 1;
     } while (var_ctr != 0);
-    var_r3 = &lbl_8033AE00;
+    var_r3 = lbl_8033AE00;
     var_ctr_2 = 2;
     do {
         M2C_FIELD(var_r3, s8 *, 0) = 0xFF;

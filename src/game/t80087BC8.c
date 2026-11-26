@@ -25,7 +25,7 @@ M2C_UNK method_getAspect(s32);
 void method_setCameraGoal();
 void method_setCameraGoalRel();
 M2C_UNK fn_80017814(s32, s32);
-s32 __cvt_fp2unsigned(f32);
+s32 __cvt_fp2unsigned(u32);
 M2C_UNK method_setCameraGoalDistance(f32);
 void method_beginCreatePath();
 void method_addPathPoint();
@@ -48,11 +48,11 @@ s32 scr_GetCamera(void *arg0);
 s32 scr_CreateCamera(void *arg0);
 s32 scr_method_setInterest(void *arg0);
 s32 hsdFreeMemPiece_80087E6C(s32 arg0, u8 arg1);
-void scr_method_setFovDeg(void);
-void scr_method_setFovRad(void);
+void scr_method_setFovDeg(s32 arg0);
+void scr_method_setFovRad(s32 arg0);
 s32 fn_80087F40(s32 arg0, u8 arg1);
-void scr_method_getFovDeg(void);
-void scr_method_getFovRad(void);
+void scr_method_getFovDeg(s32 arg0);
+void scr_method_getFovRad(s32 arg0);
 s32 scr_method_getAspect(s32 arg0);
 s32 scr_method_setCameraGoal(void *arg0);
 s32 scr_method_setCameraGoalRel(void *arg0);
@@ -163,12 +163,12 @@ s32 hsdFreeMemPiece_80087E6C(s32 arg0, u8 arg1) {
     return 0;
 }
 
-void scr_method_setFovDeg(void) {
-    hsdFreeMemPiece_80087E6C((long)(1), (unsigned char)(0));
+void scr_method_setFovDeg(s32 arg0) {
+    hsdFreeMemPiece_80087E6C((long)((u8 *) arg0), 1U);
 }
 
-void scr_method_setFovRad(void) {
-    hsdFreeMemPiece_80087E6C((long)(0), (unsigned char)(0));
+void scr_method_setFovRad(s32 arg0) {
+    hsdFreeMemPiece_80087E6C((long)((u8 *) arg0), 0U);
 }
 
 s32 fn_80087F40(s32 arg0, u8 arg1) {
@@ -182,12 +182,12 @@ s32 fn_80087F40(s32 arg0, u8 arg1) {
     return 0;
 }
 
-void scr_method_getFovDeg(void) {
-    fn_80087F40((long)(1), (unsigned char)(0));
+void scr_method_getFovDeg(s32 arg0) {
+    fn_80087F40(arg0, 1U);
 }
 
-void scr_method_getFovRad(void) {
-    fn_80087F40((long)(0), (unsigned char)(0));
+void scr_method_getFovRad(s32 arg0) {
+    fn_80087F40(arg0, 0U);
 }
 
 s32 scr_method_getAspect(s32 arg0) {
@@ -197,8 +197,8 @@ s32 scr_method_getAspect(s32 arg0) {
 }
 
 s32 scr_method_setCameraGoal(void *arg0) {
-    f32 sp2C[3];
-    f32 sp20[3];
+    s32 sp2C[3];
+    s32 sp20[3];
     f32 sp1C;
     f32 sp18;
     f32 sp14;
@@ -232,8 +232,8 @@ s32 scr_method_setCameraGoal(void *arg0) {
 }
 
 s32 scr_method_setCameraGoalRel(void *arg0) {
-    f32 sp2C[3];
-    f32 sp20[3];
+    s32 sp2C[3];
+    s32 sp20[3];
     f32 sp1C;
     f32 sp18;
     f32 sp14;
@@ -272,7 +272,7 @@ s32 scr_method_setCameraGoalObject(s32 arg0) {
 
     temp_f31 = (f32) Scr_PopInt();
     /* draft: did not compile: temp_r31 = Scr_PopObject_0100(arg0); */
-    Scr_PushInt(arg0, 0);
+    Scr_PushInt(arg0);
     fn_80017814(temp_r31, __cvt_fp2unsigned(temp_f31));
     return 0;
 }
@@ -294,7 +294,7 @@ s32 scr_method_beginCreatePath(void *arg0) {
 }
 
 s32 scr_method_addPathPoint(void *arg0) {
-    f32 sp14[3];
+    s32 sp14[3];
     f32 sp10;
     f32 spC;
     f32 sp8;
@@ -375,9 +375,7 @@ s32 scr_method_setRailMode(s32 arg0) {
     s32 var_r30;
 
     var_r30 = 0;
-    if (Scr_FetchInt() == 3) {
-        var_r30 = Scr_PopInt(arg0);
-    }
+    var_r30 = Scr_FetchInt() != 3 ? var_r30 : Scr_PopInt(arg0);
     temp_r31 = Scr_PopInt(arg0);
     temp_r31_2 = (long)(Scr_PopObject_0100(arg0));
     fn_80018140(temp_r31 != 0);
@@ -411,6 +409,6 @@ s32 scr_method_getInterestY(s32 arg0) {
 
     Scr_PopObject_0100();
     fn_80016FC8(&sp8);
-    Scr_PushFloat(arg0, spC);
+    Scr_PushFloat(arg0);
     return 0;
 }

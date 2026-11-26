@@ -40,7 +40,7 @@ M2C_UNK HSD_WObjSetPosition(u32, s32);
 u32 HSD_WObjAlloc();
 extern M2C_UNK lbl_802A923C;
 M2C_UNK HSD_WObjGetPosition();
-extern M2C_UNK lbl_802A924C;
+extern M2C_UNK lbl_802A924C[];
 M2C_UNK OSReport(M2C_UNK *);
 void *HSD_WObjLoadDesc(s32);
 M2C_UNK HSD_Panic(M2C_UNK *, M2C_UNK, M2C_UNK *);
@@ -99,7 +99,7 @@ void fn_800F116C(void *arg0, s32 arg1) {
     if ((u32) M2C_FIELD(arg0, u32 *, 0x1C) == 0U) {
         M2C_FIELD(arg0, u32 *, 0x1C) = HSD_WObjAlloc();
         if ((u32) M2C_FIELD(arg0, u32 *, 0x1C) == 0U) {
-            __assert(&lbl_803500F0, 0x58A, &lbl_802A924C);
+            __assert(&lbl_803500F0, 0x58A, lbl_802A924C);
         }
     }
     HSD_WObjSetPosition(M2C_FIELD(arg0, u32 *, 0x1C), arg1);

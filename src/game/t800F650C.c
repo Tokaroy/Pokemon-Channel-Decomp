@@ -6,13 +6,13 @@ extern M2C_UNK lbl_802A9618;
 
 void **hsdNew();
 u32 hsdSearchClassInfo();
-M2C_UNK __assert(M2C_UNK *, M2C_UNK, M2C_UNK *);
+M2C_UNK __assert();
 extern M2C_UNK lbl_80350148;
 extern M2C_UNK lbl_80350150;
-extern M2C_UNK lbl_802A9468;
+extern M2C_UNK lbl_802A9468[];
 extern M2C_UNK *lbl_80350C50;
 M2C_UNK HSD_JObjUnrefThis(void *);
-void *HSD_IDGetDataFromTable(M2C_UNK, u32, M2C_UNK);
+void *HSD_IDGetDataFromTable();
 M2C_UNK GXClearVtxDesc();
 extern s32 lbl_80350C64;
 extern s32 lbl_80350C68;
@@ -72,11 +72,7 @@ s32 HSD_PObjAlloc(void) {
     s32 temp_r3;
 
     var_r3 = lbl_80350C50;
-    if (var_r3 != NULL) {
-
-    } else {
-        var_r3 = &lbl_802A9468;
-    }
+    var_r3 = var_r3 != NULL ? var_r3 : lbl_802A9468;
     temp_r3 = (long)(hsdNew(var_r3));
     if (temp_r3 == 0) {
         __assert(&lbl_80350148, 0x2A9, &lbl_80350150);
@@ -97,8 +93,7 @@ void HSD_PObjResolveRefsAll(void *arg0, void *arg1, M2C_UNK arg_sp0) {
 
     var_r30 = arg0;
     var_r31 = arg1;
-loop_31:
-    if ((var_r30 != NULL) && (var_r31 != NULL)) {
+    while ((var_r30 != NULL) && (var_r31 != NULL)) {
         if ((var_r30 != NULL) && (var_r31 != NULL)) {
             temp_r0 = M2C_FIELD(var_r30, u16 *, 0xC) & 0x3000;
             switch (temp_r0) {                      /* irregular */
@@ -109,35 +104,35 @@ loop_31:
                     if (var_r26 == NULL) {
 
                     } else {
-loop_21:
-                        if (var_r27 != NULL) {
-                            var_r25 = *var_r26;
-                            if (var_r25 == NULL) {
+                        while (1) {
+                            if (var_r27 != NULL) {
+                                var_r25 = *var_r26;
+                                if (var_r25 == NULL) {
 
-                            } else {
-                                var_r28 = M2C_FIELD(var_r27, void **, 4);
-loop_18:
-                                if ((var_r28 != NULL) && ((u32) *var_r25 != 0U)) {
-                                    HSD_JObjUnrefThis(M2C_FIELD(var_r28, void **, 4));
-                                    M2C_FIELD(var_r28, void **, 4) = HSD_IDGetDataFromTable(0, *var_r25, 0);
-                                    if ((void *) M2C_FIELD(var_r28, void **, 4) == NULL) {
-                                        __assert(&lbl_80350148, 0x2CA, &lbl_802A9468 + 0xA0);
-                                    }
-                                    temp_r4 = M2C_FIELD(var_r28, void **, 4);
-                                    if (temp_r4 != NULL) {
-                                        M2C_FIELD(temp_r4, u16 *, 6) = (u16) (M2C_FIELD(temp_r4, u16 *, 6) + 1);
-                                        if ((u16) M2C_FIELD(temp_r4, u16 *, 6) == 0) {
-                                            __assert(&lbl_802A9468 + 0xAC, 0x9E, &lbl_802A9468 + 0xB8);
+                                } else {
+                                    var_r28 = M2C_FIELD(var_r27, void **, 4);
+                                    while ((var_r28 != NULL) && ((u32) *var_r25 != 0U)) {
+                                        HSD_JObjUnrefThis(M2C_FIELD(var_r28, void **, 4));
+                                        M2C_FIELD(var_r28, void **, 4) = HSD_IDGetDataFromTable(0, *var_r25, 0);
+                                        if ((void *) M2C_FIELD(var_r28, void **, 4) == NULL) {
+                                            __assert(&lbl_80350148, 0x2CA);
                                         }
+                                        temp_r4 = M2C_FIELD(var_r28, void **, 4);
+                                        if (temp_r4 != NULL) {
+                                            M2C_FIELD(temp_r4, u16 *, 6) = (u16) (M2C_FIELD(temp_r4, u16 *, 6) + 1);
+                                            if ((u16) M2C_FIELD(temp_r4, u16 *, 6) == 0) {
+                                                __assert(lbl_802A9468 + 0xAC, 0x9E, lbl_802A9468 + 0xB8);
+                                            }
+                                        }
+                                        var_r28 = M2C_FIELD(var_r28, void **, 0);
+                                        var_r25 += 8;
                                     }
-                                    var_r28 = M2C_FIELD(var_r28, void **, 0);
-                                    var_r25 += 8;
-                                    goto loop_18;
+                                    var_r27 = M2C_FIELD(var_r27, void **, 0);
+                                    var_r26 += 4;
+                                    continue;
                                 }
-                                var_r27 = M2C_FIELD(var_r27, void **, 0);
-                                var_r26 += 4;
-                                goto loop_21;
                             }
+                            break;
                         }
                     }
                 }
@@ -146,15 +141,15 @@ loop_18:
                 HSD_JObjUnrefThis(M2C_FIELD(var_r30, void **, 0x14));
                 M2C_FIELD(var_r30, void **, 0x14) = NULL;
                 if ((u32 **) M2C_FIELD(var_r31, u32 ***, 0x14) != NULL) {
-                    M2C_FIELD(var_r30, void **, 0x14) = HSD_IDGetDataFromTable((long)(0), (unsigned long)(0U), (long)(0));
+                    M2C_FIELD(var_r30, void **, 0x14) = HSD_IDGetDataFromTable((long)(0), (unsigned long)(0U));
                     if ((void *) M2C_FIELD(var_r30, void **, 0x14) == NULL) {
-                        __assert(&lbl_80350148, 0x2E5, &lbl_802A9468 + 0xE0);
+                        __assert(&lbl_80350148, 0x2E5, lbl_802A9468 + 0xE0);
                     }
                     temp_r4_2 = M2C_FIELD(var_r30, void **, 0x14);
                     if (temp_r4_2 != NULL) {
                         M2C_FIELD(temp_r4_2, u16 *, 6) = (u16) (M2C_FIELD(temp_r4_2, u16 *, 6) + 1);
                         if ((u16) M2C_FIELD(temp_r4_2, u16 *, 6) == 0) {
-                            __assert(&lbl_802A9468 + 0xAC, 0x9E, &lbl_802A9468 + 0xB8);
+                            __assert(lbl_802A9468 + 0xAC, 0x9E, lbl_802A9468 + 0xB8);
                         }
                     }
                 }
@@ -163,7 +158,6 @@ loop_18:
         }
         var_r30 = M2C_FIELD(var_r30, void **, 4);
         var_r31 = M2C_FIELD(var_r31, void **, 4);
-        goto loop_31;
     }
 }
 

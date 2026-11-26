@@ -260,7 +260,7 @@ void __OSReadROMAsync(void)
 u32 OSGetSoundMode(void)
 {
 	OSSram* sram;
-	u32 mode;
+	u8 mode;
 	STACK_PAD_VAR(1); // dumbass compiler
 
 	sram = LockSram(0);
@@ -408,6 +408,8 @@ void __OSSetBootMode(void)
 /**
  * This was moved from Pad.c
  */
+#pragma push
+#pragma optimize_for_size on
 u16 OSGetWirelessID(s32 channel)
 {
 	OSSramEx* sram;
@@ -418,6 +420,7 @@ u16 OSGetWirelessID(s32 channel)
 	__OSUnlockSramEx(FALSE);
 	return id;
 }
+#pragma pop
 
 /**
  * This was moved from Pad.c

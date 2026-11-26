@@ -29,7 +29,7 @@ M2C_UNK TRKTargetAddExceptionInfo(void *);
 M2C_UNK TRKTargetAddStopInfo(void *);
 extern M2C_UNK gTRKExceptionStatus_802B0F14;
 M2C_UNK TRKPostInterruptEvent(s32, s32, s32, s32, s32, s32, s32, s32);
-extern M2C_UNK gTRKState;
+extern M2C_UNK gTRKState[];
 extern M2C_UNK lbl_801DB288;
 extern M2C_UNK lbl_801DB2D8;
 extern M2C_UNK lbl_8034BEE4;
@@ -119,5 +119,5 @@ void TRKTargetSetStopped(s32 arg0);
 
 
 void TRKTargetSetStopped(s32 arg0) {
-    M2C_FIELD(&gTRKState, s32 *, 0x98) = arg0;
+    M2C_FIELD(gTRKState, s32 *, 0x98) = arg0;
 }

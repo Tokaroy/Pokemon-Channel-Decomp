@@ -36,16 +36,15 @@ void fn_80063A40(void *arg0, M2C_UNK arg_sp0) {
     M2C_UNK (*temp_r12_2)(u8 *, s32);
     M2C_UNK *var_r3;
     M2C_UNK *var_r3_2;
-    s32 var_r26;
+    u8 *temp_r31;
     s32 var_r27;
     s32 var_r27_2;
     s32 var_r28;
     u8 temp_r0;
     u8 temp_r3;
     u8 temp_r4;
-    u8 temp_r5;
     u8 temp_r5_2;
-    u8 *temp_r31;
+    s32 var_r26;
     u8 *temp_r4_2;
     u8 *temp_r4_3;
     u8 *temp_r5_3;
@@ -59,11 +58,10 @@ void fn_80063A40(void *arg0, M2C_UNK arg_sp0) {
         return;
     }
     temp_r31 = M2C_FIELD(arg0, u8 **, 0x10);
-    temp_r5 = M2C_FIELD(temp_r31, u8 *, 2);
-    M2C_FIELD(temp_r31, u8 *, 2) = (u8) (temp_r5 | 4);
     temp_r5_2 = M2C_FIELD(temp_r31, u8 *, 2);
     temp_r0 = (M2C_FIELD(temp_r31, u8 *, 0) & ~temp_r5_2) | (M2C_FIELD(temp_r31, u8 *, 1) & temp_r5_2);
-    temp_r3 = (u8) ((M2C_FIELD(temp_r31, u8 *, 0) & ~temp_r5) | (M2C_FIELD(temp_r31, u8 *, 1) & temp_r5)) ^ temp_r0;
+    M2C_FIELD(temp_r31, u8 *, 2) = (u8) ((M2C_FIELD(temp_r31, u8 *, 2)) | 4);
+    temp_r3 = ((M2C_FIELD(temp_r31, u8 *, 0) & ~(M2C_FIELD(temp_r31, u8 *, 2))) | (M2C_FIELD(temp_r31, u8 *, 1) & (M2C_FIELD(temp_r31, u8 *, 2)))) ^ temp_r0;
     if (temp_r3 != 0) {
         if (((u32) M2C_FIELD(temp_r31, u32 *, 0x50) != 0U) && (((M2C_UNK (*)(u32)) M2C_FIELD(temp_r31, M2C_UNK (**)(u32), 0x54)) != NULL)) {
             var_r25 = temp_r31;
@@ -88,7 +86,7 @@ void fn_80063A40(void *arg0, M2C_UNK arg_sp0) {
             var_r27_2 = 0;
             var_r28 = 1;
             do {
-                if (temp_r3 & var_r28) {
+                if (var_r28 & temp_r3) {
                     temp_r12_2 = M2C_FIELD(var_r25_2, M2C_UNK (**)(u8 *, s32), 0x10);
                     if ((temp_r12_2 != NULL) && (var_r28 & (temp_r0 ^ M2C_FIELD(temp_r31, u8 *, 5)))) {
                         temp_r12_2(temp_r31, M2C_FIELD(var_r25_2, s32 *, 0x30));
@@ -136,14 +134,16 @@ void fn_80063C9C(s32 arg0, s32 arg1) {
     /* draft: did not compile: var_r4 = arg1 + 0x40; */
     /* draft: did not compile: var_r3 = arg0 + 0x40; */
     var_r5 += 0x10;
-loop_2:
-    temp_cr0_eq = var_r5 == 0;
-    var_r5 -= 1;
-    var_r4 -= 4;
-    var_r3 -= 4;
-    if (temp_cr0_eq == 0) {
-        *var_r3 = *var_r4;
-        goto loop_2;
+    while (1) {
+        temp_cr0_eq = var_r5 == 0;
+        var_r5 -= 1;
+        var_r4 -= 4;
+        var_r3 -= 4;
+        if (temp_cr0_eq == 0) {
+            *var_r3 = *var_r4;
+            continue;
+        }
+        break;
     }
 }
 

@@ -50,6 +50,8 @@ inline BOOL IsStreamEnabled(void) {
     return FALSE;
 }
 
+#pragma push
+#pragma peephole off
 void __OSReboot(u32 resetCode, u32 bootDol) {
     OSContext exceptionContext;
     OSTime time;
@@ -111,3 +113,4 @@ void __OSReboot(u32 resetCode, u32 bootDol) {
     ICFlashInvalidate();
     Run((void*)OS_BOOTROM_ADDR);
 }
+#pragma pop

@@ -201,9 +201,9 @@ static void DoDepopFade(long* dspStart, s16* dspDelta, long* hostSum) {
 
 static void HandleDepopVoice(DSPstudioinfo* stp, DSPvoice* dsp_vptr) {
   _PB* pb; // r31
-  dsp_vptr->postBreak = 0;
   dsp_vptr->pb->state = 0;
   pb = dsp_vptr->pb;
+  dsp_vptr->postBreak = 0;
   AddDpop(&stp->hostDPopSum.l, pb->dpop.aL);
   AddDpop(&stp->hostDPopSum.r, pb->dpop.aR);
 

@@ -77,10 +77,8 @@ void fn_800E15B0(void) {
     s32 temp_r31;
 
     temp_r31 = OSDisableInterrupts();
-loop_2:
-    if ((u8) lbl_80350B80 == 0) {
+    while ((u8) lbl_80350B80 == 0) {
         OSSleepThread(&lbl_80350B84);
-        goto loop_2;
     }
     OSRestoreInterrupts(temp_r31);
 }

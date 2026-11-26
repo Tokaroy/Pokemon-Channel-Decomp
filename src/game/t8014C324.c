@@ -93,7 +93,7 @@ s32 fn_8014C324(M2C_UNK **arg0, s32 arg1) {
     M2C_UNK *var_r28_2;
     M2C_UNK *var_r28_3;
     M2C_UNK *var_r31;
-    s32 temp_r0;
+    u8 temp_r0;
     s32 temp_r0_2;
     s32 temp_r5;
     s32 temp_r5_2;
@@ -103,8 +103,8 @@ s32 fn_8014C324(M2C_UNK **arg0, s32 arg1) {
     s32 temp_r8_2;
     s32 temp_r9;
     s32 temp_r9_2;
-    u32 var_r28;
-    u32 var_r30;
+    s32 var_r28;
+    s32 var_r30;
     u32 var_r31_2;
     u32 var_r3;
 
@@ -113,7 +113,7 @@ s32 fn_8014C324(M2C_UNK **arg0, s32 arg1) {
         var_r30 = 0x50;
     }
     var_r31 = *arg0;
-    if (var_r31 != NULL) {
+    if (!var_r31) {
 
     } else {
         var_r28 = (var_r30 + 0x1F) & 0xFFFFFFF8;
@@ -130,13 +130,13 @@ s32 fn_8014C324(M2C_UNK **arg0, s32 arg1) {
             temp_r7 = (s32) var_r31 | 1;
             temp_r0 = var_r28 - 0x18;
             temp_r9 = M2C_FIELD(var_r31, s32 *, 0xC);
-            *(var_r31 + temp_r8) = temp_r9;
+            *(s32 *)((u8 *)var_r31 + temp_r8) = temp_r9;
             M2C_FIELD(var_r31, s32 *, 0x14) = temp_r7;
             M2C_FIELD(var_r31, s32 *, 0x10) = temp_r0;
             M2C_FIELD((var_r28 + temp_r4), s32 *, -0x1C) = temp_r0;
             M2C_FIELD(var_r31, s32 *, 8) = temp_r0;
             temp_r5 = M2C_FIELD(var_r31, s32 *, 0xC) & 0xFFFFFFF8;
-            *(var_r31 + (temp_r5 - 4)) = 0;
+            *(f32 *)((u8 *)var_r31 + (temp_r5 - 4)) = 0;
             Block_link(temp_r4, (long *)(temp_r5), 0, temp_r7, temp_r8, temp_r9);
             temp_r3 = *arg0;
             if (temp_r3 != NULL) {
@@ -156,59 +156,59 @@ s32 fn_8014C324(M2C_UNK **arg0, s32 arg1) {
     if (var_r31 == NULL) {
         return 0;
     }
-loop_13:
-    if (var_r30 <= (u32) M2C_FIELD(var_r28_2, u32 *, 8)) {
-        var_r3 = (unsigned long)(Block_subBlock(var_r28_2, var_r30));
-        if (var_r3 != 0U) {
-            *arg0 = var_r28_2;
-            goto block_27;
-        }
-    }
-    var_r28_2 = M2C_FIELD(var_r28_2, M2C_UNK **, 4);
-    if (var_r28_2 == (M2C_UNK *) *arg0) {
-        var_r31_2 = (var_r30 + 0x1F) & 0xFFFFFFF8;
-        if (var_r31_2 < 0x10000U) {
-            var_r31_2 = 0x10000;
-        }
-        var_r28_3 = fn_80005908(var_r31_2);
-        if (var_r28_3 == NULL) {
-            var_r28_3 = NULL;
-        } else {
-            temp_r4_2 = var_r28_3 + 0x10;
-            M2C_FIELD(var_r28_3, s32 *, 0xC) = (s32) (var_r31_2 | 3);
-            temp_r8_2 = var_r31_2 - 8;
-            temp_r7_2 = (s32) var_r28_3 | 1;
-            temp_r0_2 = var_r31_2 - 0x18;
-            temp_r9_2 = M2C_FIELD(var_r28_3, s32 *, 0xC);
-            *(var_r28_3 + temp_r8_2) = temp_r9_2;
-            M2C_FIELD(var_r28_3, s32 *, 0x14) = temp_r7_2;
-            M2C_FIELD(var_r28_3, s32 *, 0x10) = temp_r0_2;
-            M2C_FIELD((var_r31_2 + temp_r4_2), s32 *, -0x1C) = temp_r0_2;
-            M2C_FIELD(var_r28_3, s32 *, 8) = temp_r0_2;
-            temp_r5_2 = M2C_FIELD(var_r28_3, s32 *, 0xC) & 0xFFFFFFF8;
-            *(var_r28_3 + (temp_r5_2 - 4)) = 0;
-            Block_link(temp_r4_2, temp_r5_2, 0, temp_r7_2, temp_r8_2, temp_r9_2);
-            temp_r3_2 = *arg0;
-            if (temp_r3_2 != NULL) {
-                M2C_FIELD(var_r28_3, M2C_UNK **, 0) = (long *)(*temp_r3_2);
-                M2C_FIELD(M2C_FIELD(var_r28_3, M2C_UNK **, 0), M2C_UNK **, 4) = var_r28_3;
-                M2C_FIELD(var_r28_3, M2C_UNK **, 4) = (M2C_UNK *) *arg0;
-                **arg0 = (long)(var_r28_3);
-                *arg0 = var_r28_3;
-            } else {
-                *arg0 = var_r28_3;
-                M2C_FIELD(var_r28_3, M2C_UNK **, 0) = var_r28_3;
-                M2C_FIELD(var_r28_3, M2C_UNK **, 4) = var_r28_3;
+    while (1) {
+        if (var_r30 <= (u32) M2C_FIELD(var_r28_2, u32 *, 8)) {
+            var_r3 = (unsigned long)(Block_subBlock(var_r28_2, var_r30));
+            if (var_r3 != 0U) {
+                *arg0 = var_r28_2;
+                goto block_27;
             }
         }
-        if (var_r28_3 == NULL) {
-            return 0;
-        }
-        var_r3 = (unsigned long)(Block_subBlock(var_r28_3, var_r30));
+        var_r28_2 = M2C_FIELD(var_r28_2, M2C_UNK **, 4);
+        if (var_r28_2 == (M2C_UNK *) *arg0) {
+            var_r31_2 = (var_r30 + 0x1F) & 0xFFFFFFF8;
+            if (var_r31_2 < 0x10000U) {
+                var_r31_2 = 0x10000;
+            }
+            var_r28_3 = fn_80005908(var_r31_2);
+            if (var_r28_3 == NULL) {
+                var_r28_3 = NULL;
+            } else {
+                temp_r4_2 = var_r28_3 + 0x10;
+                M2C_FIELD(var_r28_3, s32 *, 0xC) = (s32) (var_r31_2 | 3);
+                temp_r8_2 = var_r31_2 - 8;
+                temp_r7_2 = (s32) var_r28_3 | 1;
+                temp_r0_2 = var_r31_2 - 0x18;
+                temp_r9_2 = M2C_FIELD(var_r28_3, s32 *, 0xC);
+                *(((u8 *)var_r28_3) + temp_r8_2) = temp_r9_2;
+                M2C_FIELD(var_r28_3, s32 *, 0x14) = temp_r7_2;
+                M2C_FIELD(var_r28_3, s32 *, 0x10) = temp_r0_2;
+                M2C_FIELD((var_r31_2 + temp_r4_2), s32 *, -0x1C) = temp_r0_2;
+                M2C_FIELD(var_r28_3, s32 *, 8) = temp_r0_2;
+                temp_r5_2 = M2C_FIELD(var_r28_3, s32 *, 0xC) & 0xFFFFFFF8;
+                *(f32 *)((u8 *)var_r28_3 + (temp_r5_2 - 4)) = 0;
+                Block_link(temp_r4_2, temp_r5_2, 0, temp_r7_2, temp_r8_2, temp_r9_2);
+                temp_r3_2 = *arg0;
+                if (temp_r3_2 != NULL) {
+                    M2C_FIELD(var_r28_3, M2C_UNK **, 0) = (long *)(*temp_r3_2);
+                    M2C_FIELD(M2C_FIELD(var_r28_3, M2C_UNK **, 0), M2C_UNK **, 4) = var_r28_3;
+                    M2C_FIELD(var_r28_3, M2C_UNK **, 4) = (M2C_UNK *) *arg0;
+                    **arg0 = (long)(var_r28_3);
+                    *arg0 = var_r28_3;
+                } else {
+                    *arg0 = var_r28_3;
+                    M2C_FIELD(var_r28_3, M2C_UNK **, 0) = var_r28_3;
+                    M2C_FIELD(var_r28_3, M2C_UNK **, 4) = var_r28_3;
+                }
+            }
+            if (var_r28_3 == NULL) {
+                return 0;
+            }
+            var_r3 = (unsigned long)(Block_subBlock(var_r28_3, var_r30));
 block_27:
-        return var_r3 + 8;
+            return var_r3 + 8;
+        }
     }
-    goto loop_13;
 }
 
 

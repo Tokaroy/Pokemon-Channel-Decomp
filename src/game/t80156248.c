@@ -118,7 +118,7 @@ f64 ArcTan(f64 farg0) {
         if ((temp_r5 > 0x7FF00000) || (((u32) (temp_r5 + 0x80100000) == 0U) && (unkspC != 0))) {
             return 2.0 * sp8;
         }
-        if (temp_r6 > 0) {
+        if ((s32) temp_r6 > 0) {
             return M2C_FIELD(&lbl_801DB1A0, f64 *, 0x18) + M2C_FIELD(&lbl_801DB1A0, f64 *, 0x38);
         }
         return -M2C_FIELD(&lbl_801DB1A0, f64 *, 0x18) - M2C_FIELD(&lbl_801DB1A0, f64 *, 0x38);
@@ -156,7 +156,7 @@ block_20:
     if (var_r0 < 0) {
         return -((sp8 * (temp_f0 + temp_f2)) - sp8);
     }
-    temp_r3 = &lbl_801DB1A0 + (var_r0 * 8);
+    temp_r3 = ((u8 *)&lbl_801DB1A0) + (var_r0 * 8);
     var_f1 = M2C_FIELD(temp_r3, f64 *, 0) - (((sp8 * (temp_f0 + temp_f2)) - M2C_FIELD(temp_r3, f64 *, 0x20)) - sp8);
     if (temp_r6 < 0) {
         var_f1 = -var_f1;

@@ -222,7 +222,7 @@ s32 scr_method_getCollY(s32 arg0) {
 
     Scr_PopObject_0400();
     fn_80075574(&sp8, 0);
-    Scr_PushFloat(arg0, &spC);
+    Scr_PushFloat(arg0);
     return 0;
 }
 
@@ -232,7 +232,7 @@ s32 scr_method_getCollZ(s32 arg0) {
 
     Scr_PopObject_0400();
     fn_80075574(&sp8, 0);
-    Scr_PushFloat(arg0, &sp10);
+    Scr_PushFloat(arg0);
     return 0;
 }
 
@@ -245,7 +245,7 @@ s32 scr_method_getCollRadius(void *arg0) {
 }
 
 s32 scr_method_getCollSize(void *arg0) {
-    f32 sp14[3];
+    s32 sp14[3];
     f32 sp10;
     f32 spC;
     f32 sp8;
@@ -265,7 +265,7 @@ s32 scr_method_getCollSize(void *arg0) {
 }
 
 s32 scr_method_throwItem(void *arg0) {
-    f32 sp14[3];
+    s32 sp14[3];
     f32 sp10;
     f32 spC;
     f32 sp8;
@@ -305,23 +305,23 @@ s32 scr_SearchNextObject(void *arg0) {
     void *temp_r30;
 
     temp_r31 = Scr_PopInt();
-loop_1:
-    if ((void *) M2C_FIELD(arg0, void **, 0x2F0) != NULL) {
-        M2C_FIELD(arg0, void **, 0x2F0) = fn_8007AF20();
-    } else {
-        M2C_FIELD(arg0, void **, 0x2F0) = fn_8007AEC4(0x50000, 0);
+    while (1) {
+        if ((void *) M2C_FIELD(arg0, void **, 0x2F0) != NULL) {
+            M2C_FIELD(arg0, void **, 0x2F0) = fn_8007AF20();
+        } else {
+            M2C_FIELD(arg0, void **, 0x2F0) = fn_8007AEC4(0x50000, 0);
+        }
+        temp_r30 = M2C_FIELD(arg0, void **, 0x2F0);
+        if (temp_r30 == NULL) {
+            fn_8007B1C0();
+            Scr_PushInt(arg0, 0);
+            return 0;
+        }
+        if ((M2C_FIELD(temp_r30, s32 *, 8) & 2) && ((u32) M2C_FIELD(temp_r30, u32 *, 0x24) == (u32) M2C_FIELD(arg0, u32 *, 0x2E0)) && (temp_r31 == M2C_FIELD(M2C_FIELD(temp_r30, void **, 0x20), s32 (**)(void *), 0xC)(temp_r30))) {
+            Scr_PushInt(arg0, M2C_FIELD(temp_r30, s32 *, 0));
+            return 0;
+        }
     }
-    temp_r30 = M2C_FIELD(arg0, void **, 0x2F0);
-    if (temp_r30 == NULL) {
-        fn_8007B1C0();
-        Scr_PushInt(arg0, 0);
-        return 0;
-    }
-    if ((M2C_FIELD(temp_r30, s32 *, 8) & 2) && ((u32) M2C_FIELD(temp_r30, u32 *, 0x24) == (u32) M2C_FIELD(arg0, u32 *, 0x2E0)) && (temp_r31 == M2C_FIELD(M2C_FIELD(temp_r30, void **, 0x20), s32 (**)(void *), 0xC)(temp_r30))) {
-        Scr_PushInt(arg0, M2C_FIELD(temp_r30, s32 *, 0));
-        return 0;
-    }
-    goto loop_1;
 }
 
 s32 scr_SearchEnd(void *arg0) {

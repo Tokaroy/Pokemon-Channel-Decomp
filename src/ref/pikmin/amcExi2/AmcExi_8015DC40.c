@@ -69,7 +69,8 @@ void AmcEXISync()
 	while (exi->state & 4) {
 		if (!(__EXIRegs[EXI_CHAN_2_CONTROL] & 1)) {
 			s32 intrEnable = OSDisableInterrupts();
-			CompleteTransfer();
+			s32 temp_r3;
+			temp_r3 = CompleteTransfer();
 			OSRestoreInterrupts(intrEnable);
 			break;
 		}

@@ -53,16 +53,15 @@ s32 VerifyID(void *arg0);
 s32 DummyLen(void) {
     s32 var_r3;
     u32 temp_r0;
-    u32 var_r29;
     u32 var_r30;
+    u32 var_r29;
 
     var_r30 = 1;
     var_r29 = 0U;
     lbl_8034FFF8 = OSGetTick();
     lbl_8034FFF8 = (lbl_8034FFF8 * 0x41C64E6D) + 0x3039;
     var_r3 = (((u32) lbl_8034FFF8 >> 0x10U) & 0x1F) + 1;
-loop_4:
-    if ((var_r3 < 4) && (var_r29 < 0xAU)) {
+    while ((var_r3 < 4) && (var_r29 < 0xAU)) {
         temp_r0 = OSGetTick() << var_r30;
         var_r30 += 1;
         if (var_r30 > 0x10U) {
@@ -70,9 +69,8 @@ loop_4:
         }
         lbl_8034FFF8 = temp_r0;
         var_r29 += 1;
-        lbl_8034FFF8 = (lbl_8034FFF8 * 0x41C64E6D) + 0x3039;
-        var_r3 = (((u32) lbl_8034FFF8 >> 0x10U) & 0x1F) + 1;
-        goto loop_4;
+        lbl_8034FFF8 = (lbl_8034FFF8 * 0x41C64E6D);
+        var_r3 = (((u32) (lbl_8034FFF8 + 0x3039) >> 0x10U) & 0x1F) + 1;
     }
     if (var_r3 < 4) {
         var_r3 = 4;

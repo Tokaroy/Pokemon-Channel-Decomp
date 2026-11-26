@@ -8,7 +8,7 @@ M2C_UNK OSRestoreInterrupts(s32);
 s32 __CARDGetControlBlock();
 s32 __CARDPutControlBlock(void *, s32);
 s32 __CARDSync();
-extern M2C_UNK __CARDSyncCallback;
+extern M2C_UNK __CARDSyncCallback[];
 extern M2C_UNK lbl_802A79C0;
 extern u16 lbl_80350000;
 s32 EXIProbeEx(s32);
@@ -87,7 +87,7 @@ s32 __CARDIsPublic(void *arg0);
 s32 fn_800DBF34(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_r3;
 
-    temp_r3 = CARDMountAsync(arg0, arg1, arg2, &__CARDSyncCallback);
+    temp_r3 = CARDMountAsync(arg0, arg1, arg2, __CARDSyncCallback);
     if (temp_r3 < 0) {
         return temp_r3;
     }

@@ -69,7 +69,7 @@ f32 fn_800F39E8(s32);
 f32 fn_800F3A10(s32);
 s32 HSD_CObjGetCurrent();
 s32 fn_80108D98(void *);
-extern M2C_UNK lbl_802AA2A4;
+extern M2C_UNK lbl_802AA2A4[];
 extern M2C_UNK lbl_80350280;
 extern f32 lbl_80352138;
 extern f32 lbl_8035213C;
@@ -148,7 +148,7 @@ void HSD_FogInit(void *arg0, void *arg1);
 
 
 void fn_80108810(void *arg0) {
-    s32 sp28;
+    void *var_r30;
     s32 sp24;
     s32 sp20;
     s32 sp1C;
@@ -174,10 +174,10 @@ void fn_80108810(void *arg0) {
     f32 temp_f31;
     s32 var_r3;
     s32 temp_r31;
-    s32 temp_r3;
     s32 var_r28;
     s32 var_r29;
-    void *var_r30;
+    s32 temp_r3;
+    s32 sp28;
 
     if (arg0 == NULL) {
         spC = lbl_80352A80;
@@ -187,7 +187,7 @@ void fn_80108810(void *arg0) {
     temp_r3 = HSD_CObjGetCurrent();
     switch (temp_r3) {
     case 0:
-            HSD_Panic(&lbl_80350280, 0x58, &lbl_802AA2A4);
+            HSD_Panic(&lbl_80350280, 0x58, lbl_802AA2A4);
         break;
     }
     sp8 = M2C_FIELD(arg0, s32 *, 0x18);
@@ -222,7 +222,7 @@ void fn_80108810(void *arg0) {
         }
         if (temp_r31 & 4) {
             if (var_r30 != NULL) {
-                /* draft: did not compile: var_r30_2 = var_r30 + 0x10; */
+                var_r30_2 = (float *)(s32)(((u8 *)var_r30) + 0x10);
             } else {
                 var_r30_2 = NULL;
             }

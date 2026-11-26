@@ -460,7 +460,7 @@ void fn_80063ED0(void *arg0, void *arg1) {
 }
 
 void fn_800650EC(s32 arg0, void *arg1) {
-    s32 var_ctr;
+    u8 *var_r5_3;
     s32 var_ctr_2;
     s32 var_ctr_3;
     s32 var_ctr_4;
@@ -563,7 +563,7 @@ void fn_800650EC(s32 arg0, void *arg1) {
     u8 *var_r4;
     u8 *var_r5;
     u8 *var_r5_2;
-    u8 *var_r5_3;
+    s32 var_ctr;
     u8 *var_r5_4;
 
     var_r4 = arg1;
@@ -680,8 +680,8 @@ void fn_800650EC(s32 arg0, void *arg1) {
         var_r4 += 8;
         temp_r6_69 = ((s32) (temp_r6_68 & 0xF0) >> 4) + ((temp_r6_68 * 0x10) & 0xF0);
         temp_r3_3 = ((s32) (temp_r6_69 & 0xCC) >> 2) + ((temp_r6_69 & ~0xCC) * 4);
-        var_r5_3 -= 8;
         M2C_FIELD(var_r5_3, s8 *, -8) = (s8) (((s32) (temp_r3_3 & 0xAA) >> 1) + ((temp_r3_3 & ~0xAA) * 2));
+        var_r5_3 -= 8;
         var_ctr_3 -= 1;
     } while (var_ctr_3 != 0);
     var_ctr_4 = 2;
@@ -719,8 +719,8 @@ void fn_800650EC(s32 arg0, void *arg1) {
         var_r4 += 8;
         temp_r6_92 = ((s32) (temp_r6_91 & 0xF0) >> 4) + ((temp_r6_91 * 0x10) & 0xF0);
         temp_r3_4 = ((s32) (temp_r6_92 & 0xCC) >> 2) + ((temp_r6_92 & ~0xCC) * 4);
-        var_r5_4 -= 8;
         M2C_FIELD(var_r5_4, s8 *, -8) = (s8) (((s32) (temp_r3_4 & 0xAA) >> 1) + ((temp_r3_4 & ~0xAA) * 2));
+        var_r5_4 -= 8;
         var_ctr_4 -= 1;
     } while (var_ctr_4 != 0);
 }

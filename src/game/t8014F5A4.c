@@ -10,7 +10,7 @@ M2C_UNK free(s32);
 extern s32 lbl_80350F48;
 M2C_UNK strncpy(s32, M2C_UNK *, s32);
 extern s32 lbl_80352470;
-extern M2C_UNK __close_all;
+extern M2C_UNK __close_all[];
 extern M2C_UNK *__stdio_exit;
 u32 __pformatter_8014FAAC();
 extern M2C_UNK __StringWrite;
@@ -95,7 +95,7 @@ void snprintf(u32 arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 ar
  /* draft: stub */
 
 void __stdio_atexit(void) {
-    __stdio_exit = &__close_all;
+    __stdio_exit = __close_all;
 }
 
 

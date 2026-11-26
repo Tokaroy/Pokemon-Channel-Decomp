@@ -21,7 +21,7 @@ M2C_UNK OSSetWirelessID(s32, u16);
 extern s32 lbl_80350920;
 extern M2C_UNK TypeTime_8031C570;
 extern M2C_UNK lbl_8031C5B0;
-M2C_UNK OSReport(void *);
+M2C_UNK OSReport(void *, ...);
 s32 VIGetTvFormat();
 extern u32 SamplingRate_80350928;
 extern M2C_UNK XYNTSC_802A6CE8;
@@ -29,7 +29,7 @@ extern s32 DBVerbose;
 extern s32 __DBInterface;
 M2C_UNK OSDumpContext(s32);
 M2C_UNK PPCHalt();
-extern M2C_UNK lbl_802A6D80;
+extern M2C_UNK lbl_802A6D80[];
 extern f32 lbl_80351CD4;
 M2C_UNK PSMTXRotTrig(s32, s32, f32, f32);
 f32 sinf(f32);
@@ -197,7 +197,7 @@ void SIRefreshSamplingRate(void) {
 
 void DBInit(void) {
     __DBInterface = 0x80000040;
-    /* draft: did not compile: *(void **)0x80000048 = __DBExceptionDestination + 0x80000000; */
+    *(void **)0x80000048 = ((u8 *)__DBExceptionDestination) + 0x80000000;
     DBVerbose = 1;
 }
 
@@ -205,7 +205,7 @@ void __DBExceptionDestinationAux(void) {
     s32 temp_r4;
 
     temp_r4 = *(s32 *)0xC0;
-    OSReport((void *)(&lbl_802A6D80));
+    OSReport((void *)(lbl_802A6D80));
     OSDumpContext(temp_r4 + 0x80000000);
     PPCHalt();
 }

@@ -237,9 +237,8 @@ s32 scr_method_getGoalRelRotY(s32 arg0) {
 s32 scr_method_getGoalPosX(s32 arg0) {
     f32 sp8;
 
-    Scr_PopObject_0800();
-    fn_8001A920(&sp8);
-    Scr_PushFloat(arg0, sp8);
+    fn_8001A920(Scr_PopObject_0800((u8 *) arg0), &sp8);
+    Scr_PushFloat((u8 *) arg0, sp8);
     return 0;
 }
 
@@ -333,7 +332,7 @@ s32 scr_method_setCarryingObjectRelPos(s32 arg0) {
     sp14[0] = sp8;
     sp14[1] = spC;
     sp14[2] = sp10;
-    Scr_PopObject_0800(arg0, spC, sp8);
+    Scr_PopObject_0800(arg0);
     method_setCarryingObjectRelPos(sp14);
     Scr_PushInt(arg0, 0);
     return 0;
@@ -373,7 +372,7 @@ s32 scr_method_setCarryingObjectRelRotate(s32 arg0) {
     sp14[0] = sp8;
     sp14[1] = spC;
     sp14[2] = sp10;
-    Scr_PopObject_0800(arg0, spC, sp8);
+    Scr_PopObject_0800(arg0);
     method_setCarryingObjectRelRotate(sp14);
     Scr_PushInt(arg0, 0);
     return 0;

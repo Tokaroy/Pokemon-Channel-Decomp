@@ -14,7 +14,7 @@ M2C_UNK HSD_VICopyEFB2XFBPtr(M2C_UNK *, s32, M2C_UNK);
 extern M2C_UNK HSD_VIPreRetraceCB;
 extern M2C_UNK HSD_VIPostRetraceCB;
 extern M2C_UNK HSD_VIGXDrawDoneCB;
-extern M2C_UNK lbl_8031E920;
+extern M2C_UNK lbl_8031E920[];
 s32 fn_800C7DB8();
 M2C_UNK fn_800D34DC();
 s32 fn_800D37F4(u16 *);
@@ -38,7 +38,7 @@ M2C_UNK fn_800D35DC();
 M2C_UNK fn_801034BC(s32, s32, M2C_UNK *, s32, s32, s32);
 extern M2C_UNK lbl_802A9EE0;
 extern M2C_UNK lbl_802A9F24;
-extern M2C_UNK lbl_8031EB78;
+extern M2C_UNK lbl_8031EB78[];
 M2C_UNK PADControlMotor(s32, M2C_UNK);
 
 void HSD_VISetBlack(s32 arg0);
@@ -82,37 +82,32 @@ void fn_80103394(M2C_UNK arg_sp0);
 void fn_80103394(M2C_UNK arg_sp0) {
     M2C_UNK *temp_r0;
     M2C_UNK *temp_r28;
-    M2C_UNK *var_r29;
+    s32 var_r27;
     M2C_UNK *var_r30;
     M2C_UNK *var_r3;
-    s32 var_r27;
+    M2C_UNK *var_r29;
     u8 temp_r3;
 
     var_r27 = 0;
-    var_r30 = &lbl_8031EB78;
+    var_r30 = lbl_8031EB78;
     do {
         M2C_FIELD(var_r30, u8 *, 1) = (u8) M2C_FIELD(var_r30, u8 *, 2);
         var_r29 = M2C_FIELD(var_r30, M2C_UNK **, 8);
-loop_8:
-        if (var_r29 != NULL) {
+        while (var_r29 != NULL) {
             temp_r28 = (long *)(*var_r29);
             if (HSD_PadRumbleInterpret1(var_r29, (unsigned char *)(var_r30 + 1)) != 0) {
                 var_r3 = var_r30 + 8;
-loop_5:
-                temp_r0 = (long *)(*var_r3);
-                if (temp_r0 != var_r29) {
+                while ((temp_r0 = (long *)(*var_r3)) != var_r29) {
                     var_r3 = temp_r0;
-                    goto loop_5;
                 }
                 *var_r3 = *var_r29;
                 M2C_FIELD(var_r30, u16 *, 4) = (u16) (M2C_FIELD(var_r30, u16 *, 4) - 1);
-                *var_r29 = (long)(M2C_FIELD(&lbl_8031E920, M2C_UNK **, 0x30));
-                M2C_FIELD(&lbl_8031E920, M2C_UNK **, 0x30) = var_r29;
+                *var_r29 = (long)(M2C_FIELD(lbl_8031E920, M2C_UNK **, 0x30));
+                M2C_FIELD(lbl_8031E920, M2C_UNK **, 0x30) = var_r29;
             }
             var_r29 = temp_r28;
-            goto loop_8;
         }
-        temp_r3 = M2C_FIELD(var_r30, u8 *, 1);
+        temp_r3 = M2C_FIELD((s32)var_r30, u8 *, 1);
         if (temp_r3 != (u8) M2C_FIELD(var_r30, u8 *, 0)) {
             switch ((s32) temp_r3) {                /* irregular */
             case 0:

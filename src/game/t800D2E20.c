@@ -56,7 +56,7 @@ void OSRegisterVersion();
 void SIRefreshSamplingRate();
 u64 __shr2i();
 extern u32 __PADSpec;
-extern M2C_UNK lbl_802A7550;
+extern M2C_UNK lbl_802A7550[];
 extern s32 lbl_8034FFB0;
 extern u32 lbl_80350920;
 extern s32 lbl_80350A58;
@@ -75,7 +75,7 @@ s32 VIGetNextField(void);
 u32 VIGetCurrentLine(void);
 void VIGetTvFormat();
 s32 VIGetDTVStatus(void);
-void UpdateOrigin(s32 arg0);
+void UpdateOrigin();
 void PADOriginCallback(s32 arg1);
 void fn_800D2EE4(s32 arg0, s32 arg1);
 void PADProbeCallback(s32 arg1);
@@ -134,10 +134,10 @@ void fn_800D2EE4(s32 arg0, s32 arg1) {
 
     if (lbl_80350A5C & (temp_r30 = 0x80000000U >> arg0)) {
         if (!(arg1 & 0xF)) {
-            UpdateOrigin(arg0);
+            UpdateOrigin();
         }
         if (arg1 & 8) {
-            temp_r31 = OSDisableInterrupts((long *)(0), (long *)(0));
+            temp_r31 = OSDisableInterrupts();
             SIDisablePolling(temp_r30);
             temp_r8 = ~(temp_r30 | temp_r30);
             temp_r7 = lbl_80350A5C & temp_r8;
@@ -190,7 +190,7 @@ void PADTypeAndStatusCallback(s32 arg1) {
         lbl_8034FFB4 = CLZ(lbl_80350A60);
         if ((s32) lbl_8034FFB4 != 0x20) {
             lbl_80350A60 &= ~(0x80000000U >> lbl_8034FFB4);
-            memset(&lbl_8031C990 + (lbl_8034FFB4 * 0xC) + 0x10, 0, 0xC);
+            memset(((u8 *)&lbl_8031C990) + (lbl_8034FFB4 * 0xC) + 0x10, 0, 0xC);
             SIGetTypeAsync(lbl_8034FFB4, PADTypeAndStatusCallback);
         }
     } else {
@@ -199,7 +199,7 @@ void PADTypeAndStatusCallback(s32 arg1) {
         if (((u32) ((arg1 & 0x18000000) + 0xF8000000) != 0U) || !((arg1 & 0xFFFFFF00) & 0x01000000)) {
             if ((s32) (lbl_8034FFB4 = CLZ(lbl_80350A60)) != 0x20) {
                 lbl_80350A60 &= ~(0x80000000U >> lbl_8034FFB4);
-                memset(&lbl_8031C990 + (lbl_8034FFB4 * 0xC) + 0x10, 0, 0xC);
+                memset(((u8 *)&lbl_8031C990) + (lbl_8034FFB4 * 0xC) + 0x10, 0, 0xC);
                 SIGetTypeAsync(lbl_8034FFB4, PADTypeAndStatusCallback);
             }
         } else if ((u32) lbl_8034FFC0 < 2U) {
@@ -210,13 +210,13 @@ void PADTypeAndStatusCallback(s32 arg1) {
             lbl_8034FFB4 = CLZ(lbl_80350A60);
             if ((s32) lbl_8034FFB4 != 0x20) {
                 lbl_80350A60 &= ~(0x80000000U >> lbl_8034FFB4);
-                memset(&lbl_8031C990 + (lbl_8034FFB4 * 0xC) + 0x10, 0, 0xC);
+                memset(((u8 *)&lbl_8031C990) + (lbl_8034FFB4 * 0xC) + 0x10, 0, 0xC);
                 SIGetTypeAsync(lbl_8034FFB4, PADTypeAndStatusCallback);
             }
         } else {
             if (!((arg1 & 0xFFFFFF00) & 0x80000000) || ((arg1 & 0xFFFFFF00) & 0x04000000)) {
                 if ((u32) (temp_r5 & temp_r28) != 0) {
-                    var_r3 = SITransfer(temp_r29, &lbl_8034FFCC, 3, &lbl_8031C990 + (temp_r29 * 0xC) + 0x10, 0xA, PADOriginCallback, 0, 0);
+                    var_r3 = SITransfer(temp_r29, &lbl_8034FFCC, 3, &lbl_8031C990 + (temp_r29 * 0xC) + 0x10, 0xA, PADOriginCallback, 0);
                 } else {
                     var_r3 = SITransfer(temp_r29, &lbl_8034FFC8, 1, &lbl_8031C990 + (temp_r29 * 0xC) + 0x10, 0xA, PADOriginCallback, 0, 0);
                 }
@@ -232,7 +232,7 @@ void PADTypeAndStatusCallback(s32 arg1) {
                 lbl_8034FFB4 = CLZ(lbl_80350A60);
                 if (lbl_8034FFB4 != 0x20) {
                     lbl_80350A60 &= ~(0x80000000U >> lbl_8034FFB4);
-                    memset(&lbl_8031C990 + (lbl_8034FFB4 * 0xC) + 0x10, 0, 0xC);
+                    memset(((u8 *)&lbl_8031C990) + (lbl_8034FFB4 * 0xC) + 0x10, 0, 0xC);
                     SIGetTypeAsync(lbl_8034FFB4, PADTypeAndStatusCallback);
                 }
             }
@@ -241,13 +241,13 @@ void PADTypeAndStatusCallback(s32 arg1) {
 }
 
 void fn_800D33A8(s32 arg0, s32 arg1) {
-    u8 temp_r30;
     u16 temp_r5;
     s32 temp_r6;
     s32 temp_r6_2;
     s32 temp_r7;
     u32 temp_r29;
     u8 temp_r8;
+    u8 temp_r30;
 
     if (lbl_80350A5C & (temp_r29 = 0x80000000U >> arg0)) {
         temp_r6 = ~(temp_r29 | temp_r29);
@@ -257,9 +257,9 @@ void fn_800D33A8(s32 arg0, s32 arg1) {
             SITransfer(arg0, &lbl_8034FFC8, 1, &lbl_8031C9A0 + (arg0 * 0xC), 0xA, (u16)fn_800D2EE4, 0, 0);
             return;
         }
-        temp_r8 = ~(temp_r29 | temp_r29);
-        temp_r30 = OSDisableInterrupts((long *)(0), (long *)(0));
+        temp_r30 = OSDisableInterrupts();
         SIDisablePolling(temp_r29);
+        temp_r8 = ~(temp_r29 | temp_r29);
         temp_r5 = lbl_80350A6C & temp_r8;
         temp_r6_2 = lbl_80350A68 & temp_r8;
         temp_r7 = lbl_80350A5C & temp_r8;
@@ -278,7 +278,7 @@ s32 fn_800D34DC(s32 arg0) {
     s32 temp_r5;
     u8 temp_r6;
 
-    temp_r31 = OSDisableInterrupts((long *)(0), (long *)(0));
+    temp_r31 = OSDisableInterrupts((long *)(0));
     temp_r30 = (arg0 | lbl_80350A70) & ~(lbl_80350A68 | lbl_80350A6C);
     temp_r6 = lbl_80350A60 | temp_r30;
     temp_r5 = lbl_80350A5C;
@@ -307,7 +307,7 @@ s32 fn_800D35DC(void) {
     s32 temp_r27;
     s32 temp_r28;
     s32 temp_r29;
-    s32 temp_r29_2;
+    s8 temp_r29_2;
     s32 temp_r30;
     s32 temp_r3;
     s32 temp_r5;
@@ -330,7 +330,8 @@ s32 fn_800D35DC(void) {
         temp_r3 = temp_ret;
         temp_r4 = (u32) (u64) temp_ret;
         temp_ret_2 = __shr2i(temp_r3, temp_r4, 0x10);
-        temp_r29 = (temp_r4 & 0xFFFF) + ((u32) (u64) temp_ret_2 & 0xFFFF);
+        temp_r29 = ((u32) (u64) temp_ret_2 & 0xFFFF);
+        temp_r29 += (temp_r4 & 0xFFFF);
         temp_r30 = (temp_r3 & 0) + (temp_ret_2 & 0) + M2C_CARRY;
         temp_r29_2 = ((u32) (u64) __shr2i(temp_r3, temp_r4, 0x20) & 0xFFFF) + temp_r29;
         temp_r5 = ((u32) (u64) __shr2i(temp_r3, temp_r4, 0x30) & 0xFFFF) + temp_r29_2;
@@ -342,7 +343,7 @@ s32 fn_800D35DC(void) {
     M2C_FIELD(&lbl_8031C990, s32 *, 0x48) = (s32) (((*(u8 *)0x800030E0 << 8) & 0x3FFF00) | 0x4D800000);
     M2C_FIELD(&lbl_8031C990, s32 *, 0x4C) = (s32) (((*(u8 *)0x800030E0 << 8) & 0x3FFF00) | 0x4DC00000);
     SIRefreshSamplingRate();
-    OSRegisterResetFunction(&lbl_802A7550);
+    OSRegisterResetFunction(lbl_802A7550);
     temp_r27 = OSDisableInterrupts();
     temp_r28 = (0xF0000000 | lbl_80350A70) & ~(lbl_80350A68 | lbl_80350A6C);
     temp_r5_2 = lbl_80350A5C;
@@ -353,16 +354,18 @@ s32 fn_800D35DC(void) {
     if ((u32) lbl_8034FFC0 == 4U) {
         lbl_80350A64 |= temp_r28;
     }
-    SIDisablePolling(lbl_80350A60 & temp_r5_2);
-    if ((s32) lbl_8034FFB4 == 0x20) {
-        lbl_8034FFB4 = CLZ(lbl_80350A60);
-        if ((s32) lbl_8034FFB4 != 0x20) {
-            lbl_80350A60 &= ~(0x80000000U >> lbl_8034FFB4);
-            memset((u8 *)&lbl_8031C990 + (lbl_8034FFB4 * 0xC) + 0x10, 0, 0xC);
-            SIGetTypeAsync(lbl_8034FFB4, PADTypeAndStatusCallback);
-        }
+    SIDisablePolling();
+    switch (lbl_8034FFB4) {
+    case 0x20:
+            lbl_8034FFB4 = CLZ(lbl_80350A60);
+            if ((s32) lbl_8034FFB4 != 0x20) {
+                lbl_80350A60 &= ~(0x80000000U >> lbl_8034FFB4);
+                memset((u8 *)&lbl_8031C990 + (lbl_8034FFB4 * 0xC) + 0x10, 0, 0xC);
+                SIGetTypeAsync(lbl_8034FFB4, PADTypeAndStatusCallback);
+            }
+        break;
     }
-    OSRestoreInterrupts(temp_r27);
+    OSRestoreInterrupts();
     return 1;
 }
 #pragma pop
@@ -470,7 +473,7 @@ s32 fn_800D37F4(void *arg0) {
             }
         }
         var_r21 += 1;
-        /* draft: did not compile: var_r24 += 0xC; */
+        var_r24 = (void *)(((u8 *)var_r24) + 0xC);
         /* draft: did not compile: var_r31 += 0xC; */
     } while (var_r21 < 4);
     OSRestoreInterrupts(temp_r22);

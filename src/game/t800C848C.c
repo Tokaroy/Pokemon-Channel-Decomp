@@ -21,7 +21,7 @@ u64 __div2i(s32, s32, M2C_UNK);
 extern M2C_UNK __OSStartTime;
 extern s32 lbl_803508E0;
 extern u32 lbl_803508E4;
-extern M2C_UNK Scb_8031BA00;
+extern M2C_UNK Scb_8031BA00[];
 s32 EXIDeselect(M2C_UNK);
 s32 EXIImm(M2C_UNK, s32 *, M2C_UNK, M2C_UNK, M2C_UNK);
 s32 EXISelect(M2C_UNK, M2C_UNK, M2C_UNK);
@@ -100,7 +100,7 @@ void UnsetRun(void *arg0);
 
 
 s32 __OSSyncSram(void) {
-    return M2C_FIELD(&Scb_8031BA00, s32 *, 0x4C);
+    return M2C_FIELD(Scb_8031BA00, s32 *, 0x4C);
 }
 
 

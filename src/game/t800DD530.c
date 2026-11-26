@@ -14,9 +14,9 @@ extern M2C_UNK lbl_8031C9E0;
 void *__CARDGetFatBlock();
 M2C_UNK strncpy();
 u32 strlen();
-extern M2C_UNK fn_800D77AC;
+extern M2C_UNK fn_800D77AC[];
 M2C_UNK __CARDSync(s32);
-extern M2C_UNK __CARDSyncCallback;
+extern M2C_UNK __CARDSyncCallback[];
 void DCInvalidateRange();
 s32 __CARDAccess();
 s32 __CARDIsPublic();
@@ -80,7 +80,6 @@ s32 fn_800DD530(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     u8 *sp1C;
     s32 temp_r3;
     s32 temp_r3_2;
-    s32 temp_r5;
     s32 temp_r8;
     s32 var_r3;
     s32 var_r4;
@@ -106,16 +105,15 @@ s32 fn_800DD530(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     if (arg4 != NULL) {
         var_r0 = arg4;
     } else {
-        var_r0 = (unsigned char *)(&fn_800D77AC);
+        var_r0 = (unsigned char *)(fn_800D77AC);
     }
     M2C_FIELD(sp1C, u8 **, 0xD0) = var_r0;
-    temp_r5 = M2C_FIELD(sp1C, s32 *, 0xC);
-    temp_r8 = M2C_FIELD(arg0, s32 *, 8) & (temp_r5 - 1);
-    var_r3 = temp_r5 - temp_r8;
+    temp_r8 = M2C_FIELD(arg0, s32 *, 8) & ((M2C_FIELD(sp1C, s32 *, 0xC)) - 1);
+    var_r3 = (M2C_FIELD(sp1C, s32 *, 0xC)) - temp_r8;
     if (arg2 < var_r3) {
         var_r3 = arg2;
     }
-    temp_r3 = __CARDRead(M2C_FIELD(arg0, s32 *, 0), temp_r8 + (temp_r5 * M2C_FIELD(arg0, u16 *, 0x10)), (u32) var_r3, arg1, (s32) &ReadCallback);
+    temp_r3 = __CARDRead(M2C_FIELD(arg0, s32 *, 0), temp_r8 + ((M2C_FIELD(sp1C, s32 *, 0xC)) * M2C_FIELD(arg0, u16 *, 0x10)), (u32) var_r3, arg1, (s32) &ReadCallback);
     if (temp_r3 < 0) {
         __CARDPutControlBlock(sp1C, temp_r3);
     }
@@ -124,7 +122,7 @@ s32 fn_800DD530(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
 #pragma pop
 
 void fn_800DD678(s32 *arg0) {
-    if (fn_800DD530((void *)(&__CARDSyncCallback), (long)(0), (long)(0), (long)(0), (long *)(0)) < 0) {
+    if (fn_800DD530((void *)(__CARDSyncCallback), (long)(0), (long)(0), (long)(0), (long *)(0)) < 0) {
         return;
     }
     __CARDSync(*arg0);

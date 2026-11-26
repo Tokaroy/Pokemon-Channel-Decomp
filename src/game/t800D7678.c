@@ -92,22 +92,24 @@ void __DSP_insert_task(void *arg0) {
         return;
     }
     var_r5 = lbl_80350B20;
-loop_8:
-    if (var_r5 != NULL) {
-        if ((u32) M2C_FIELD(arg0, u32 *, 4) < (u32) M2C_FIELD(var_r5, u32 *, 4)) {
-            M2C_FIELD(arg0, void **, 0x3C) = (void *) M2C_FIELD(var_r5, void **, 0x3C);
-            M2C_FIELD(var_r5, void **, 0x3C) = arg0;
-            M2C_FIELD(arg0, void **, 0x38) = var_r5;
-            temp_r4 = M2C_FIELD(arg0, void **, 0x3C);
-            if (temp_r4 == NULL) {
-                lbl_80350B20 = arg0;
+    while (1) {
+        if (var_r5 != NULL) {
+            if ((u32) M2C_FIELD(arg0, u32 *, 4) < (u32) M2C_FIELD(var_r5, u32 *, 4)) {
+                M2C_FIELD(arg0, void **, 0x3C) = (void *) M2C_FIELD(var_r5, void **, 0x3C);
+                M2C_FIELD(var_r5, void **, 0x3C) = arg0;
+                M2C_FIELD(arg0, void **, 0x38) = var_r5;
+                temp_r4 = M2C_FIELD(arg0, void **, 0x3C);
+                if (temp_r4 == NULL) {
+                    lbl_80350B20 = arg0;
+                } else {
+                    M2C_FIELD(temp_r4, void **, 0x38) = arg0;
+                }
             } else {
-                M2C_FIELD(temp_r4, void **, 0x38) = arg0;
+                var_r5 = M2C_FIELD(var_r5, void **, 0x38);
+                continue;
             }
-        } else {
-            var_r5 = M2C_FIELD(var_r5, void **, 0x38);
-            goto loop_8;
         }
+        break;
     }
     if (var_r5 == NULL) {
         M2C_FIELD(lbl_80350B1C, void **, 0x38) = arg0;

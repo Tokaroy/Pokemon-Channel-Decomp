@@ -28,19 +28,19 @@ void hwDisableIrq();
 M2C_UNK fn_80113898(s32);
 M2C_UNK seqMute(s32, s32, s32);
 M2C_UNK fn_80113A5C(s32, s32, s32, s32);
-extern M2C_UNK lbl_8032C8C0;
+extern M2C_UNK lbl_8032C8C0[];
 s32 synthFXSetCtrl(s32, s32, s32);
 s32 synthFXSetCtrl14(s32, s32, s32);
 s32 synthSendKeyOff(s32);
 s32 synthFXStart();
-extern M2C_UNK lbl_8032D654;
+extern M2C_UNK lbl_8032D654[];
 s32 fn_80123AC4();
 M2C_UNK synthVolume(s32, s32, s32, M2C_UNK, M2C_UNK);
-M2C_UNK fn_8012EDC0(u32);
-extern M2C_UNK lbl_8032CC00;
+M2C_UNK fn_8012EDC0();
+extern M2C_UNK lbl_8032CC00[];
 M2C_UNK fn_8012E98C(u8, s32, s32, M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK, s32);
-extern M2C_UNK lbl_8032D5F4;
-extern M2C_UNK lbl_8032D634;
+extern M2C_UNK lbl_8032D5F4[];
+extern M2C_UNK lbl_8032D634[];
 M2C_UNK fn_80124B6C(s32);
 u32 fn_8012E0B4(u32);
 M2C_UNK fn_8012E960(u32);
@@ -122,7 +122,7 @@ void sndSeqVolume(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 u16 fn_80119A1C(s32 arg0, s32 arg1) {
-    return *((u8 *)&lbl_8032C8C0 + ((arg0 << 5) & 0x1FE0) + ((arg1 * 2) & 0x1FE));
+    return *((u8 *)lbl_8032C8C0 + ((arg0 << 5) & 0x1FE0) + ((arg1 * 2) & 0x1FE));
 }
 
 s32 fn_80119A38(s32 arg0, s32 arg1, s32 arg2) {
@@ -156,7 +156,7 @@ s32 sndFXStartEx(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_r31;
 
     hwDisableIrq();
-    temp_r31 = synthFXStart((u8) arg0, (u8) arg1, arg2, arg3, (s32) M2C_FIELD(((u8 *)&lbl_8032D654 + ((arg3 * 2) & 0x1FE)), u8 *, 1));
+    temp_r31 = synthFXStart(arg0, arg1, arg2, arg3, M2C_FIELD(((u8 *)lbl_8032D654 + ((arg3 * 2) & 0x1FE)), u8 *, 1));
     hwEnableIrq();
     return temp_r31;
 }
@@ -192,13 +192,13 @@ void sndOutputMode(s32 arg0) {
     s32 temp_r0_4;
     s32 var_r6;
     u32 temp_r0;
-    u32 temp_r0_2;
-    u32 temp_r0_3;
+    s8 temp_r0_2;
+    s8 temp_r0_3;
     u32 temp_r31;
     u32 temp_r3;
     u32 var_r7;
-    void *temp_r3_2;
-    void *temp_r4;
+    u8 *temp_r3_2;
+    u8 *temp_r4;
 
     temp_r31 = lbl_80350D5C;
     switch (arg0) {                                 /* irregular */
@@ -206,7 +206,7 @@ void sndOutputMode(s32 arg0) {
         temp_r0 = temp_r31 | 1;
         lbl_80350D5C = temp_r0;
         lbl_80350D5C = temp_r0 & 0xFFFFFFFD;
-        fn_8012EDC0((unsigned long)(0));
+        fn_8012EDC0();
         break;
     case 1:
         temp_r3 = temp_r31 & 0xFFFFFFFE;
@@ -219,22 +219,20 @@ void sndOutputMode(s32 arg0) {
         temp_r0_3 = temp_r31 & 0xFFFFFFFE;
         lbl_80350D5C = temp_r0_3;
         lbl_80350D5C = temp_r0_3 | 2;
-        fn_8012EDC0((unsigned long)(0));
+        fn_8012EDC0();
         break;
     }
     if (temp_r31 != (u32) lbl_80350D5C) {
-        var_r7 = 0U;
         var_r6 = 0;
-loop_12:
-        if (var_r7 < (u8) M2C_FIELD(&lbl_8032CC00, u8 *, 0x210)) {
+        var_r7 = 0U;
+        while (var_r7 < (u8) M2C_FIELD(lbl_8032CC00, u8 *, 0x210)) {
             temp_r0_4 = var_r6 + 0x114;
-            var_r6 += 0x404;
             var_r7 += 1;
-            /* draft: did not compile: temp_r4 = lbl_80350D60 + temp_r0_4; */
-            /* draft: did not compile: temp_r3_2 = lbl_80350D60 + temp_r0_4; */
+            var_r6 += 0x404;
+            temp_r4 = (unsigned char *)(temp_r0_4 + lbl_80350D60);
+            temp_r3_2 = (unsigned char *)(lbl_80350D60 + temp_r0_4);
             M2C_FIELD(temp_r3_2, s32 *, 4) = (s32) M2C_FIELD(temp_r4, s32 *, 4);
             M2C_FIELD(temp_r3_2, s32 *, 0) = (s32) (M2C_FIELD(temp_r4, s32 *, 0) | 0x2000);
-            goto loop_12;
         }
         streamOutputModeChanged();
     }
@@ -247,13 +245,13 @@ void fn_80119DDC(u8 arg0, s32 arg1, s32 arg2) {
     hwDisableIrq();
     temp_r12 = (arg0 * 2) & 0x1FE;
     temp_r10 = (arg0 * 4) & 0x3FC;
-    *(&lbl_8032D5F4 + temp_r10) = 0;
-    M2C_FIELD((&lbl_8032D654 + temp_r12), s8 *, 1) = 0;
-    *(&lbl_8032D654 + temp_r12) = 0;
-    *(&lbl_8032D634 + temp_r10) = 0;
+    *(lbl_8032D5F4 + temp_r10) = 0;
+    M2C_FIELD((lbl_8032D654 + temp_r12), s8 *, 1) = 0;
+    *(lbl_8032D634 + temp_r10) = 0;
+    *(lbl_8032D654 + temp_r12) = 0;
     *(&lbl_80350D4C + arg0) = 0xFF;
     *(&lbl_80350D3C + arg0) = 0xFF;
-    fn_8012E98C(arg0, arg1, arg2, &lbl_8032D654, &lbl_80350D3C, &lbl_80350D4C, 0, temp_r10);
+    fn_8012E98C(arg0, arg1, arg2, lbl_8032D654, &lbl_80350D3C, &lbl_80350D4C, 0, temp_r10);
     hwEnableIrq();
 }
 

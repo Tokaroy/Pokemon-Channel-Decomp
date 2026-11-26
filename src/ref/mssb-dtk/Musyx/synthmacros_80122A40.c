@@ -1720,9 +1720,9 @@ u32 macStart(u16 macid, u8 priority, u8 maxVoices, u16 allocId, u8 key, u8 vol, 
         svoice->setup.section = section;
       }
 
+      svoice->age = 0x75300000;
       svoice->macroId = macid;
       svoice->allocId = allocId;
-      svoice->age = 0x75300000;
       svoice->ageSpeed = 0x400;
       svoice->addr = addr;
       svoice->curAddr = addr + step;

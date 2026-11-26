@@ -101,13 +101,15 @@ s32 DVDCancel(void *arg0) {
         return -1;
     }
     temp_r31 = OSDisableInterrupts();
-loop_3:
-    temp_r3 = M2C_FIELD(arg0, s32 *, 0xC);
-    if (((u32) (temp_r3 + 1) > 1U) && (temp_r3 != 0xA) && ((temp_r3 != 3) || ((temp_r3_2 = M2C_FIELD(arg0, u32 *, 8), (((u32) (temp_r3_2 - 4) > 1U) != 0)) && (temp_r3_2 != 0xDU) && (temp_r3_2 != 0xFU)))) {
-        OSSleepThread(&__DVDThreadQueue);
-        goto loop_3;
+    while (1) {
+        temp_r3 = M2C_FIELD(arg0, s32 *, 0xC);
+        if (((u32) (temp_r3 + 1) > 1U) && (temp_r3 != 0xA) && ((temp_r3 != 3) || ((temp_r3_2 = M2C_FIELD(arg0, u32 *, 8), (((u32) (temp_r3_2 - 4) > 1U) != 0)) && (temp_r3_2 != 0xDU) && (temp_r3_2 != 0xFU)))) {
+            OSSleepThread(&__DVDThreadQueue);
+            continue;
+        }
+        break;
     }
-    OSRestoreInterrupts(temp_r31);
+    OSRestoreInterrupts();
     return 0;
 }
 

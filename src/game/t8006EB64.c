@@ -4,9 +4,9 @@
 M2C_UNK fn_800704AC(void *);
 M2C_UNK PMini_UpdateIRQ(s32);
 M2C_UNK fn_80070A98(void *, M2C_UNK, M2C_UNK, M2C_UNK);
-M2C_UNK fn_80070984(void *, M2C_UNK, M2C_UNK, u8);
-M2C_UNK fn_80070B40(void *, M2C_UNK, M2C_UNK, u8);
-M2C_UNK fn_80070BEC(void *, M2C_UNK, M2C_UNK, s32);
+M2C_UNK fn_80070984();
+M2C_UNK fn_80070B40();
+M2C_UNK fn_80070BEC();
 
 void fn_8006EB64(void *arg0, M2C_UNK arg_sp0);
 void fn_8006F258(void);
@@ -56,7 +56,6 @@ void fn_8006EB64(void *arg0, M2C_UNK arg_sp0) {
     u8 temp_r3_4;
     u8 temp_r3_6;
     u8 temp_r3_7;
-    u8 temp_r4;
     u8 temp_r5;
     u8 temp_r5_2;
     u8 temp_r5_3;
@@ -119,7 +118,7 @@ void fn_8006EB64(void *arg0, M2C_UNK arg_sp0) {
         M2C_FIELD(temp_r28, u8 *, 1) = 0xFFU;
         temp_r5_2 = M2C_FIELD(temp_r28, u8 *, 2);
         temp_r0_2 = (M2C_FIELD(temp_r3, u8 *, 0x58) & ~temp_r5_2) | (M2C_FIELD(temp_r28, u8 *, 1) & temp_r5_2);
-        temp_r3_2 = (u8) ((M2C_FIELD(temp_r3, u8 *, 0x58) & ~temp_r5) | temp_r0) ^ temp_r0_2;
+        temp_r3_2 = ((M2C_FIELD(temp_r3, u8 *, 0x58) & ~temp_r5) | temp_r0) ^ temp_r0_2;
         if (temp_r3_2 != 0) {
             if (((u8 *) M2C_FIELD(temp_r28, u8 **, 0x50) != NULL) && (((M2C_UNK (*)(u8 *)) M2C_FIELD(temp_r28, M2C_UNK (**)(u8 *), 0x54)) != NULL)) {
                 var_r25 = temp_r28;
@@ -157,12 +156,11 @@ void fn_8006EB64(void *arg0, M2C_UNK arg_sp0) {
         }
         var_r29_3 = 0;
         M2C_FIELD(temp_r28, s8 *, 3) = 0xFF;
-        temp_r4 = M2C_FIELD(temp_r28, u8 *, 2);
-        temp_r3_3 = M2C_FIELD(temp_r3, u8 *, 0x58) & ~temp_r4;
+        temp_r3_3 = M2C_FIELD(temp_r3, u8 *, 0x58) & ~(M2C_FIELD(temp_r28, u8 *, 2));
         M2C_FIELD(temp_r28, u8 *, 2) = 0U;
         temp_r5_3 = M2C_FIELD(temp_r28, u8 *, 2);
         temp_r0_3 = (M2C_FIELD(temp_r3, u8 *, 0x58) & ~temp_r5_3) | (M2C_FIELD(temp_r28, u8 *, 1) & temp_r5_3);
-        temp_r3_4 = (u8) (temp_r3_3 | (M2C_FIELD(temp_r28, u8 *, 1) & temp_r4)) ^ temp_r0_3;
+        temp_r3_4 = (temp_r3_3 | (M2C_FIELD(temp_r28, u8 *, 1) & (M2C_FIELD(temp_r28, u8 *, 2)))) ^ temp_r0_3;
         if (temp_r3_4 != 0) {
             if (((u8 *) M2C_FIELD(temp_r28, u8 **, 0x50) != NULL) && (((M2C_UNK (*)(u8 *)) M2C_FIELD(temp_r28, M2C_UNK (**)(u8 *), 0x54)) != NULL)) {
                 var_r25_3 = temp_r28;
@@ -249,7 +247,7 @@ void fn_8006EB64(void *arg0, M2C_UNK arg_sp0) {
         M2C_FIELD(temp_r27, u8 *, 1) = 3U;
         temp_r5_5 = M2C_FIELD(temp_r27, u8 *, 2);
         temp_r0_5 = (M2C_FIELD(temp_r3_5, u8 *, 0xB0) & ~temp_r5_5) | (M2C_FIELD(temp_r27, u8 *, 1) & temp_r5_5);
-        temp_r3_6 = (u8) ((M2C_FIELD(temp_r3_5, u8 *, 0xB0) & ~temp_r5_4) | temp_r0_4) ^ temp_r0_5;
+        temp_r3_6 = ((M2C_FIELD(temp_r3_5, u8 *, 0xB0) & ~temp_r5_4) | temp_r0_4) ^ temp_r0_5;
         if (temp_r3_6 != 0) {
             if (((u8 *) M2C_FIELD(temp_r27, u8 **, 0x50) != NULL) && (((M2C_UNK (*)(u8 *)) M2C_FIELD(temp_r27, M2C_UNK (**)(u8 *), 0x54)) != NULL)) {
                 var_r25_5 = temp_r27;
@@ -389,7 +387,7 @@ void fn_8006F260(s32 *arg0, s32 arg1, u8 *arg2) {
 
 void fn_8006F364(void *arg0, s32 arg1, u8 arg2) {
     s32 temp_r0;
-    s32 temp_r4_5;
+    u8 temp_r3_6;
     s32 temp_r4_6;
     s32 temp_r5;
     s32 temp_r5_2;
@@ -400,7 +398,7 @@ void fn_8006F364(void *arg0, s32 arg1, u8 arg2) {
     u8 temp_r0_2;
     u8 temp_r0_3;
     u8 temp_r3_5;
-    u8 temp_r3_6;
+    s32 temp_r4_5;
     u8 temp_r4;
     u8 temp_r4_2;
     u8 temp_r4_3;
@@ -419,8 +417,7 @@ void fn_8006F364(void *arg0, s32 arg1, u8 arg2) {
         temp_r0_2 = M2C_FIELD(temp_r3, u8 *, 0x5C);
         temp_r4 = arg2 ^ temp_r0_2;
         M2C_FIELD(temp_r3, u8 *, 0x5C) = (u8) (temp_r0_2 ^ temp_r4);
-loop_12:
-        if (var_r29 != 0) {
+        while (var_r29 != 0) {
             if (temp_r4 & var_r29) {
                 temp_r3_2 = M2C_FIELD(arg0, u8 **, 0);
                 temp_r5 = var_r28 + 0x2C;
@@ -432,7 +429,6 @@ loop_12:
             }
             var_r29 = var_r29 >> 1;
             var_r28 += 1;
-            goto loop_12;
         }
         return;
     case 1:
@@ -442,8 +438,7 @@ loop_12:
         temp_r0_3 = M2C_FIELD(temp_r3_3, u8 *, 0xB4);
         temp_r4_3 = (arg2 & 3) ^ temp_r0_3;
         M2C_FIELD(temp_r3_3, u8 *, 0xB4) = (u8) (temp_r0_3 ^ temp_r4_3);
-loop_19:
-        if (var_r28_2 != 0) {
+        while (var_r28_2 != 0) {
             if (temp_r4_3 & var_r28_2) {
                 temp_r3_4 = M2C_FIELD(arg0, u8 **, 0);
                 temp_r5_2 = var_r29_2 + 0x2C;
@@ -455,7 +450,6 @@ loop_19:
             }
             var_r28_2 = var_r28_2 >> 1;
             var_r29_2 += 1;
-            goto loop_19;
         }
         return;
     case 4:
@@ -602,9 +596,9 @@ void fn_8006F528(void *arg0, u32 arg1, u8 *arg2) {
     u8 temp_r4_8;
     u8 temp_r4_9;
     u8 var_r6;
-    u8 var_r6_3;
-    u8 var_r6_5;
-    u8 var_r6_7;
+    unsigned int var_r6_3;
+    unsigned int var_r6_5;
+    int var_r6_7;
     u8 *temp_r0;
     u8 *temp_r0_11;
     u8 *temp_r0_13;
@@ -1062,15 +1056,15 @@ block_109:
 void fn_800700D8(void *arg0, u32 arg1, u8 arg2) {
     s32 temp_r0;
     s32 temp_r3;
-    u32 temp_r29;
-    u32 temp_r29_2;
+    s8 temp_r29;
+    s8 temp_r29_2;
     u32 temp_r29_3;
     u32 temp_r29_4;
     u32 temp_r3_10;
     u32 temp_r3_11;
     u32 temp_r3_9;
     u8 temp_r0_2;
-    u8 var_r0;
+    s32 var_r0;
     u8 *temp_r3_2;
     u8 *temp_r3_3;
     u8 *temp_r3_4;
@@ -1124,7 +1118,7 @@ void fn_800700D8(void *arg0, u32 arg1, u8 arg2) {
         temp_r3_9 = arg1 - 0x20;
         switch (temp_r3_9) {                        /* switch 1; irregular */
         case 0:                                     /* switch 1 */
-            fn_80070BEC(M2C_FIELD(arg0, u8 **, 0), 9, 0xA, arg2 & 3);
+            fn_80070BEC(M2C_FIELD(arg0, u8 **, 0), 9, 0xA);
             temp_r29 = (arg2 >> 2U) & 0x3F;
             fn_80070BEC(M2C_FIELD(arg0, u8 **, 0), 7, 8, temp_r29 & 3);
             temp_r29_2 = (temp_r29 >> 2U) & 0x3F;
@@ -1134,8 +1128,8 @@ void fn_800700D8(void *arg0, u32 arg1, u8 arg2) {
         case 1:                                     /* switch 1 */
             fn_80070BEC(M2C_FIELD(arg0, u8 **, 0), 0x1D, 0x1F, arg2 & 3);
             temp_r29_3 = (arg2 >> 2U) & 0x3F;
-            fn_80070BEC(M2C_FIELD(arg0, u8 **, 0), 0x15, 0x1C, temp_r29_3 & 3);
             temp_r29_4 = (temp_r29_3 >> 2U) & 0x3F;
+            fn_80070BEC(M2C_FIELD(arg0, u8 **, 0), 0x15, 0x1C);
             fn_80070BEC(M2C_FIELD(arg0, u8 **, 0), 0x13, 0x14, temp_r29_4 & 3);
             fn_80070BEC(M2C_FIELD(arg0, u8 **, 0), 0xB, 0xE, (temp_r29_4 >> 2U) & 0x3F);
             return;

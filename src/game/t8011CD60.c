@@ -14,7 +14,7 @@ extern f32 lbl_80352220;
 M2C_UNK fn_8012EB88();
 s32 fn_80124624(u8);
 M2C_UNK fn_80124720(s32);
-extern M2C_UNK lbl_8032F8A8;
+extern M2C_UNK lbl_8032F8A8[];
 extern u16 lbl_80350DBE;
 extern M2C_UNK lbl_803300A8;
 extern u16 lbl_80350DBC;
@@ -50,22 +50,20 @@ s32 fn_8011CD60(u16 arg0) {
     u8 *var_r5;
 
     hwDisableIrq();
-    var_r4 = &lbl_8032F8A8;
+    var_r4 = lbl_8032F8A8;
     var_r7 = 0;
-loop_2:
-    if ((var_r7 < (s32) lbl_80350DBE) && (arg0 != (u16) M2C_FIELD(var_r4, u16 *, 4))) {
+    while ((var_r7 < (s32) lbl_80350DBE) && (arg0 != (u16) M2C_FIELD(var_r4, u16 *, 4))) {
         var_r4 += 8;
         var_r7 += 1;
-        goto loop_2;
     }
     if (var_r7 != (s32) lbl_80350DBE) {
-        temp_r4 = (u8 *)&lbl_8032F8A8 + (var_r7 * 8);
+        temp_r4 = (u8 *)lbl_8032F8A8 + (var_r7 * 8);
         temp_r3 = M2C_FIELD(temp_r4, u16 *, 6) - 1;
         M2C_FIELD(temp_r4, u16 *, 6) = temp_r3;
         if (temp_r3 == 0) {
             temp_r3_2 = var_r7 + 1;
             var_r3 = lbl_80350DBE - temp_r3_2;
-            var_r5 = (u8 *)&lbl_8032F8A8 + (temp_r3_2 * 8);
+            var_r5 = (u8 *)lbl_8032F8A8 + (temp_r3_2 * 8);
             if (temp_r3_2 < (s32) lbl_80350DBE) {
                 temp_r0 = var_r3 >> 3U;
                 var_ctr = temp_r0;

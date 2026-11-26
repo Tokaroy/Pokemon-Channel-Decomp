@@ -19,7 +19,7 @@ M2C_UNK OSEnableScheduler();
 M2C_UNK TRKLoadContext(s32, M2C_UNK);
 M2C_UNK TRKSwapAndGo();
 M2C_UNK TRKTargetSetStopped(M2C_UNK);
-extern u8 lbl_8034E130;
+extern u8 lbl_8034E130[];
 s32 GetTRKConnected();
 u8 TRKAccessFile(M2C_UNK, M2C_UNK, s32 *, s32);
 s32 OSDisableInterrupts();
@@ -90,11 +90,11 @@ s32 TRKTargetContinue(void) {
 #pragma pop
 
 u8 TRKCommGetState(void) {
-    return lbl_8034E130;
+    return lbl_8034E130[0];
 }
 
 void SetUseSerialIO(s8 arg0) {
-    lbl_8034E130 = arg0;
+    lbl_8034E130[0] = arg0;
 }
 
 

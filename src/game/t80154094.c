@@ -5,8 +5,8 @@ s32 InitializeUART(M2C_UNK);
 s32 fn_800CA148(s32, s32);
 M2C_UNK TRKCommSendRead(s32, s32, s32 *, s32);
 extern s32 lbl_80350F50;
-extern f32 lbl_80350388;
-extern f32 lbl_8035038C;
+extern f32 lbl_80350388[];
+extern f32 lbl_8035038C[];
 extern f64 lbl_80352498;
 extern f64 lbl_803524A0;
 extern f64 lbl_803524A8;
@@ -438,14 +438,14 @@ f64 fn_80154420(f64 farg0, f64 farg1) {
                 return lbl_80352748;
             }
             if ((f32) sp8 != (f32) lbl_80352748) {
-                return (f64) lbl_80350388;
+                return (f64) lbl_80350388[0];
             }
-            return (f64) lbl_8035038C;
+            return (f64) lbl_8035038C[0];
         }
         goto block_45;
     }
 block_45:
-    temp_f1_5 = fabs(sp8);
+    temp_f1_5 = fabs();
     sp48 = temp_f1_5;
     if ((unkspC == 0) && (((u32) (var_r6 + 0x80100000) == 0U) || (var_r6 == 0) || ((u32) (var_r6 + 0xC0100000) == 0U))) {
         sp50 = temp_f1_5;
@@ -467,7 +467,7 @@ block_45:
     switch ((temp_r3_2 | var_r4)) {
     case 0:
             lbl_80350F48 = 0x21;
-            return (f64) lbl_80350388;
+            return (f64) lbl_80350388[0];
         break;
     }
     if (temp_r7 > 0x41E00000) {

@@ -1,8 +1,8 @@
 /* Automatic first draft: m2c output made compilable. Not matching yet. */
 #include "draft.h"
 
-extern M2C_UNK lbl_802A6020;
-extern M2C_UNK lbl_802A61A0;
+extern M2C_UNK lbl_802A6020[];
+extern M2C_UNK lbl_802A61A0[];
 extern u16 lbl_8034FF48;
 extern void *lbl_80350890;
 extern s32 lbl_80350894;
@@ -85,19 +85,19 @@ void Reset_800C76BC(s32 arg0);
 
 u16 fn_800C61A8(u16 arg0) {
     s32 var_r3_4;
-    int var_r0_2;
+    u32 var_r0_2;
     s32 var_r3;
     s32 var_r3_2;
     s32 var_r3_3;
     s32 var_r0;
 
-    s32 cmpv = OSGetFontEncode();
+    u32 cmpv = OSGetFontEncode();
 
     if (cmpv == 1) {
         if ((arg0 >= 0x20U) && (arg0 <= 0xDFU)) {
-            return M2C_FIELD((&lbl_802A6020 + (arg0 * 2)), u16 *, -0x40);
+            return M2C_FIELD((lbl_802A6020 + (arg0 * 2)), u16 *, -0x40);
         }
-        if ((arg0 > -0x7762U) && (arg0 <= -0x678EU)) {
+        if ((arg0 > -0x7762U) && (arg0 <= 0x9872U)) {
             var_r3_3 = 0;
             var_r0 = 0;
             if (((u8) arg0 >= 0x40U) && (arg0 <= 0xFCU)) {
@@ -115,7 +115,7 @@ u16 fn_800C61A8(u16 arg0) {
             }
             return (((arg0 >> 8) - 0x88) * 0xBC) + (var_r3_2 + 0x2BE);
         }
-        if ((arg0 >= -0x7EC0U) && (arg0 < -0x7862U)) {
+        if ((arg0 >= 0x8140U) && (arg0 < 0x879EU)) {
             var_r3_4 = 0;
             var_r0_2 = 0;
             if (((u8) arg0 >= 0x40U) && ((u8) arg0 <= 0xFCU)) {
@@ -131,7 +131,7 @@ u16 fn_800C61A8(u16 arg0) {
             if (var_r3 >= 0x40) {
                 var_r3 -= 1;
             }
-            return *(&lbl_802A61A0 + (((((arg0 >> 8) - 0x81) * 0xBC) + var_r3) * 2));
+            return *(((u8 *)lbl_802A61A0) + (((((arg0 >> 8) - 0x81) * 0xBC) + var_r3) * 2));
         }
         goto block_33;
     }
@@ -246,14 +246,14 @@ void *fn_800C639C(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4) {
 #pragma pop
 
 void *fn_800C6544(void *arg0, s32 *arg1) {
-    s32 temp_r0_2;
-    s32 var_r4;
     s32 var_r5;
+    s32 var_r4;
+    s32 temp_r0_2;
     s32 var_r5_2;
-    u16 var_r0;
-    u8 temp_r0;
-    u8 temp_r4;
-    u8 var_r3;
+    s8 var_r0;
+    unsigned int temp_r0;
+    s16 temp_r4;
+    int var_r3;
     u8 *var_r30;
 
     temp_r0 = M2C_FIELD(arg0, u8 *, 0);
@@ -286,14 +286,16 @@ void *fn_800C6544(void *arg0, s32 *arg1) {
         if ((var_r3 >= 0x81U) && (var_r3 <= 0x9FU)) {
             var_r5 = 1;
         }
-        if (var_r5 == 0) {
-            var_r5_2 = 0;
-            if ((var_r3 >= 0xE0U) && (var_r3 <= 0xFCU)) {
-                var_r5_2 = 1;
-            }
-            if (var_r5_2 == 0) {
-                var_r4 = 0;
-            }
+        switch (var_r5) {
+        case 0:
+                var_r5_2 = 0;
+                if ((var_r3 >= 0xE0U) && (var_r3 <= 0xFCU)) {
+                    var_r5_2 = 1;
+                }
+                if (var_r5_2 == 0) {
+                    var_r4 = 0;
+                }
+            break;
         }
         if (var_r4 != 0) {
             temp_r4 = M2C_FIELD(arg0, u8 *, 1);
@@ -304,7 +306,7 @@ void *fn_800C6544(void *arg0, s32 *arg1) {
         }
     }
     if (arg1 != NULL) {
-        /* draft: did not compile: *arg1 = (s32) *(lbl_80350898 + fn_800C61A8(var_r3)); */
+        *arg1 = (s32) *(((u8 *)lbl_80350898) + fn_800C61A8(var_r3));
     }
     return var_r30;
 }

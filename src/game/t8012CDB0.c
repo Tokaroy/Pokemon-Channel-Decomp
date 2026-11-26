@@ -58,7 +58,7 @@ extern M2C_UNK lbl_803439F0;
 s8 inpTranslateExCtrl(s8);
 extern M2C_UNK lbl_80343A30;
 extern M2C_UNK lbl_80343AB0;
-s16 varGet(void *, M2C_UNK, u8);
+s32 varGet(void *, M2C_UNK, u8);
 extern s32 lbl_80350D70;
 extern s32 lbl_80350D74;
 
@@ -71,7 +71,7 @@ void inpSetGlobalMIDIDirtyFlag(s32 arg0, s32 arg1, s32 arg2);
 void inpSetMidiCtrl(u8 arg0, u8 arg1, u8 arg2, u8 arg3, M2C_UNK arg_sp0);
 void inpSetMidiCtrl14(u8 arg0, u8 arg1, s32 arg2, u16 arg3);
 void inpResetMidiCtrl(u8 arg0, u8 arg1, u32 arg2);
-u16 inpGetMidiCtrl(u8 arg0, u8 arg1, u8 arg2);
+u8 inpGetMidiCtrl();
 void *inpGetChannelDefaults(u8 arg0, u8 arg1);
 void inpResetChannelDefaults(u8 arg0, u8 arg1);
 void inpAddCtrl(void *arg0, s8 arg1, s32 arg2, u8 arg3, u32 arg4, M2C_UNK arg_sp0);
@@ -117,7 +117,7 @@ u16 inpGetPreAuxB(void *arg0);
 u16 _GetInputValue(void *arg0, void *arg1, s32 arg2, s32 arg3, M2C_UNK arg_sp0) {
     s32 saved_reg_r28;
     s16 var_r0;
-    s16 var_r3;
+    s32 var_r3;
     s32 temp_r0;
     s32 temp_r0_2;
     s32 temp_r0_3;
@@ -127,7 +127,7 @@ u16 _GetInputValue(void *arg0, void *arg1, s32 arg2, s32 arg3, M2C_UNK arg_sp0) 
     s32 temp_r3_2;
     s32 temp_r3_3;
     s32 temp_r3_4;
-    s32 temp_r4;
+    s32 var_r3_7;
     s32 temp_r4_2;
     s32 var_r0_2;
     s32 var_r3_2;
@@ -135,7 +135,7 @@ u16 _GetInputValue(void *arg0, void *arg1, s32 arg2, s32 arg3, M2C_UNK arg_sp0) 
     s32 var_r3_4;
     s32 var_r3_5;
     s32 var_r3_6;
-    s32 var_r3_7;
+    s32 temp_r4;
     s32 var_r3_8;
     s32 var_r3_9;
     s32 var_r5;
@@ -154,8 +154,7 @@ u16 _GetInputValue(void *arg0, void *arg1, s32 arg2, s32 arg3, M2C_UNK arg_sp0) 
     var_r31 = arg1;
     var_r30 = 0;
     var_r29 = 0U;
-loop_111:
-    if (var_r29 < (u8) M2C_FIELD(arg1, u8 *, 0x22)) {
+    while (var_r29 < (u8) M2C_FIELD(arg1, u8 *, 0x22)) {
         if (M2C_FIELD(var_r31, u8 *, 1) & 0x10) {
             if (arg0 != NULL) {
                 var_r0 = varGet(arg0, 0, M2C_FIELD(var_r31, u8 *, 0));
@@ -172,14 +171,14 @@ loop_111:
                     goto block_17;
                 }
                 if (arg0 != NULL) {
-                    /* draft: did not compile: *(arg0 + (temp_r3 + 0x134)) = 1; */
+                    *(((u8 *)arg0) + (temp_r3 + 0x134)) = 1;
                     /* draft: did not compile: var_r3 = *(arg0 + ((temp_r3 * 0xC) - 0x5BC)) * 2; */
                 } else {
                     var_r3 = 0;
                 }
             } else {
 block_17:
-                var_r3 = inpGetMidiCtrl((unsigned char)(arg2), (unsigned char)(arg3), (unsigned char)(0)) - 0x2000;
+                var_r3 = inpGetMidiCtrl((unsigned char)(arg2), (unsigned char)(arg3)) - 0x2000;
             }
 block_18:
             temp_r0 = (s32) (var_r3 * ((s32) M2C_FIELD(var_r31, s32 *, 4) >> 1)) >> 0xF;
@@ -199,7 +198,8 @@ block_18:
                 break;
             case 1:                                 /* switch 1 */
                 if (var_r28 != 0U) {
-                    temp_r4 = (var_r30 + var_r3_2) - 0x2000;
+                    temp_r4 = (var_r30 + var_r3_2);
+                    temp_r4 -= 0x2000;
                     if (temp_r4 < -0x2000) {
                         var_r3_3 = -0x2000;
                     } else {
@@ -275,7 +275,8 @@ block_18:
                 break;
             case 0xA4:                              /* switch 2 */
                 if (arg0 != NULL) {
-                    temp_r0_4 = lbl_80350D74 - M2C_FIELD(arg0, s32 *, 0x94);
+                    temp_r0_4 = lbl_80350D74;
+                    temp_r0_4 -= M2C_FIELD(arg0, s32 *, 0x94);
                     var_r5 = (((temp_r0_4 << 0x18) | (temp_r0_4 >> 8U)) & ~0xFF000000) | (((lbl_80350D70 - M2C_FIELD(arg0, s32 *, 0x90)) - !M2C_CARRY) << 0x18);
                     if (var_r5 > 0x3FFF) {
                         var_r5 = 0x3FFF;
@@ -286,7 +287,7 @@ block_18:
                 }
                 break;
             default:                                /* switch 2 */
-                var_r5 = (s32) inpGetMidiCtrl((unsigned char)(arg2), (unsigned char)(arg3), (unsigned char)(0));
+                var_r5 = (s32) inpGetMidiCtrl((unsigned char)(arg2), (unsigned char)(arg3));
                 break;
             }
             var_r3_6 = (s32) (var_r5 * ((s32) M2C_FIELD(var_r31, s32 *, 4) >> 1)) >> 0xF;
@@ -301,7 +302,8 @@ block_18:
                 break;
             case 1:                                 /* switch 3 */
                 if (var_r28 != 0U) {
-                    temp_r4_2 = (var_r30 + var_r3_6) - 0x2000;
+                    temp_r4_2 = (var_r30 + var_r3_6);
+                    temp_r4_2 -= 0x2000;
                     if (temp_r4_2 < -0x2000) {
                         var_r3_7 = -0x2000;
                     } else {
@@ -314,9 +316,7 @@ block_18:
                 } else {
                     temp_r30 = var_r30 + var_r3_6;
                     var_r0_3 = 0x3FFF;
-                    if (temp_r30 <= 0x3FFFU) {
-                        var_r0_3 = temp_r30;
-                    }
+                    var_r0_3 = temp_r30 > 0x3FFFU ? var_r0_3 : temp_r30;
                     var_r30 = var_r0_3;
                 }
                 break;
@@ -364,9 +364,8 @@ block_18:
                 break;
             }
         }
-        /* draft: did not compile: var_r31 += 8; */
+        var_r31 = (void *)(((u8 *)var_r31) + 8);
         var_r29 += 1;
-        goto loop_111;
     }
     M2C_FIELD(arg1, s16 *, 0x20) = (s16) var_r30;
     return (u16) var_r30;

@@ -19,7 +19,7 @@ M2C_UNK CardEInit();
 extern s32 lbl_803506BC;
 s32 HeapAllocOrPanic(M2C_UNK);
 M2C_UNK fn_800AD554(s32, M2C_UNK *, M2C_UNK, M2C_UNK *, u8, s32);
-extern M2C_UNK lbl_8022A028;
+extern M2C_UNK lbl_8022A028[];
 extern u8 lbl_8034FC28;
 extern M2C_UNK lbl_8034FC2C;
 extern s32 lbl_803506C0;
@@ -84,10 +84,10 @@ void fn_80089FF8(s32 arg0, s32 *arg1, void **arg2, s32 *arg3, s32 *arg4, f32 *ar
 #pragma push
 #pragma optimize_for_size on
 s32 scr_method_setViewport(s32 arg0, M2C_UNK arg_sp0) {
-    f32 temp_f28;
-    f32 temp_f29;
-    f32 temp_f30;
     f32 temp_f31;
+    f32 temp_f30;
+    f32 temp_f29;
+    f32 temp_f28;
 
     temp_f31 = Scr_PopFloat();
     temp_f30 = Scr_PopFloat(arg0);
@@ -103,10 +103,10 @@ s32 scr_method_setViewport(s32 arg0, M2C_UNK arg_sp0) {
 #pragma push
 #pragma optimize_for_size on
 s32 scr_method_setScissor(s32 arg0, M2C_UNK arg_sp0) {
-    s32 temp_r28;
-    s32 temp_r29;
-    s32 temp_r30;
     s32 temp_r31;
+    s32 temp_r30;
+    s32 temp_r29;
+    s32 temp_r28;
 
     temp_r31 = Scr_PopInt();
     temp_r30 = Scr_PopInt(arg0);
@@ -120,21 +120,21 @@ s32 scr_method_setScissor(s32 arg0, M2C_UNK arg_sp0) {
 #pragma pop
 
 s32 fn_8008957C(s32 arg0, s32 arg1) {
-    s32 sp10;
+    u8 sp10;
     s32 spC;
     s32 sp1C;
     s32 sp18;
     f32 sp14;
     f32 sp8;
-    f32 var_f1;
+    u32 var_f1;
     u8 *temp_r3;
 
     temp_r3 = Scr_PopObject_0100();
     var_f1 = 0.0f;
     if ((u32) M2C_FIELD(temp_r3, u32 *, 0x1D8) != 0U) {
-        fn_800173C4(&sp14);
         fn_80016FAC(temp_r3, &sp8);
         fn_800CC960(&sp14);
+        fn_800173C4(&sp14);
         var_f1 = fn_8007119C() * 70.0f;
         switch (arg1) {                             /* irregular */
         case 0:
@@ -219,7 +219,7 @@ s32 scr_CardEInit(s32 arg0) {
 
 void fn_8008982C(s32 arg0) {
     lbl_803506C0 = HeapAllocOrPanic(0x33C8);
-    fn_800AD554(lbl_803506BC, &lbl_8034FC2C, 0x45, &lbl_8022A028, lbl_8034FC28, arg0);
+    fn_800AD554(lbl_803506BC, &lbl_8034FC2C, 0x45, lbl_8022A028, lbl_8034FC28, arg0);
 }
 
 #pragma push
@@ -275,14 +275,14 @@ s32 MyCheckThreadResult(void) {
                 FreePictureSD();
             }
             lbl_803506C4 = HeapAllocOrPanic(0x1040);
-            /* draft: did not compile: memcpy(lbl_803506C0 + 0x389, 0x103F); */
+            memcpy((void *)(((u8 *)lbl_803506C0) + 0x389), (const void *)(0x103F), (unsigned long)(0));
             break;
         case 2:
             if ((u32) lbl_803506C4 != 0U) {
                 FreePictureSD();
             }
             lbl_803506C4 = HeapAllocOrPanic(0xB40);
-            /* draft: did not compile: memcpy(lbl_803506C0 + 0x389, 0xB40); */
+            memcpy((void *)(((u8 *)lbl_803506C0) + 0x389), (const void *)(0xB40), (unsigned long)(0));
             break;
         }
     }
@@ -310,7 +310,7 @@ s32 scr_SetgcCancelRequest(s32 arg0) {
 }
 
 s32 scr_GetcheckThreadResult(s32 arg0) {
-    u8 var_r4;
+    s32 var_r4;
 
     if ((u8 *) lbl_803506C0 != NULL) {
         var_r4 = M2C_FIELD(lbl_803506C0, u8 *, 0x346);
@@ -322,7 +322,7 @@ s32 scr_GetcheckThreadResult(s32 arg0) {
 }
 
 s32 scr_GetlinkStatus(s32 arg0) {
-    u8 var_r4;
+    s32 var_r4;
 
     if ((u8 *) lbl_803506C0 != NULL) {
         var_r4 = M2C_FIELD(lbl_803506C0, u8 *, 0x347);
@@ -334,7 +334,7 @@ s32 scr_GetlinkStatus(s32 arg0) {
 }
 
 s32 scr_GetgbaButton(s32 arg0) {
-    u16 var_r4;
+    u32 var_r4;
 
     if ((u8 *) lbl_803506C0 != NULL) {
         var_r4 = M2C_FIELD(lbl_803506C0, u16 *, 0x348);
@@ -354,7 +354,7 @@ s32 scr_SetPaintPattern(s32 arg0) {
     if ((u32) lbl_803506C4 != 0U) {
         fn_8008B6C0(0x25E, 1);
         fn_80081350(0x9A5);
-        /* draft: did not compile: memcpy(lbl_803506C4, 0xB40); */
+        memcpy((void *)(lbl_803506C4), (const void *)(0xB40), (unsigned long)(0));
     }
     Scr_PushInt(arg0, 0);
     return 0;
@@ -453,7 +453,7 @@ s32 scr_method_setGoal(void *arg0) {
     sp14[0] = sp8;
     sp14[1] = spC;
     sp14[2] = sp10;
-    fn_800A713C(M2C_FIELD(arg0, s32 *, 0x2E0), Scr_PopInt(arg0, spC, sp8));
+    fn_800A713C(M2C_FIELD(arg0, s32 *, 0x2E0), Scr_PopInt(arg0));
     method_setGoal(sp14);
     Scr_PushInt(arg0, 0);
     return 0;
@@ -501,8 +501,8 @@ void fn_80089FF8(s32 arg0, s32 *arg1, void **arg2, s32 *arg3, s32 *arg4, f32 *ar
             *arg4 = (s32) *arg5;
         }
     }
-    *arg3 = Scr_PopInt(arg0, (f32) var_f1);
-    /* draft: did not compile: *arg2 = Scr_PopObject(arg0); */
+    *arg3 = Scr_PopInt(arg0);
+    *arg2 = Scr_PopObject((void *)(arg0));
     if (((s32) *arg1 == 2) && (M2C_FIELD(*arg2, s32 *, 8) & 0x800)) {
         *arg4 = 0x50000002;
     }

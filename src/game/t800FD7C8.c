@@ -70,36 +70,35 @@ s32 JObjInit(void *arg0);
 
 
 void HSD_JObjSetMtxDirtySub(void *arg0, M2C_UNK arg_sp0) {
-    s32 temp_r4;
-    s32 temp_r4_2;
-    s32 temp_r4_3;
-    s32 temp_r4_4;
-    s32 temp_r4_5;
-    s32 temp_r4_6;
-    s32 var_r3;
     s32 var_r3_2;
+    s32 temp_r4_2;
+    s32 var_r3_5;
+    void *var_r26;
+    s32 temp_r4_5;
+    s32 var_r3;
+    s32 temp_r4;
     s32 var_r3_3;
     s32 var_r3_4;
-    s32 var_r3_5;
+    s32 temp_r4_3;
     s32 var_r3_6;
     void *var_r25;
-    void *var_r26;
-    void *var_r27;
-    void *var_r28;
-    void *var_r29;
-    void *var_r30;
+    s32 temp_r4_4;
     void *var_r31;
+    void *var_r30;
+    void *var_r29;
+    void *var_r28;
+    void *var_r27;
+    s32 temp_r4_6;
 
     M2C_FIELD(arg0, s32 *, 0x14) = (s32) (M2C_FIELD(arg0, s32 *, 0x14) | 0x40);
     if (!(M2C_FIELD(arg0, s32 *, 0x14) & 0x1000)) {
         var_r27 = M2C_FIELD(arg0, void **, 0x10);
-loop_72:
-        if (var_r27 != NULL) {
+        while (var_r27 != NULL) {
             if (!(M2C_FIELD(var_r27, s32 *, 0x14) & 0x01000000)) {
                 if (var_r27 == NULL) {
                     __assert(&lbl_80350170, 0x25D, &lbl_80350178);
                 }
-                temp_r4 = M2C_FIELD(var_r27, s32 *, 0x14);
+                temp_r4 = M2C_FIELD((s32)var_r27, s32 *, 0x14);
                 var_r3 = 0;
                 if (!(temp_r4 & 0x800000) && (temp_r4 & 0x40)) {
                     var_r3 = 1;
@@ -108,13 +107,12 @@ loop_72:
                     M2C_FIELD(var_r27, s32 *, 0x14) = (s32) (M2C_FIELD(var_r27, s32 *, 0x14) | 0x40);
                     if (!(M2C_FIELD(var_r27, s32 *, 0x14) & 0x1000)) {
                         var_r31 = M2C_FIELD(var_r27, void **, 0x10);
-loop_70:
-                        if (var_r31 != NULL) {
+                        while (var_r31 != NULL) {
                             if (!(M2C_FIELD(var_r31, s32 *, 0x14) & 0x01000000)) {
                                 if (var_r31 == NULL) {
                                     __assert(&lbl_80350170, 0x25D, &lbl_80350178);
                                 }
-                                temp_r4_2 = M2C_FIELD(var_r31, s32 *, 0x14);
+                                temp_r4_2 = M2C_FIELD((s32)var_r31, s32 *, 0x14);
                                 var_r3_2 = 0;
                                 if (!(temp_r4_2 & 0x800000) && (temp_r4_2 & 0x40)) {
                                     var_r3_2 = 1;
@@ -123,13 +121,12 @@ loop_70:
                                     M2C_FIELD(var_r31, s32 *, 0x14) = (s32) (M2C_FIELD(var_r31, s32 *, 0x14) | 0x40);
                                     if (!(M2C_FIELD(var_r31, s32 *, 0x14) & 0x1000)) {
                                         var_r30 = M2C_FIELD(var_r31, void **, 0x10);
-loop_68:
-                                        if (var_r30 != NULL) {
+                                        while (var_r30 != NULL) {
                                             if (!(M2C_FIELD(var_r30, s32 *, 0x14) & 0x01000000)) {
                                                 if (var_r30 == NULL) {
                                                     __assert(&lbl_80350170, 0x25D, &lbl_80350178);
                                                 }
-                                                temp_r4_3 = M2C_FIELD(var_r30, s32 *, 0x14);
+                                                temp_r4_3 = M2C_FIELD((s32)var_r30, s32 *, 0x14);
                                                 var_r3_3 = 0;
                                                 if (!(temp_r4_3 & 0x800000) && (temp_r4_3 & 0x40)) {
                                                     var_r3_3 = 1;
@@ -138,13 +135,12 @@ loop_68:
                                                     M2C_FIELD(var_r30, s32 *, 0x14) = (s32) (M2C_FIELD(var_r30, s32 *, 0x14) | 0x40);
                                                     if (!(M2C_FIELD(var_r30, s32 *, 0x14) & 0x1000)) {
                                                         var_r29 = M2C_FIELD(var_r30, void **, 0x10);
-loop_66:
-                                                        if (var_r29 != NULL) {
+                                                        while (var_r29 != NULL) {
                                                             if (!(M2C_FIELD(var_r29, s32 *, 0x14) & 0x01000000)) {
                                                                 if (var_r29 == NULL) {
                                                                     __assert(&lbl_80350170, 0x25D, &lbl_80350178);
                                                                 }
-                                                                temp_r4_4 = M2C_FIELD(var_r29, s32 *, 0x14);
+                                                                temp_r4_4 = M2C_FIELD((s32)var_r29, s32 *, 0x14);
                                                                 var_r3_4 = 0;
                                                                 if (!(temp_r4_4 & 0x800000) && (temp_r4_4 & 0x40)) {
                                                                     var_r3_4 = 1;
@@ -153,13 +149,12 @@ loop_66:
                                                                     M2C_FIELD(var_r29, s32 *, 0x14) = (s32) (M2C_FIELD(var_r29, s32 *, 0x14) | 0x40);
                                                                     if (!(M2C_FIELD(var_r29, s32 *, 0x14) & 0x1000)) {
                                                                         var_r28 = M2C_FIELD(var_r29, void **, 0x10);
-loop_64:
-                                                                        if (var_r28 != NULL) {
+                                                                        while (var_r28 != NULL) {
                                                                             if (!(M2C_FIELD(var_r28, s32 *, 0x14) & 0x01000000)) {
                                                                                 if (var_r28 == NULL) {
                                                                                     __assert(&lbl_80350170, 0x25D, &lbl_80350178);
                                                                                 }
-                                                                                temp_r4_5 = M2C_FIELD(var_r28, s32 *, 0x14);
+                                                                                temp_r4_5 = M2C_FIELD((s32)var_r28, s32 *, 0x14);
                                                                                 var_r3_5 = 0;
                                                                                 if (!(temp_r4_5 & 0x800000) && (temp_r4_5 & 0x40)) {
                                                                                     var_r3_5 = 1;
@@ -168,13 +163,12 @@ loop_64:
                                                                                     M2C_FIELD(var_r28, s32 *, 0x14) = (s32) (M2C_FIELD(var_r28, s32 *, 0x14) | 0x40);
                                                                                     if (!(M2C_FIELD(var_r28, s32 *, 0x14) & 0x1000)) {
                                                                                         var_r26 = M2C_FIELD(var_r28, void **, 0x10);
-loop_62:
-                                                                                        if (var_r26 != NULL) {
+                                                                                        while (var_r26 != NULL) {
                                                                                             if (!(M2C_FIELD(var_r26, s32 *, 0x14) & 0x01000000)) {
                                                                                                 if (var_r26 == NULL) {
                                                                                                     __assert(&lbl_80350170, 0x25D, &lbl_80350178);
                                                                                                 }
-                                                                                                temp_r4_6 = M2C_FIELD(var_r26, s32 *, 0x14);
+                                                                                                temp_r4_6 = M2C_FIELD((s32)var_r26, s32 *, 0x14);
                                                                                                 var_r3_6 = 0;
                                                                                                 if (!(temp_r4_6 & 0x800000) && (temp_r4_6 & 0x40)) {
                                                                                                     var_r3_6 = 1;
@@ -183,49 +177,41 @@ loop_62:
                                                                                                     M2C_FIELD(var_r26, s32 *, 0x14) = (s32) (M2C_FIELD(var_r26, s32 *, 0x14) | 0x40);
                                                                                                     if (!(M2C_FIELD(var_r26, s32 *, 0x14) & 0x1000)) {
                                                                                                         var_r25 = M2C_FIELD(var_r26, void **, 0x10);
-loop_60:
-                                                                                                        if (var_r25 != NULL) {
+                                                                                                        while (var_r25 != NULL) {
                                                                                                             if (!(M2C_FIELD(var_r25, s32 *, 0x14) & 0x01000000) && (HSD_JObjMtxIsDirty(var_r25) == 0)) {
                                                                                                                 HSD_JObjSetMtxDirtySub((void *)(var_r25), (long)(0));
                                                                                                             }
                                                                                                             var_r25 = M2C_FIELD(var_r25, void **, 8);
-                                                                                                            goto loop_60;
                                                                                                         }
                                                                                                     }
                                                                                                 }
                                                                                             }
                                                                                             var_r26 = M2C_FIELD(var_r26, void **, 8);
-                                                                                            goto loop_62;
                                                                                         }
                                                                                     }
                                                                                 }
                                                                             }
                                                                             var_r28 = M2C_FIELD(var_r28, void **, 8);
-                                                                            goto loop_64;
                                                                         }
                                                                     }
                                                                 }
                                                             }
                                                             var_r29 = M2C_FIELD(var_r29, void **, 8);
-                                                            goto loop_66;
                                                         }
                                                     }
                                                 }
                                             }
                                             var_r30 = M2C_FIELD(var_r30, void **, 8);
-                                            goto loop_68;
                                         }
                                     }
                                 }
                             }
                             var_r31 = M2C_FIELD(var_r31, void **, 8);
-                            goto loop_70;
                         }
                     }
                 }
             }
             var_r27 = M2C_FIELD(var_r27, void **, 8);
-            goto loop_72;
         }
     }
 }

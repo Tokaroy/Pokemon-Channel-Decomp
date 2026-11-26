@@ -146,7 +146,7 @@ void fn_800E1914(M2C_UNK *arg1) {
 }
 
 void __GXPEInit(void) {
-    __OSSetInterruptHandler(0x12, (u16)fn_800E1848);
+    __OSSetInterruptHandler(0x12, fn_800E1848);
     __OSSetInterruptHandler(0x13, fn_800E1914);
     OSInitThreadQueue(&lbl_80350B84);
     __OSUnmaskInterrupts(0x2000);

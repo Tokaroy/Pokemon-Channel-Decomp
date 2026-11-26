@@ -138,11 +138,11 @@ void fn_800E52CC(s32 arg0, u8 arg1) {
 void fn_800E5304(u8 arg0, s32 arg1) {
     M2C_FIELD(gx, s32 *, 0x7C) = (s32) ((M2C_FIELD(gx, s32 *, 0x7C) & 0xFFBFFFFF) | ((arg1 << 0x16) & 0x3FC00000));
     *(s8 *)0xCC008000 = 0x61;
-    *(s8 *)0xCC008000 = (s32) M2C_FIELD(gx, s32 *, 0x7C);
-    __GXFlushTextureState();
     *(s8 *)0xCC008000 = 0x61;
-    *(s8 *)0xCC008000 = (s32) (arg0 | 0x68000000);
     __GXFlushTextureState();
+    __GXFlushTextureState();
+    *(s8 *)0xCC008000 = (s32) (arg0 | 0x68000000);
+    *(s8 *)0xCC008000 = (s32) M2C_FIELD(gx, s32 *, 0x7C);
 }
 
 void fn_800E5380(void) {

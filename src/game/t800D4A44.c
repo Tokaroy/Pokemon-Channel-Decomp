@@ -104,33 +104,41 @@ void __ARHandler(M2C_UNK *arg1);
 
 
 void AIInit(s32 arg0) {
-    s32 temp_r9;
+    s32 temp_r4;
+    s32 temp_r5;
+    s32 temp_r7;
+    s8 temp_r8;
+    u32 temp_r9;
 
     if ((s32) lbl_80350A90 != 1) {
         OSRegisterVersion(lbl_8034FFD0);
         temp_r9 = *(u32 *)0x800000F8 / 500000;
-        lbl_80350A9C = (temp_r9 * 0x7B24) / 8000;
-        lbl_80350AA4 = (temp_r9 * 0xA428) / 8000;
+        temp_r7 = (temp_r9 * 0xA428) / 8000;
+        temp_r8 = (temp_r9 * 0x7B24) / 8000;
+        lbl_80350A9C = temp_r8;
+        temp_r4 = (temp_r9 * 0xF618) / 8000;
+        lbl_80350AA4 = temp_r7;
         lbl_80350AAC = (temp_r9 * 0xA410) / 8000;
         lbl_80350ABC = (temp_r9 * 0xBB8) / 8000;
-        lbl_80350AB4 = (temp_r9 * 0xF618) / 8000;
+        lbl_80350AB4 = temp_r4;
+        *(s32 *)0xCC006C00 = (*(s32 *)0xCC006C00 & 0xFFFFFFDF) | 0x20;
         lbl_80350A98 = 0;
         lbl_80350AA0 = 0;
-        lbl_80350AA8 = 0;
         lbl_80350AB0 = 0;
         lbl_80350AB8 = 0;
-        *(s32 *)0xCC006C00 = (*(s32 *)0xCC006C00 & 0xFFFFFFDF) | 0x20;
-        *(s32 *)0xCC006C04 &= 0xFFFF00FF;
-        *(s32 *)0xCC006C04 &= 0xFFFFFF00;
+        temp_r5 = *(s32 *)0xCC006C04;
         *(s32 *)0xCC006C0C = 0;
-        __AI_set_stream_sample_rate(1U);
-        AISetDSPSampleRate(0U);
+        *(s32 *)0xCC006C04 = temp_r5 & 0xFFFF00FF;
+        *(s32 *)0xCC006C04 &= (u8)0xFFFFFF00;
+        lbl_80350AA8 = 0;
+        __AI_set_stream_sample_rate(1, temp_r4, temp_r5, 0xCC000000, temp_r7, temp_r8);
+        AISetDSPSampleRate(0);
         lbl_80350A80 = 0;
         lbl_80350A84 = 0;
         lbl_80350A88 = arg0;
-        __OSSetInterruptHandler(5, (s32) &__AIDHandler);
+        __OSSetInterruptHandler(5);
         __OSUnmaskInterrupts(0x04000000);
-        __OSSetInterruptHandler(8, (s32) &__AISHandler);
+        __OSSetInterruptHandler(8, __AISHandler);
         __OSUnmaskInterrupts(0x800000);
         lbl_80350A90 = 1;
     }

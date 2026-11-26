@@ -89,25 +89,27 @@ void fn_800ABB74(s32 arg0, s32 arg1, s32 arg2);
 
 
 void *OSAllocFromHeap(s32 arg0, s32 arg1) {
-    M2C_UNK *temp_r3;
+    u8 *temp_r31;
     M2C_UNK *temp_r3_2;
     M2C_UNK *temp_r3_3;
     M2C_UNK *temp_r4_2;
     M2C_UNK *var_r30;
     s32 temp_r4;
     u32 temp_r0;
-    u8 *temp_r31;
+    M2C_UNK *temp_r3;
 
-    temp_r4 = (arg1 + 0x3F) & 0xFFFFFFE0;
     temp_r31 = (unsigned char *)(lbl_8035079C + (arg0 * 0xC));
+    temp_r4 = (arg1 + 0x3F) & 0xFFFFFFE0;
     temp_r3 = M2C_FIELD(temp_r31, M2C_UNK **, 4);
     var_r30 = temp_r3;
-loop_3:
-    if (var_r30 != NULL) {
-        if (temp_r4 > (s32) M2C_FIELD(var_r30, s32 *, 8)) {
-            var_r30 = M2C_FIELD(var_r30, M2C_UNK **, 4);
-            goto loop_3;
+    while (1) {
+        if (var_r30 != NULL) {
+            if (temp_r4 > (s32) M2C_FIELD(var_r30, s32 *, 8)) {
+                var_r30 = M2C_FIELD(var_r30, M2C_UNK **, 4);
+                continue;
+            }
         }
+        break;
     }
     if (var_r30 == NULL) {
         return NULL;
@@ -133,7 +135,7 @@ loop_3:
         }
     }
     M2C_FIELD(temp_r31, u8 **, 8) = DLAddFront(M2C_FIELD(temp_r31, u8 **, 8), var_r30);
-    return var_r30 + 0x20;
+    return ((u8 *)var_r30) + 0x20;
 }
 
 void OSFreeToHeap(s32 arg0, s32 arg1) {
@@ -142,7 +144,7 @@ void OSFreeToHeap(s32 arg0, s32 arg1) {
 
     temp_r30 = (unsigned char *)(arg1 - 0x20);
     temp_r31 = (unsigned char *)(lbl_8035079C + (arg0 * 0xC));
-    M2C_FIELD(temp_r31, u8 **, 8) = DLExtract(M2C_FIELD(temp_r31, u8 **, 8), temp_r30);
+    M2C_FIELD(temp_r31, u8 **, 8) = DLExtract(M2C_FIELD(temp_r31, u8 **, 8));
     M2C_FIELD(temp_r31, u8 **, 4) = DLInsert(M2C_FIELD(temp_r31, u8 **, 4), temp_r30);
 }
 
@@ -154,26 +156,27 @@ s32 fn_800ABB64(s32 arg0) {
     return temp_r0;
 }
 
+#pragma push
+#pragma peephole off
 void fn_800ABB74(s32 arg0, s32 arg1, s32 arg2) {
     s32 var_r6;
     s32 var_r8;
-    void *temp_r9;
+    u8 *temp_r9;
 
-    var_r6 = 0;
     lbl_8035079C = arg0;
     var_r8 = 0;
+    var_r6 = 0;
     lbl_80350798 = arg2;
-loop_2:
-    if (var_r8 < (s32) lbl_80350798) {
+    while (var_r8 < (s32) lbl_80350798) {
         var_r8 += 1;
-        /* draft: did not compile: temp_r9 = lbl_8035079C + var_r6; */
+        temp_r9 = (unsigned char *)(lbl_8035079C + var_r6);
         var_r6 += 0xC;
         M2C_FIELD(temp_r9, s32 *, 0) = -1;
         M2C_FIELD(temp_r9, s32 *, 8) = 0;
         M2C_FIELD(temp_r9, s32 *, 4) = 0;
-        goto loop_2;
     }
     lbl_80350790 = arg1 & 0xFFFFFFE0;
     lbl_8034FE78 = -1;
     lbl_80350794 = (lbl_8035079C + (arg2 * 0xC) + 0x1F) & 0xFFFFFFE0;
 }
+#pragma pop

@@ -6,7 +6,7 @@ extern s32 lbl_80350C40;
 extern s32 lbl_80350C38;
 extern s32 lbl_80350C30;
 s32 HSD_LightID2Index();
-extern M2C_UNK lbl_8031D268;
+extern M2C_UNK lbl_8031D268[];
 M2C_UNK HSD_AObjInterpretAnim(s32, void *, s32);
 M2C_UNK HSD_LObjGetPositionWObj(void *);
 M2C_UNK HSD_LObjGetInterestWObj(void *);
@@ -67,8 +67,8 @@ void HSD_LObjSetupSpecularInit(void *arg0);
 
 
 void HSD_LObjSetupSpecularInit(void *arg0) {
-    s32 sp10;
-    s32 spC;
+    u8 *var_r31;
+    s32 temp_r30;
     f32 sp2C[3];
     f32 sp20[3];
     f32 sp14[3];
@@ -78,23 +78,23 @@ void HSD_LObjSetupSpecularInit(void *arg0) {
     f32 temp_f2;
     s32 temp_cr0_eq;
     s32 temp_r0;
-    s32 temp_r30;
+    u8 **var_r29;
     s32 var_r0;
     s32 var_r0_2;
     s32 var_r0_3;
     s32 var_r28;
-    u8 **var_r29;
-    u8 *var_r31;
+    s32 spC;
+    s32 sp10;
 
     temp_f1 = M2C_FIELD(arg0, f32 *, 0xC);
-    sp20[0] = temp_f1;
     temp_f2 = M2C_FIELD(arg0, f32 *, 0x1C);
+    sp20[0] = temp_f1;
     temp_cr0_eq = fabs(temp_f1) == M2C_BITWISE(f32, 1.1754943508222875e-38);
     sp20[1] = temp_f2;
     temp_f1_2 = M2C_FIELD(arg0, f32 *, 0x2C);
     sp20[2] = temp_f1_2;
     M2C_ERROR(/* unknown instruction: cror 0x2, 0x0, 0x2 */);
-    if ((temp_cr0_eq != 0) && (fabs(temp_f2) <= M2C_BITWISE(f32, 1.1754943508222875e-38)) && (fabs(temp_f1_2) <= M2C_BITWISE(f32, 1.1754943508222875e-38))) {
+    if ((temp_cr0_eq != 0) && (fabs() <= M2C_BITWISE(f32, 1.1754943508222875e-38)) && (fabs(temp_f1_2) <= M2C_BITWISE(f32, 1.1754943508222875e-38))) {
         var_r0 = -1;
     } else {
         PSVECNormalize(sp20, sp2C);
@@ -106,10 +106,9 @@ void HSD_LObjSetupSpecularInit(void *arg0) {
         sp2C[2] = -1.0f;
     }
     temp_r30 = lbl_80350C30;
-    var_r29 = (unsigned char **)(&lbl_8031D268);
+    var_r29 = (unsigned char **)(lbl_8031D268);
     var_r28 = 0;
-loop_35:
-    if (var_r28 < temp_r30) {
+    while (var_r28 < temp_r30) {
         if ((var_r28 >= 0) && (var_r28 < 8)) {
             var_r31 = *var_r29;
         } else {
@@ -120,7 +119,7 @@ loop_35:
             if (temp_r0 != 1) {
                 if ((temp_r0 >= 1) && (temp_r0 < 4)) {
                     PSVECSubtract(sp20, var_r31 + 0x3C, sp8);
-                    if ((fabs(sp8[0]) <= M2C_BITWISE(f32, 1.1754943508222875e-38)) && (fabs(spC) <= M2C_BITWISE(f32, 1.1754943508222875e-38)) && (fabs(sp10) <= M2C_BITWISE(f32, 1.1754943508222875e-38))) {
+                    if ((M2C_BITWISE(f32, 1.1754943508222875e-38) >= fabs(sp8[0])) && (M2C_BITWISE(f32, 1.1754943508222875e-38) >= fabs(spC)) && (M2C_BITWISE(f32, 1.1754943508222875e-38) >= fabs(sp10))) {
                         var_r0_2 = -1;
                     } else {
                         PSVECNormalize(sp8, sp8);
@@ -140,7 +139,7 @@ loop_35:
             } else {
                 PSVECAdd(var_r31 + 0x3C, sp2C, sp14);
 block_26:
-                if ((fabs(sp14[0]) <= M2C_BITWISE(f32, 1.1754943508222875e-38)) && (fabs(sp14[1]) <= M2C_BITWISE(f32, 1.1754943508222875e-38)) && (fabs(sp14[2]) <= M2C_BITWISE(f32, 1.1754943508222875e-38))) {
+                if ((M2C_BITWISE(f32, 1.1754943508222875e-38) >= fabs(sp14[0])) && (M2C_BITWISE(f32, 1.1754943508222875e-38) >= fabs(sp14[1])) && (M2C_BITWISE(f32, 1.1754943508222875e-38) >= fabs(sp14[2]))) {
                     var_r0_3 = -1;
                 } else {
                     PSVECNormalize(sp14, sp14);
@@ -157,6 +156,5 @@ block_26:
         }
         var_r29 += 4;
         var_r28 += 1;
-        goto loop_35;
     }
 }

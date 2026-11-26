@@ -2,8 +2,8 @@
 #include "draft.h"
 
 M2C_UNK OSReport();
-extern M2C_UNK gDBCommTable;
-extern M2C_UNK lbl_8034BF08;
+extern M2C_UNK gDBCommTable[];
+extern M2C_UNK lbl_8034BF08[];
 extern M2C_UNK lbl_8034D024;
 M2C_UNK AMC_IsStub();
 M2C_UNK DBInitComm();
@@ -76,11 +76,11 @@ void TRK_board_display(void) {
 }
 
 void UnreserveEXI2Port(void) {
-    M2C_FIELD(&gDBCommTable, M2C_UNK (**)(M2C_UNK *), 0x18)(&gDBCommTable);
+    M2C_FIELD(gDBCommTable, M2C_UNK (**)(M2C_UNK *), 0x18)(gDBCommTable);
 }
 
 void ReserveEXI2Port(void) {
-    M2C_FIELD(&gDBCommTable, M2C_UNK (**)(M2C_UNK *), 0x14)(&gDBCommTable);
+    M2C_FIELD(gDBCommTable, M2C_UNK (**)(M2C_UNK *), 0x14)(gDBCommTable);
 }
 
 s32 fn_8015D6DC(u8 *arg0) {
@@ -91,25 +91,25 @@ s32 fn_8015D6DC(u8 *arg0) {
     u8 *temp_r3_3;
 
     var_r29 = 4;
-    if ((s32) M2C_FIELD(&lbl_8034BF08, s32 *, 4) >= (s32) M2C_FIELD(&lbl_8034BF08, s32 *, 8)) {
-        M2C_FIELD(&lbl_8034BF08, s32 *, 4) = 0;
-        temp_r3 = M2C_FIELD(&gDBCommTable, s32 (**)(M2C_UNK *), 8)(&gDBCommTable);
-        M2C_FIELD(&lbl_8034BF08, s32 *, 8) = temp_r3;
+    if ((s32) M2C_FIELD((s32)lbl_8034BF08, s32 *, 4) >= (s32) M2C_FIELD(lbl_8034BF08, s32 *, 8)) {
+        M2C_FIELD(lbl_8034BF08, s32 *, 4) = 0;
+        temp_r3 = M2C_FIELD(gDBCommTable, s32 (**)(M2C_UNK *), 8)(gDBCommTable);
+        M2C_FIELD(lbl_8034BF08, s32 *, 8) = temp_r3;
         if (temp_r3 > 0) {
             if (temp_r3 > 0x110A) {
-                M2C_FIELD(&lbl_8034BF08, s32 *, 8) = 0x110A;
+                M2C_FIELD(lbl_8034BF08, s32 *, 8) = 0x110A;
             }
-            temp_r3_2 = M2C_FIELD(&gDBCommTable, s32 (**)(u8 *, s32, M2C_UNK *), 0xC)((u8 *)&lbl_8034BF08 + 0x10, M2C_FIELD(&lbl_8034BF08, s32 *, 8), &gDBCommTable);
+            temp_r3_2 = M2C_FIELD(gDBCommTable, s32 (**)(u8 *, s32, M2C_UNK *), 0xC)((u8 *)lbl_8034BF08 + 0x10, M2C_FIELD(lbl_8034BF08, s32 *, 8), gDBCommTable);
             temp_r0 = (s32) (-temp_r3_2 | temp_r3_2) >> 0x1F;
             var_r29 = temp_r0;
             if (temp_r0 != 0) {
-                M2C_FIELD(&lbl_8034BF08, s32 *, 8) = 0;
+                M2C_FIELD(lbl_8034BF08, s32 *, 8) = 0;
             }
         }
     }
-    if ((s32) M2C_FIELD(&lbl_8034BF08, s32 *, 4) < (s32) M2C_FIELD(&lbl_8034BF08, s32 *, 8)) {
-        temp_r3_3 = (u8 *)&lbl_8034BF08 + M2C_FIELD(&lbl_8034BF08, s32 *, 4);
-        M2C_FIELD(&lbl_8034BF08, s32 *, 4) = (s32) (M2C_FIELD(&lbl_8034BF08, s32 *, 4) + 1);
+    if ((s32) M2C_FIELD(lbl_8034BF08, s32 *, 4) < (s32) M2C_FIELD(lbl_8034BF08, s32 *, 8)) {
+        temp_r3_3 = (u8 *)lbl_8034BF08 + M2C_FIELD(lbl_8034BF08, s32 *, 4);
+        M2C_FIELD(lbl_8034BF08, s32 *, 4) = (s32) (M2C_FIELD(lbl_8034BF08, s32 *, 4) + 1);
         var_r29 = 0;
         *arg0 = M2C_FIELD(temp_r3_3, u8 *, 0x10);
     }

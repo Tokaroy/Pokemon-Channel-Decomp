@@ -198,20 +198,20 @@ void GXSetGPFifo(void *arg0) {
     fn_800E0108();
     fn_800E0164(0, 0);
     lbl_80350B5C = (unsigned long)(arg0);
-    M2C_FIELD(__cpReg, s16 *, 0x20) = (s16) M2C_FIELD(arg0, u32 *, 0);
-    M2C_FIELD(__cpReg, s16 *, 0x24) = (s16) M2C_FIELD(arg0, u32 *, 4);
-    M2C_FIELD(__cpReg, s16 *, 0x30) = (s16) M2C_FIELD(arg0, s32 *, 0x1C);
-    M2C_FIELD(__cpReg, s16 *, 0x34) = (s16) M2C_FIELD(arg0, u32 *, 0x18);
-    M2C_FIELD(__cpReg, s16 *, 0x38) = (s16) M2C_FIELD(arg0, u32 *, 0x14);
-    M2C_FIELD(__cpReg, s16 *, 0x28) = (s16) M2C_FIELD(arg0, u32 *, 0xC);
-    M2C_FIELD(__cpReg, s16 *, 0x2C) = (s16) M2C_FIELD(arg0, u32 *, 0x10);
-    M2C_FIELD(__cpReg, s16 *, 0x22) = (s16) (((u32) M2C_FIELD(arg0, u32 *, 0) >> 0x10U) & 0x3FFF);
-    M2C_FIELD(__cpReg, s16 *, 0x26) = (s16) (((u32) M2C_FIELD(arg0, u32 *, 4) >> 0x10U) & 0x3FFF);
-    M2C_FIELD(__cpReg, s16 *, 0x32) = (s16) ((s32) M2C_FIELD(arg0, s32 *, 0x1C) >> 0x10);
-    M2C_FIELD(__cpReg, s16 *, 0x36) = (s16) (((u32) M2C_FIELD(arg0, u32 *, 0x18) >> 0x10U) & 0x3FFF);
-    M2C_FIELD(__cpReg, s16 *, 0x3A) = (s16) (((u32) M2C_FIELD(arg0, u32 *, 0x14) >> 0x10U) & 0x3FFF);
-    M2C_FIELD(__cpReg, s16 *, 0x2A) = (s16) ((u32) M2C_FIELD(arg0, u32 *, 0xC) >> 0x10U);
-    M2C_FIELD(__cpReg, s16 *, 0x2E) = (s16) ((u32) M2C_FIELD(arg0, u32 *, 0x10) >> 0x10U);
+    M2C_FIELD(__cpReg, u16 *, 0x20) = (u16) M2C_FIELD(arg0, u32 *, 0);
+    M2C_FIELD(__cpReg, u16 *, 0x24) = (u16) M2C_FIELD(arg0, u32 *, 4);
+    M2C_FIELD(__cpReg, u16 *, 0x30) = (u16) M2C_FIELD(arg0, s32 *, 0x1C);
+    M2C_FIELD(__cpReg, u16 *, 0x38) = (u16) M2C_FIELD(arg0, u32 *, 0x14);
+    M2C_FIELD(__cpReg, u16 *, 0x34) = (u16) M2C_FIELD(arg0, u32 *, 0x18);
+    M2C_FIELD(__cpReg, u16 *, 0x28) = (u16) M2C_FIELD(arg0, u32 *, 0xC);
+    M2C_FIELD(__cpReg, u16 *, 0x2C) = (u16) M2C_FIELD(arg0, u32 *, 0x10);
+    M2C_FIELD(__cpReg, u16 *, 0x22) = (u16) (((u32) M2C_FIELD(arg0, u32 *, 0) >> 0x10U) & 0x3FFF);
+    M2C_FIELD(__cpReg, u16 *, 0x26) = (u16) (((u32) M2C_FIELD(arg0, u32 *, 4) >> 0x10U) & 0x3FFF);
+    M2C_FIELD(__cpReg, u16 *, 0x32) = (u16) ((s32) M2C_FIELD(arg0, s32 *, 0x1C) >> 0x10);
+    M2C_FIELD(__cpReg, u16 *, 0x36) = (u16) (((u32) M2C_FIELD(arg0, u32 *, 0x18) >> 0x10U) & 0x3FFF);
+    M2C_FIELD(__cpReg, u16 *, 0x3A) = (u16) (((u32) M2C_FIELD(arg0, u32 *, 0x14) >> 0x10U) & 0x3FFF);
+    M2C_FIELD(__cpReg, u16 *, 0x2A) = (u16) ((u32) M2C_FIELD(arg0, u32 *, 0xC) >> 0x10U);
+    M2C_FIELD(__cpReg, u16 *, 0x2E) = (u16) ((u32) M2C_FIELD(arg0, u32 *, 0x10) >> 0x10U);
     PPCSync();
     if ((u32) lbl_80350B58 == (s32)((u8 *) lbl_80350B5C)) {
         lbl_80350B64 = 1;
@@ -241,7 +241,7 @@ s32 fn_800E0054(s32 arg0) {
 #pragma pop
 
 void __GXFifoInit(void) {
-    __OSSetInterruptHandler(0x11, (u16)fn_800DFBB0);
+    __OSSetInterruptHandler(0x11, fn_800DFBB0);
     __OSUnmaskInterrupts(0x4000);
     lbl_80350B60 = OSGetCurrentThread();
     lbl_80350B68 = 0;
@@ -250,13 +250,13 @@ void __GXFifoInit(void) {
 }
 
 void fn_800E00E4(void) {
-    M2C_FIELD(gx, s32 *, 8) = (s32) ((M2C_FIELD(gx, s32 *, 8) & 0xFFFFFFFE) | 1);
-    M2C_FIELD(__cpReg, s16 *, 2) = (s16) M2C_FIELD(gx, s32 *, 8);
+    M2C_FIELD((s32)gx, s32 *, 8) = (s32) ((M2C_FIELD(gx, s32 *, 8) & 0xFFFFFFFE) | 1);
+    M2C_FIELD(__cpReg, u16 *, 2) = (u16) M2C_FIELD(gx, s32 *, 8);
 }
 
 void fn_800E0108(void) {
-    M2C_FIELD(gx, s32 *, 8) = (s32) (M2C_FIELD(gx, s32 *, 8) & 0xFFFFFFFE);
-    M2C_FIELD(__cpReg, s16 *, 2) = (s16) M2C_FIELD(gx, s32 *, 8);
+    M2C_FIELD((s32)gx, s32 *, 8) = (s32) (M2C_FIELD(gx, s32 *, 8) & 0xFFFFFFFE);
+    M2C_FIELD(__cpReg, u16 *, 2) = (u16) M2C_FIELD(gx, s32 *, 8);
 }
 
 #pragma push
@@ -269,15 +269,15 @@ void fn_800E0128(u8 arg0) {
     } else {
         var_r0 = 0;
     }
-    M2C_FIELD(gx, s32 *, 8) = (s32) ((M2C_FIELD(gx, s32 *, 8) & 0xFFFFFFEF) | (var_r0 * 0x10));
-    M2C_FIELD(__cpReg, s16 *, 2) = (s16) M2C_FIELD(gx, s32 *, 8);
+    M2C_FIELD((s32)gx, s32 *, 8) = (s32) ((M2C_FIELD(gx, s32 *, 8) & 0xFFFFFFEF) | (var_r0 * 0x10));
+    M2C_FIELD(__cpReg, u16 *, 2) = (u16) M2C_FIELD(gx, s32 *, 8);
 }
 #pragma pop
 
 void fn_800E0164(s32 arg0, s32 arg1) {
-    M2C_FIELD(gx, s32 *, 8) = (s32) ((M2C_FIELD(gx, s32 *, 8) & 0xFFFFFFFB) | ((arg0 * 4) & 0x3FC));
-    M2C_FIELD(gx, s32 *, 8) = (s32) ((M2C_FIELD(gx, s32 *, 8) & 0xFFFFFFF7) | ((arg1 * 8) & 0x7F8));
-    M2C_FIELD(__cpReg, s16 *, 2) = (s16) M2C_FIELD(gx, s32 *, 8);
+    M2C_FIELD((s32)gx, s32 *, 8) = (s32) ((M2C_FIELD(gx, s32 *, 8) & 0xFFFFFFFB) | ((arg0 * 4) & 0x3FC));
+    M2C_FIELD((s32)gx, s32 *, 8) = (s32) ((M2C_FIELD(gx, s32 *, 8) & 0xFFFFFFF7) | ((arg1 * 8) & 0x7F8));
+    M2C_FIELD(__cpReg, u16 *, 2) = (u16) M2C_FIELD(gx, s32 *, 8);
 }
 
 void fn_800E01A0(u8 arg0, s32 arg1) {

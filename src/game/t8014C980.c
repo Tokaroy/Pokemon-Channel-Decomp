@@ -14,7 +14,7 @@ extern u8 lbl_80350F40;
 extern u32 lbl_801DAD70;
 M2C_UNK *fn_80005908(u32);
 s32 fflush(M2C_UNK *);
-extern M2C_UNK __files;
+extern M2C_UNK __files[];
 M2C_UNK fclose(M2C_UNK *);
 M2C_UNK __minus_dec(s32 *, s32 *, s32 *);
 s32 __less_dec(s32 *, s32 *);
@@ -90,18 +90,16 @@ void __num2dec_internal(void *arg0, f32 farg0);
 
 
 s32 __flush_all(void) {
-    M2C_UNK *var_r30;
     s32 var_r31;
+    M2C_UNK *var_r30;
 
     var_r31 = 0;
-    var_r30 = &__files;
-loop_5:
-    if (var_r30 != NULL) {
+    var_r30 = __files;
+    while (var_r30 != NULL) {
         if ((((u16) M2C_FIELD(var_r30, u16 *, 4) >> 6U) & 7) && (fflush(var_r30) != 0)) {
             var_r31 = -1;
         }
         var_r30 = M2C_FIELD(var_r30, M2C_UNK **, 0x4C);
-        goto loop_5;
     }
     return var_r31;
 }
@@ -110,9 +108,8 @@ void __close_all(void) {
     M2C_UNK *temp_r3;
     M2C_UNK *var_r31;
 
-    var_r31 = &__files;
-loop_8:
-    if (var_r31 != NULL) {
+    var_r31 = __files;
+    while (var_r31 != NULL) {
         if (((u16) M2C_FIELD(var_r31, u16 *, 4) >> 6U) & 7) {
             fclose(var_r31);
         }
@@ -126,7 +123,6 @@ loop_8:
                 M2C_FIELD(temp_r3, s32 *, 0x4C) = 0;
             }
         }
-        goto loop_8;
     }
 }
 

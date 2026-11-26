@@ -68,11 +68,11 @@ s32 fn_80145D18(void *arg0, s32 arg1, M2C_UNK arg_sp0);
 #pragma push
 #pragma optimize_for_size on
 s32 fn_80145D18(void *arg0, s32 arg1, M2C_UNK arg_sp0) {
-    M2C_UNK sp18;
+    u32 temp_r0_2;
     s32 sp9[4];
     u8 sp8;
-    M2C_UNK *var_r5_2;
-    s32 temp_r11_4;
+    u32 temp_r27;
+    s8 temp_r11_4;
     s32 temp_r26;
     s32 temp_r27_3;
     s32 temp_r28;
@@ -89,7 +89,7 @@ s32 fn_80145D18(void *arg0, s32 arg1, M2C_UNK arg_sp0) {
     s32 var_ctr_4;
     s32 var_r23;
     u32 temp_r0;
-    u32 temp_r0_2;
+    M2C_UNK sp18;
     u32 temp_r0_3;
     u32 temp_r0_4;
     u32 temp_r0_5;
@@ -100,7 +100,7 @@ s32 fn_80145D18(void *arg0, s32 arg1, M2C_UNK arg_sp0) {
     u32 temp_r11_3;
     u32 temp_r12;
     u32 temp_r12_2;
-    u32 temp_r27;
+    M2C_UNK *var_r5_2;
     u32 temp_r27_2;
     u32 temp_r3_2;
     u32 temp_r7_2;
@@ -121,7 +121,6 @@ s32 fn_80145D18(void *arg0, s32 arg1, M2C_UNK arg_sp0) {
     u8 temp_r0_6;
     u8 temp_r0_7;
     u8 temp_r10_3;
-    u8 temp_r3_4;
     u8 temp_r3_5;
     u8 temp_r3_6;
     u8 temp_r3_7;
@@ -136,14 +135,12 @@ s32 fn_80145D18(void *arg0, s32 arg1, M2C_UNK arg_sp0) {
     var_r3 = M2C_FIELD(arg0, u8 *, 0xF);
     var_r29 = (unsigned char *)(((s32)arg0) + 0x10);
     var_r23 = 0x10;
-loop_4:
-    if (var_r23 < arg1) {
+    while (var_r23 < arg1) {
         temp_r4 = *var_r29;
-        *var_r29 = decryptByte(var_r3, temp_r4);
+        *var_r29 = decryptByte(var_r3);
         var_r3 = temp_r4;
         var_r23 += 1;
         var_r29 += 1;
-        goto loop_4;
     }
     sp8 = 1;
     var_r5 = (unsigned char *)(((s32)arg0) + 0x10);
@@ -178,12 +175,12 @@ loop_4:
                     temp_r7_2 = (temp_r8 << 0x1C) - temp_r27;
                     temp_r0_2 = var_r4 + 2;
                     temp_r11 = var_r4 + 3;
-                    (&sp8)[temp_r28] += M2C_FIELD(var_r5, u8 *, 0);
                     temp_r26 = ((temp_r7_2 << 4) | (temp_r7_2 >> 0x1CU)) + temp_r27;
                     temp_r27_2 = temp_r0_2 >> 0x1FU;
                     temp_r12 = (temp_r0_2 << 0x1C) - temp_r27_2;
                     temp_r11_2 = temp_r11 >> 0x1FU;
                     (&sp8)[temp_r26] += M2C_FIELD(var_r5, u8 *, 1);
+                    (&sp8)[temp_r28] += M2C_FIELD(var_r5, u8 *, 0);
                     temp_r29 = ((temp_r12 << 4) | (temp_r12 >> 0x1CU)) + temp_r27_2;
                     temp_r0_3 = (temp_r11 << 0x1C) - temp_r11_2;
                     temp_r10 = var_r4 + 4;
@@ -235,9 +232,8 @@ loop_4:
     }
     var_ctr_3 = 3;
     do {
-        temp_r3_4 = M2C_FIELD(var_r6, u8 *, 0);
-        if ((u8) M2C_FIELD(var_r6, u8 *, -1) == temp_r3_4) {
-            M2C_FIELD(var_r6, u8 *, 0) = temp_r3_4 ^ 0xFF;
+        if ((u8) M2C_FIELD(var_r6, u8 *, -1) == (M2C_FIELD(var_r6, u8 *, 0))) {
+            M2C_FIELD(var_r6, u8 *, 0) = (M2C_FIELD(var_r6, u8 *, 0)) ^ 0xFF;
         }
         temp_r3_5 = M2C_FIELD(var_r6, u8 *, 1);
         if ((u8) M2C_FIELD(var_r6, u8 *, 0) == temp_r3_5) {
@@ -262,37 +258,37 @@ loop_4:
     var_r3_2 = arg0;
     var_r5_2 = &sp18;
     var_ctr_4 = 2;
-loop_24:
-    if ((u8) M2C_FIELD(var_r5_2, u8 *, 0) != (u8) M2C_FIELD(var_r3_2, u8 *, 0)) {
-        return -1;
+    while (1) {
+        if ((u8) M2C_FIELD(var_r5_2, u8 *, 0) != (u8) M2C_FIELD(var_r3_2, u8 *, 0)) {
+            return -1;
+        }
+        if ((u8) M2C_FIELD(var_r5_2, u8 *, 1) != (u8) M2C_FIELD(var_r3_2, u8 *, 1)) {
+            return -1;
+        }
+        if ((u8) M2C_FIELD(var_r5_2, u8 *, 2) != (u8) M2C_FIELD(var_r3_2, u8 *, 2)) {
+            return -1;
+        }
+        if ((u8) M2C_FIELD(var_r5_2, u8 *, 3) != (u8) M2C_FIELD(var_r3_2, u8 *, 3)) {
+            return -1;
+        }
+        if ((u8) M2C_FIELD(var_r5_2, u8 *, 4) != (u8) M2C_FIELD(var_r3_2, u8 *, 4)) {
+            return -1;
+        }
+        if ((u8) M2C_FIELD(var_r5_2, u8 *, 5) != (u8) M2C_FIELD(var_r3_2, u8 *, 5)) {
+            return -1;
+        }
+        if ((u8) M2C_FIELD(var_r5_2, u8 *, 6) != (u8) M2C_FIELD(var_r3_2, u8 *, 6)) {
+            return -1;
+        }
+        if ((u8) M2C_FIELD(var_r5_2, u8 *, 7) != (u8) M2C_FIELD(var_r3_2, u8 *, 7)) {
+            return -1;
+        }
+        var_r5_2 += 8;
+        var_r3_2 += 8;
+        var_ctr_4 -= 1;
+        if (var_ctr_4 == 0) {
+            return 0;
+        }
     }
-    if ((u8) M2C_FIELD(var_r5_2, u8 *, 1) != (u8) M2C_FIELD(var_r3_2, u8 *, 1)) {
-        return -1;
-    }
-    if ((u8) M2C_FIELD(var_r5_2, u8 *, 2) != (u8) M2C_FIELD(var_r3_2, u8 *, 2)) {
-        return -1;
-    }
-    if ((u8) M2C_FIELD(var_r5_2, u8 *, 3) != (u8) M2C_FIELD(var_r3_2, u8 *, 3)) {
-        return -1;
-    }
-    if ((u8) M2C_FIELD(var_r5_2, u8 *, 4) != (u8) M2C_FIELD(var_r3_2, u8 *, 4)) {
-        return -1;
-    }
-    if ((u8) M2C_FIELD(var_r5_2, u8 *, 5) != (u8) M2C_FIELD(var_r3_2, u8 *, 5)) {
-        return -1;
-    }
-    if ((u8) M2C_FIELD(var_r5_2, u8 *, 6) != (u8) M2C_FIELD(var_r3_2, u8 *, 6)) {
-        return -1;
-    }
-    if ((u8) M2C_FIELD(var_r5_2, u8 *, 7) != (u8) M2C_FIELD(var_r3_2, u8 *, 7)) {
-        return -1;
-    }
-    var_r5_2 += 8;
-    var_r3_2 += 8;
-    var_ctr_4 -= 1;
-    if (var_ctr_4 == 0) {
-        return 0;
-    }
-    goto loop_24;
 }
 #pragma pop

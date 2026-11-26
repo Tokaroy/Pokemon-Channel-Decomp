@@ -60,9 +60,9 @@ s32 scr_method_getMdlId(s32 arg0);
 s32 scr_method_setScale(s32 arg0);
 s32 scr_method_setScaleV(s32 arg0);
 s32 fn_8008F304(s32 arg0, s32 arg1);
-void scr_method_getScaleX(void);
-void scr_method_getScaleY(void);
-void scr_method_getScaleZ(void);
+void scr_method_getScaleX(s32 arg0);
+void scr_method_getScaleY(s32 arg0);
+void scr_method_getScaleZ(s32 arg0);
 s32 scr_method_requestMotion(s32 arg0);
 s32 scr_method_requestNextMotion(s32 arg0);
 s32 scr_method_requestMotionUrgently(s32 arg0);
@@ -169,10 +169,10 @@ s32 scr_DecompNurie(s32 arg0) {
     temp_r4 = *(s32 *)lbl_8035055C;
     if (temp_r4 != 0U) {
         fn_8014A474((s32) (lbl_8035055C + 0x20), (s32) temp_r4, M2C_FIELD(temp_r31, s32 *, 0x30));
-        fn_800278E0(temp_r31, 0x280U, 0x1E0U, 4U, M2C_ERROR(/* Read from unset register $r7 */), M2C_ERROR(/* Read from unset register $r8 */), M2C_ERROR(/* Read from unset register $r9 */), M2C_ERROR(/* Read from unset register $r10 */));
-        fn_800278E0(lbl_80350564, M2C_FIELD(lbl_80350564, u16 *, 0x3C), M2C_FIELD(lbl_80350564, u16 *, 0x3E), 4U, M2C_ERROR(/* Read from unset register $r7 */), M2C_ERROR(/* Read from unset register $r8 */), M2C_ERROR(/* Read from unset register $r9 */), M2C_ERROR(/* Read from unset register $r10 */));
+        fn_800278E0(temp_r31, 0x280U, 0x1E0U, 4U);
+        fn_800278E0(lbl_80350564, M2C_FIELD(lbl_80350564, u16 *, 0x3C), M2C_FIELD(lbl_80350564, u16 *, 0x3E), 4U);
         fn_80027E2C(lbl_80350554, lbl_80350564);
-        fn_800279B8(lbl_80350564, M2C_ERROR(/* Read from unset register $r4 */), M2C_ERROR(/* Read from unset register $r5 */), M2C_ERROR(/* Read from unset register $r6 */), M2C_ERROR(/* Read from unset register $r7 */), M2C_ERROR(/* Read from unset register $r8 */), M2C_ERROR(/* Read from unset register $r9 */), M2C_ERROR(/* Read from unset register $r10 */));
+        fn_800279B8(lbl_80350564);
     } else {
         M2C_FIELD(lbl_80350564, s16 *, 0x3A) = 0;
         M2C_FIELD(lbl_80350564, s16 *, 0x38) = 0;
@@ -252,7 +252,7 @@ s32 fn_8008F304(s32 arg0, s32 arg1) {
     s32 spC;
     s32 saved_reg_f31;
     f32 sp8;
-    f32 var_f31;
+    u32 var_f31;
 
     M2C_FIELD(M2C_FIELD(Scr_PopObject(), void **, 0x20), M2C_UNK (**)(f32 *), 0x2C)(&sp8);
     var_f31 = saved_reg_f31;
@@ -267,21 +267,21 @@ s32 fn_8008F304(s32 arg0, s32 arg1) {
         var_f31 = sp10;
         break;
     }
-    Scr_PushFloat(arg0, var_f31);
+    Scr_PushFloat(arg0, (s32)var_f31);
     return 0;
 }
 #pragma pop
 
-void scr_method_getScaleX(void) {
-    fn_8008F304((long)(0), (long)(0));
+void scr_method_getScaleX(s32 arg0) {
+    fn_8008F304(arg0, 0);
 }
 
-void scr_method_getScaleY(void) {
-    fn_8008F304((long)(1), (long)(0));
+void scr_method_getScaleY(s32 arg0) {
+    fn_8008F304(arg0, 1);
 }
 
-void scr_method_getScaleZ(void) {
-    fn_8008F304((long)(2), (long)(0));
+void scr_method_getScaleZ(s32 arg0) {
+    fn_8008F304(arg0, 2);
 }
 
 s32 scr_method_requestMotion(s32 arg0) {
@@ -332,7 +332,7 @@ s32 scr_method_resetMotion(s32 arg0) {
 }
 
 s32 scr_method_setRotateRel(s32 arg0) {
-    f32 sp14[3];
+    s32 sp14[3];
     f32 sp10;
     f32 spC;
     f32 sp8;

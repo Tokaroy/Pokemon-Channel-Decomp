@@ -123,7 +123,7 @@ s32 fn_8014ED64(void *arg0, u32 arg1, s32 arg2) {
         }
         sp8 += var_r3;
     }
-    if ((var_r31 != 2) && ((u32) (((u8) M2C_FIELD(arg0, u16 *, 4) >> 3U) & 7) != 3) && ((temp_r0_2 = ((u8) M2C_FIELD(arg0, u8 *, 8) >> 5U) & 7, ((temp_r0_2 == 2) != 0)) || (temp_r0_2 == 3))) {
+    if ((var_r31 != 2) && ((u32) (((u8) M2C_FIELD(arg0, u16 *, 4) >> 3U) & 7) != 3) && ((temp_r0_2 = ((u8) M2C_FIELD((s32)arg0, u8 *, 8) >> 5U) & 7, ((temp_r0_2 == 2) != 0)) || (temp_r0_2 == 3))) {
         if ((sp8 >= (u32) M2C_FIELD(arg0, u32 *, 0x18)) || (temp_r0_3 = M2C_FIELD(arg0, u32 *, 0x34), ((sp8 < temp_r0_3) != 0))) {
             M2C_FIELD(arg0, u8 *, 8) = (u8) (M2C_FIELD(arg0, u8 *, 8) & ~0xE0);
         } else {

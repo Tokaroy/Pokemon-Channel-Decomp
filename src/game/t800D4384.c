@@ -1,14 +1,14 @@
 /* Automatic first draft: m2c output made compilable. Not matching yet. */
 #include "draft.h"
 
-extern M2C_UNK lbl_8031C9A0;
+extern M2C_UNK lbl_8031C9A0[];
 extern s32 lbl_8034FFBC;
 s32 OSDisableInterrupts();
 M2C_UNK OSRestoreInterrupts(s32);
 s32 SIBusy();
 M2C_UNK SIDisablePolling(s32);
 M2C_UNK SIGetTypeAsync(s32, M2C_UNK *);
-extern M2C_UNK PADTypeAndStatusCallback;
+extern M2C_UNK PADTypeAndStatusCallback[];
 extern s32 lbl_8034FFB4;
 extern s32 lbl_80350A5C;
 extern u32 lbl_80350A60;
@@ -118,8 +118,8 @@ s32 fn_800D4384(s32 arg0) {
                 lbl_8034FFB4 = CLZ(lbl_80350A60);
                 if ((s32) lbl_8034FFB4 != 0x20) {
                     lbl_80350A60 &= ~(0x80000000U >> lbl_8034FFB4);
-                    memset(&lbl_8031C9A0 + (lbl_8034FFB4 * 0xC), 0, 0xC);
-                    SIGetTypeAsync(lbl_8034FFB4, &PADTypeAndStatusCallback);
+                    memset(lbl_8031C9A0 + (lbl_8034FFB4 * 0xC), 0, 0xC);
+                    SIGetTypeAsync(lbl_8034FFB4, PADTypeAndStatusCallback);
                 }
             }
             OSRestoreInterrupts(temp_r3);

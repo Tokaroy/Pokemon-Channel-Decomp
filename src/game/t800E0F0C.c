@@ -68,8 +68,7 @@ void fn_800E0F0C(void) {
 
     var_r12 = 0;
     var_r11 = 0;
-loop_4:
-    if (var_r12 < 8U) {
+    while (var_r12 < 8U) {
         if (M2C_FIELD(gx, u8 *, 0x4F3) & (1 << var_r12)) {
             *(s8 *)0xCC008000 = 8;
             *(s8 *)0xCC008000 = var_r12 | 0x70;
@@ -81,23 +80,24 @@ loop_4:
             *(s8 *)0xCC008000 = var_r12 | 0x90;
             /* draft: did not compile: *(s8 *)0xCC008000 = (s32) *(gx + (var_r11 + 0x5C)); */
         }
-        var_r11 += 4;
-        var_r12 += 1;
-        goto loop_4;
+        var_r11 = var_r11 + 4;
+        var_r12 = var_r12 + 1;
     }
     M2C_FIELD(gx, u8 *, 0x4F3) = 0U;
 }
 
 void fn_800E0FA8(s32 arg0, s32 arg1, u8 arg2) {
     s32 temp_r0;
-    s32 temp_r0_2;
+    s8 temp_r0_2;
     s32 temp_r4;
     s32 temp_r6;
     s32 var_r3;
 
     var_r3 = arg0;
-    if (var_r3 == 0x19) {
-        var_r3 = 0xA;
+    switch (var_r3) {
+    case 0x19:
+            var_r3 = 0xA;
+        break;
     }
     temp_r6 = var_r3 - 9;
     *(s8 *)0xCC008000 = 8;
@@ -108,9 +108,9 @@ void fn_800E0FA8(s32 arg0, s32 arg1, u8 arg2) {
     if ((temp_r0 >= 0) && (temp_r0 < 4)) {
         M2C_FIELD((((s32)gx) + (temp_r0 * 4)), s32 *, 0x88) = temp_r4;
     }
+    temp_r0_2 = temp_r6 - 0xC;
     *(u8 *)0xCC008000 = 8;
     *(u8 *)0xCC008000 = (s8) (temp_r6 | 0xB0);
-    temp_r0_2 = temp_r6 - 0xC;
     *(u8 *)0xCC008000 = (s32) arg2;
     if ((temp_r0_2 >= 0) && (temp_r0_2 < 4)) {
         M2C_FIELD((((s32)gx) + (temp_r0_2 * 4)), s32 *, 0x98) = (s32) arg2;

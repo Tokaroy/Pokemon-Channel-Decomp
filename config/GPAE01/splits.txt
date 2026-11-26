@@ -1628,10 +1628,13 @@ ref/melee/sysdolphin/baselib/card_80139998.c:
 	.text       start:0x80139998 end:0x80139A38
 
 game/t80139A38.c:
-	.text       start:0x80139A38 end:0x80139DA8
+	.text       start:0x80139A38 end:0x80139C00
 
-game/t80139DA8.c:
-	.text       start:0x80139DA8 end:0x8013A7FC
+ref/melee/sysdolphin/baselib/card_80139C00.c:
+	.text       start:0x80139C00 end:0x8013A1DC
+
+game/t8013A1DC.c:
+	.text       start:0x8013A1DC end:0x8013A7FC
 
 game/t8013A7FC.c:
 	.text       start:0x8013A7FC end:0x8013BEC4
@@ -1915,7 +1918,13 @@ ref/marioparty4/TRK_MINNOW_DOLPHIN/targimpl_8015C06C.c:
 	.text       start:0x8015C06C end:0x8015D0B0
 
 game/t8015D0B0.c:
-	.text       start:0x8015D0B0 end:0x8015D210
+	.text       start:0x8015D0B0 end:0x8015D0D0
+
+ref/pkmn-colosseum/trk/TRKInit_8015D0D0.c:
+	.text       start:0x8015D0D0 end:0x8015D1B0
+
+game/t8015D1B0.c:
+	.text       start:0x8015D1B0 end:0x8015D210
 
 ref/bfbb/runtime_libs/debugger/embedded/MetroTRK/Processor/ppc/Generic/mpc_7xx_603e_8015D210.c:
 	.text       start:0x8015D210 end:0x8015D588

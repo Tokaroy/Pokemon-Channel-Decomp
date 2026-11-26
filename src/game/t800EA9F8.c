@@ -6,7 +6,7 @@ extern M2C_UNK lbl_8031D1B0;
 M2C_UNK GXSetChanAmbColor(s32, u32 *);
 M2C_UNK GXSetChanMatColor(s32, u32 *);
 void GXSetChanCtrl();
-extern M2C_UNK lbl_802A88E0;
+extern M2C_UNK lbl_802A88E0[];
 extern M2C_UNK lbl_80350BF0;
 extern M2C_UNK lbl_80350BF8;
 M2C_UNK fn_800E2CA4(u8);
@@ -24,12 +24,12 @@ M2C_UNK GXSetTevKColorSel(s32, s32);
 M2C_UNK GXSetTevKAlphaSel(s32, s32);
 M2C_UNK GXSetTevSwapMode(s32, s32, s32);
 M2C_UNK GXSetTevOrder(s32, s32, s32, s32);
-M2C_UNK GXSetTevColorS10(M2C_UNK, s32 *);
-extern M2C_UNK lbl_802A88B0;
+void GXSetTevColorS10();
+extern M2C_UNK lbl_802A88B0[];
 M2C_UNK __assert(M2C_UNK *, M2C_UNK, M2C_UNK *);
 extern M2C_UNK lbl_803500B0;
 extern M2C_UNK lbl_803500B8;
-extern M2C_UNK lbl_802A89E0;
+extern M2C_UNK lbl_802A89E0[];
 extern s32 lbl_80350C0C;
 M2C_UNK HSD_TObjRemoveAnimAll(s32);
 M2C_UNK HSD_AObjRemove(s32);
@@ -110,7 +110,6 @@ void fn_800EC404(void *arg0, s8 arg1, s8 arg2, s8 arg3);
 void HSD_DisableChannelLighting(s32 arg0) {
     s32 temp_r0;
     s32 temp_r5;
-    s32 temp_r6;
     s32 temp_r6_2;
     s32 temp_r6_3;
     s32 temp_r8_2;
@@ -119,6 +118,7 @@ void HSD_DisableChannelLighting(s32 arg0) {
     u8 *temp_r5_2;
     u8 *temp_r8;
     u8 *temp_r9_2;
+    s32 temp_r6;
 
     temp_r0 = arg0 & 3;
     if (arg0 < 6) {
@@ -126,12 +126,13 @@ void HSD_DisableChannelLighting(s32 arg0) {
             goto block_6;
         }
         temp_r6 = temp_r0 * 0x30;
-        temp_r8 = (u8 *)&lbl_802A88E0 + temp_r6;
-        if (((u8) M2C_FIELD(temp_r8, u8 *, 0x14) != 0) || ((u8) M2C_FIELD(((u8 *)&lbl_802A88E0 + temp_r6), u8 *, 0x74) != 0)) {
-            temp_r10 = (u8 *)&lbl_802A88E0 + temp_r6;
+        temp_r8 = (u8 *)lbl_802A88E0;
+        temp_r8 += temp_r6;
+        if (((u8) M2C_FIELD((s32)temp_r8, u8 *, 0x14) != 0) || ((u8) M2C_FIELD(((u8 *)lbl_802A88E0 + temp_r6), u8 *, 0x74) != 0)) {
+            temp_r10 = (u8 *)lbl_802A88E0 + temp_r6;
+            M2C_FIELD(temp_r10, s32 *, 0x80) = 0;
             M2C_FIELD(temp_r10, s8 *, 0x74) = 0;
             M2C_FIELD(temp_r8, u8 *, 0x14) = 0U;
-            M2C_FIELD(temp_r10, s32 *, 0x80) = 0;
             M2C_FIELD(temp_r10, s32 *, 0x20) = 0;
             temp_r5 = M2C_FIELD(temp_r10, s32 *, 0x18);
             temp_r6_2 = M2C_FIELD(temp_r10, s32 *, 0x1C);
@@ -146,9 +147,8 @@ void HSD_DisableChannelLighting(s32 arg0) {
     } else {
 block_6:
         temp_r6_3 = temp_r0 * 0x30;
-        temp_r5_2 = (u8 *)&lbl_802A88E0 + temp_r6_3;
-        if ((u8) M2C_FIELD(temp_r5_2, u8 *, 0x14) != 0) {
-            temp_r9_2 = (u8 *)&lbl_802A88E0 + temp_r6_3;
+        if ((u8) M2C_FIELD((temp_r5_2 = (u8 *)lbl_802A88E0 + temp_r6_3), u8 *, 0x14) != 0) {
+            temp_r9_2 = (u8 *)lbl_802A88E0 + temp_r6_3;
             M2C_FIELD(temp_r5_2, u8 *, 0x14) = 0U;
             M2C_FIELD(temp_r9_2, s32 *, 0x20) = 0;
             GXSetChanCtrl(arg0, 0, M2C_FIELD(temp_r9_2, s32 *, 0x18), M2C_FIELD(temp_r9_2, s32 *, 0x1C), 0, M2C_FIELD(temp_r9_2, s32 *, 0x24), M2C_FIELD(temp_r9_2, s32 *, 0x28));
@@ -255,18 +255,17 @@ s32 HSD_TevStage2Num(u32 arg0) {
 }
 
 void HSD_SetTevRegAll(void) {
-    s32 spC;
-    s32 sp8;
+    s32 sp8[2];
     M2C_UNK *var_r31;
-    M2C_UNK var_r3;
     s32 var_r30;
+    s32 var_r3;
 
-    var_r31 = &lbl_802A88B0;
+    var_r31 = lbl_802A88B0;
     var_r30 = 0;
     do {
-        if ((s32) M2C_FIELD(var_r31, s32 *, 8) != 0) {
-            sp8 = M2C_FIELD(var_r31, s32 *, 0);
-            spC = M2C_FIELD(var_r31, s32 *, 4);
+        if ((s32) M2C_FIELD((s32)var_r31, s32 *, 8) != 0) {
+            sp8[0] = M2C_FIELD(var_r31, s32 *, 0);
+            sp8[1] = M2C_FIELD(var_r31, s32 *, 4);
             switch (var_r30) {                      /* irregular */
             case 0:
                 var_r3 = 1;
@@ -284,7 +283,7 @@ void HSD_SetTevRegAll(void) {
                 var_r3 = 1;
                 break;
             }
-            GXSetTevColorS10(var_r3, &sp8);
+            GXSetTevColorS10(var_r3, sp8);
             M2C_FIELD(var_r31, s32 *, 8) = 0;
         }
         var_r30 += 1;
@@ -318,27 +317,24 @@ s32 HSD_TexCoordID2Num(s32 arg0) {
     }
 }
 
-#pragma push
-#pragma peephole off
 void _HSD_StateInvalidateColorChannel(void) {
-    memcpy(&lbl_802A88E0, &lbl_802A89E0, 0xC0);
+    memcpy(lbl_802A88E0, lbl_802A89E0, 0xC0);
     M2C_FIELD(&lbl_80350BF8, s32 *, 0) = 1;
     M2C_FIELD(&lbl_80350BF8, s32 *, 4) = 1;
     M2C_FIELD(&lbl_80350BF0, s32 *, 0) = 1;
     M2C_FIELD(&lbl_80350BF0, s32 *, 4) = 1;
     lbl_80350BEC = -1;
 }
-#pragma pop
 
 void fn_800EAFA8(void) {
     lbl_80350C00 = 0;
 }
 
 void _HSD_StateInvalidateTevRegister(void) {
-    M2C_FIELD(&lbl_802A88B0, s32 *, 8) = 0;
-    M2C_FIELD(&lbl_802A88B0, s32 *, 0x14) = 0;
-    M2C_FIELD(&lbl_802A88B0, s32 *, 0x20) = 0;
-    M2C_FIELD(&lbl_802A88B0, s32 *, 0x2C) = 0;
+    M2C_FIELD(lbl_802A88B0, s32 *, 8) = 0;
+    M2C_FIELD(lbl_802A88B0, s32 *, 0x14) = 0;
+    M2C_FIELD(lbl_802A88B0, s32 *, 0x20) = 0;
+    M2C_FIELD(lbl_802A88B0, s32 *, 0x2C) = 0;
 }
 
 void fn_800EAFD4(void) {

@@ -36,7 +36,7 @@ void *_HSD_MemAlloc(s32, M2C_UNK, M2C_UNK);
 extern M2C_UNK lbl_802AA640;
 extern void *lbl_80350CF8;
 extern s32 lbl_80350CFC;
-extern M2C_UNK lbl_802AA538;
+extern M2C_UNK lbl_802AA538[];
 extern s32 lbl_80350D00;
 extern M2C_UNK lbl_802AA670;
 extern M2C_UNK lbl_803502F0;
@@ -75,7 +75,7 @@ s32 hsdSearchClassInfo(s32 arg0);
 void _hsdClassAmnesia(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x20) = 0;
     M2C_FIELD(arg0, s32 *, 0x24) = 0;
-    if (arg0 == &lbl_802AA538) {
+    if (arg0 == lbl_802AA538) {
         lbl_80350CFC = 0;
         lbl_80350CF8 = 0;
         lbl_80350D00 = 0;

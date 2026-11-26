@@ -111,8 +111,8 @@ void fn_8012E644(s32 arg0, u8 arg1) {
         break;
 
     }
-    /* draft: did not compile: temp_r3_2 = lbl_80350E3C + (arg0 * 0xF4); */
-    M2C_FIELD(temp_r3_2, s32 *, 0xF0) = (s32) (M2C_FIELD(temp_r3_2, s32 *, 0xF0) & 0x7FFFFFFF);
+    temp_r3_2 = ((u8 *)lbl_80350E3C) + (arg0 * 0xF4);
+    M2C_FIELD((s32)temp_r3_2, s32 *, 0xF0) = (s32) (M2C_FIELD(temp_r3_2, s32 *, 0xF0) & 0x7FFFFFFF);
 }
 
 

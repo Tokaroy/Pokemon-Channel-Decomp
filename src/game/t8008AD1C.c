@@ -1,12 +1,13 @@
 /* Automatic first draft: m2c output made compilable. Not matching yet. */
 #include "draft.h"
+s32 __construct_new_array();
 
 s32 method_getPlayingActId();
 void Scr_PushInt();
 s32 method_getPlayingAPID();
 s32 method_getPlayingFeelId();
 void *FindObjectByID();
-M2C_UNK Scr_PopInt();
+s32 Scr_PopInt();
 M2C_UNK fn_80029CE8(void *, s32, void *);
 s32 Scr_FetchInt();
 extern void *lbl_803504F0;
@@ -20,18 +21,18 @@ extern u8 lbl_80350749;
 extern f32 lbl_8035074C;
 extern f32 lbl_80350750;
 M2C_UNK fn_80029C60();
-M2C_UNK __nwa__FUl(s32);
-M2C_UNK string_assign_n();
-s32 Scr_PopString(s32);
-M2C_UNK __destroy_new_array();
+s32 __nwa__FUl();
+void *string_assign_n();
+s32 Scr_PopString();
+void __destroy_new_array();
 s32 strlen();
-extern M2C_UNK string_dtor;
+extern M2C_UNK string_dtor[];
 extern s8 lbl_803506C8;
 extern u8 lbl_803506C9;
 void *string_ctor();
-M2C_UNK fn_8001DF90(s32, s32, s32);
-M2C_UNK fn_8001E0D0(s32, M2C_UNK *);
-s32 fn_8001E4B4(s32);
+void fn_8001DF90();
+void fn_8001E0D0();
+void *fn_8001E4B4();
 extern M2C_UNK lbl_8034FC38;
 s32 BlockFreeSize();
 s32 HeapFreeSize();
@@ -59,7 +60,7 @@ s32 fn_8008B264(s32 arg0, s8 arg1, M2C_UNK arg_sp0);
 void fn_8008B354(s32 arg0);
 void scr_OsPrint(void);
 void scr_OsPrintLine(void);
-s32 fn_8008B3D8(s32 arg0, u8 arg1, s32 arg2, u8 arg3, M2C_UNK arg_sp0);
+s32 fn_8008B3D8(u8 arg0, u8 arg1, s32 arg2, u8 arg3, M2C_UNK arg_sp0);
 void scr_Print(void);
 void scr_PrintLine(void);
 void scr_PrintLoc(void);
@@ -226,11 +227,11 @@ s32 scr_ShowPPU(s32 arg0) {
 }
 
 s32 fn_8008B264(s32 arg0, s8 arg1, M2C_UNK arg_sp0) {
-    u8 temp_r29;
-    s32 temp_r3;
+    s32 temp_r29;
     s32 temp_r3_2;
-    u32 var_r25;
     s32 var_r27;
+    s32 temp_r3;
+    int var_r25;
 
     if ((s8) lbl_803506C9 == 0) {
         lbl_803506C8 = 0;
@@ -239,18 +240,16 @@ s32 fn_8008B264(s32 arg0, s8 arg1, M2C_UNK arg_sp0) {
     temp_r3 = Scr_FetchInt(arg0);
     if (temp_r3 > 0) {
         __nwa__FUl((temp_r3 * 4) + 0x10);
-        temp_r3_2 = __construct_new_array(fn_8008B354, &string_dtor, 4, temp_r3);
+        temp_r3_2 = __construct_new_array(fn_8008B354, string_dtor, 4, temp_r3);
         var_r25 = 0;
         var_r27 = temp_r3_2;
-loop_5:
-        if (var_r25 < temp_r3) {
+        while (var_r25 < temp_r3) {
             temp_r29 = Scr_PopString(arg0);
             string_assign_n(var_r27, temp_r29, strlen());
             var_r27 += 4;
             var_r25 += 1;
-            goto loop_5;
         }
-        __destroy_new_array(temp_r3_2, &string_dtor);
+        __destroy_new_array(temp_r3_2, string_dtor);
     }
     lbl_803506C8 = arg1;
     Scr_PushInt(arg0, 0);
@@ -272,56 +271,51 @@ void scr_OsPrintLine(void) {
     fn_8008B264((long)(1), (signed char)(0), (long)(0));
 }
 
-s32 fn_8008B3D8(s32 arg0, u8 arg1, s32 arg2, u8 arg3, M2C_UNK arg_sp0) {
-    s32 temp_r23;
-    s32 temp_r26;
-    u8 temp_r31;
+s32 fn_8008B3D8(u8 arg0, u8 arg1, s32 arg2, u8 arg3, M2C_UNK arg_sp0) {
+    s32 var_r25;
+    u8 *var_r24;
     s32 var_r23;
     s32 var_r23_2;
-    u32 var_r30;
-    void **var_r24;
-    void **var_r24_2;
-    void **var_r25;
+    s32 var_r24_2;
+    s32 temp_r23;
+    s32 var_r30;
+    u8 *temp_r31;
+    s32 temp_r3;
 
     temp_r31 = fn_8001E4B4(arg2);
-    var_r30 = Scr_FetchInt(arg0);
+    var_r30 = Scr_FetchInt((u8 *) arg0);
     if (arg3 != 0) {
         var_r30 -= 2;
     }
     if (var_r30 > 0) {
-        __nwa__FUl((var_r30 * 4) + 0x10);
-        /* draft: did not compile: var_r25 = __construct_new_array(fn_8008B354, &string_dtor, 4, var_r30); */
+        var_r25 = __construct_new_array(__nwa__FUl((var_r30 * 4) + 0x10), (s32) fn_8008B354, (s32) string_dtor, 4, var_r30);
     } else {
-        var_r25 = NULL;
+        var_r25 = 0;
     }
     var_r23 = var_r30 - 1;
-    var_r24 = &var_r25[var_r23];
-loop_7:
-    if (var_r23 >= 0) {
-        temp_r26 = Scr_PopString(arg0);
-        string_assign_n(var_r24, temp_r26, strlen());
+    var_r24 = (unsigned char *)(var_r25 + (var_r23 * 4));
+    while (var_r23 >= 0) {
+        temp_r3 = Scr_PopString((u8 *) arg0);
+        string_assign_n(var_r24, (u8 *) temp_r3, strlen(temp_r3));
         var_r24 -= 4;
         var_r23 -= 1;
-        goto loop_7;
     }
     if (arg3 != 0) {
-        temp_r23 = Scr_PopInt(arg0);
-        fn_8001DF90(temp_r31, Scr_PopInt(arg0), temp_r23);
+        temp_r23 = Scr_PopInt((s32) arg0);
+        fn_8001DF90(temp_r31, Scr_PopInt((s32) arg0), temp_r23);
     }
     var_r24_2 = var_r25;
     var_r23_2 = 0;
-loop_12:
-    if (var_r23_2 < var_r30) {
-        fn_8001E0D0(temp_r31, M2C_FIELD(*var_r24_2, M2C_UNK **, 0xC));
+    while (var_r23_2 < var_r30) {
+        fn_8001E0D0(temp_r31, M2C_FIELD(*(s32 *)var_r24_2, u8 **, 0xC));
         var_r24_2 += 4;
         var_r23_2 += 1;
-        goto loop_12;
     }
-    __destroy_new_array(var_r25, &string_dtor);
+    __destroy_new_array((u8 *) var_r25, string_dtor);
     if (arg1 != 0) {
         fn_8001E0D0(temp_r31, &lbl_8034FC38);
     }
-    Scr_PushInt(arg0, 0);
+    Scr_PushInt((u8 *) arg0, 0);
     return 0;
 }
 

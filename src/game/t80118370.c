@@ -99,12 +99,12 @@ s32 synthHWMessageHandler(s32 arg0, u8 arg1);
 #pragma push
 #pragma dont_inline on
 void synthStartSynthJobHandling(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    M2C_FIELD(arg0, u8 **, 0x28) = (u8 *) lbl_80350D74;
     M2C_FIELD(arg0, s32 *, 0x24) = (s32) lbl_80350D70;
+    M2C_FIELD(arg0, u8 **, 0x28) = (u8 *) lbl_80350D74;
     M2C_FIELD(arg0, u8 **, 0x30) = (u8 *) lbl_80350D74;
     M2C_FIELD(arg0, s32 *, 0x2C) = (s32) lbl_80350D70;
     synthAddJob(arg0, NULL, 0U, lbl_80350D74, arg4);
-    synthAddJob(arg0, (u8 *)1, 0U, M2C_ERROR(/* Read from unset register $r6 */), M2C_ERROR(/* Read from unset register $r7 */));
+    synthAddJob(arg0, (u8 *)1, 0U);
 }
 #pragma pop
 

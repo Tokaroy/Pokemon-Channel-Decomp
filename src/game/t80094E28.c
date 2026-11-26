@@ -8,20 +8,20 @@ void Scr_PushInt();
 s32 Scr_PopInt();
 M2C_UNK HSD_PadRumbleRemoveId(M2C_UNK, s32);
 M2C_UNK HSD_PadRumbleAdd(M2C_UNK, s32, M2C_UNK, M2C_UNK, u32);
-extern M2C_UNK lbl_8022A0BC;
+extern M2C_UNK lbl_8022A0BC[];
 extern s32 lbl_803506F0;
 M2C_UNK fn_80102F7C(u8);
 M2C_UNK PadRumbleOffN(u8);
 M2C_UNK PadRumbleOffH(u8);
-extern M2C_UNK lbl_8031E920;
+extern M2C_UNK lbl_8031E920[];
 s32 PadGetDevClass();
-extern M2C_UNK lbl_802CE700;
+extern M2C_UNK lbl_802CE700[];
 M2C_UNK EnableReset();
 M2C_UNK DisableReset();
 M2C_UNK PadSetXlatRatio();
 M2C_UNK Scr_PopFloat();
 M2C_UNK PadSetNormalXlatRatio();
-extern M2C_UNK lbl_801CDAE0;
+extern M2C_UNK lbl_801CDAE0[];
 extern s32 lbl_803519E0;
 u8 GetGlobalFlag(s32);
 M2C_UNK string_assign_n();
@@ -64,7 +64,7 @@ s32 scr_EnableReset(s32 arg0);
 s32 scr_DisableReset(s32 arg0);
 s32 scr_PadSetXlatRatio(s32 arg0);
 s32 scr_PadSetNormalXlatRatio(s32 arg0);
-s32 *fn_80095240(s32 arg0);
+void *fn_80095240(s32 arg0);
 s32 scr_GetPokemonProperty(void *arg0);
 s32 fn_800954DC(s32 arg0);
 s32 CountNiceCards(s32 arg0);
@@ -92,7 +92,7 @@ s32 scr_PadRumble(s32 arg0) {
     temp_r3 = Scr_PopInt();
     var_r31 = 0U;
     if ((temp_r3 > 0) && (temp_r3 < 4)) {
-        var_r31 = M2C_FIELD((&lbl_8022A0BC + (temp_r3 * 4)), u32 *, -4);
+        var_r31 = M2C_FIELD((lbl_8022A0BC + (temp_r3 * 4)), u32 *, -4);
     }
     if ((var_r31 != 0U) && (fn_8007C844() != 0)) {
         HSD_PadRumbleRemoveId(0, lbl_803506F0 - 8);
@@ -132,9 +132,9 @@ s32 scr_PadSetClampAnalogLR(s32 arg0) {
 
     temp_r31 = Scr_PopInt();
     temp_r30 = Scr_PopInt(arg0);
-    M2C_FIELD(&lbl_8031E920, u8 *, 0x20) = Scr_PopInt(arg0);
-    M2C_FIELD(&lbl_8031E920, u8 *, 0x21) = temp_r30;
-    M2C_FIELD(&lbl_8031E920, u8 *, 0x22) = temp_r31;
+    M2C_FIELD(lbl_8031E920, u8 *, 0x20) = Scr_PopInt(arg0);
+    M2C_FIELD(lbl_8031E920, u8 *, 0x21) = temp_r30;
+    M2C_FIELD(lbl_8031E920, u8 *, 0x22) = temp_r31;
     Scr_PushInt((long)(arg0), (long)(0));
     return 0;
 }
@@ -151,7 +151,7 @@ s32 scr_EnableButtons(s32 arg0) {
 
     temp_r31 = Scr_PopInt();
     temp_r6 = Scr_PopInt(arg0) * 4;
-    *(&lbl_802CE700 + temp_r6) = *(&lbl_802CE700 + temp_r6) | temp_r31;
+    *(lbl_802CE700 + temp_r6) = *(lbl_802CE700 + temp_r6) | temp_r31;
     Scr_PushInt((long)(arg0), (long)(0));
     return 0;
 }
@@ -162,7 +162,7 @@ s32 scr_DisableButtons(s32 arg0) {
 
     temp_r31 = Scr_PopInt();
     temp_r6 = Scr_PopInt(arg0) * 4;
-    *(&lbl_802CE700 + temp_r6) = *(&lbl_802CE700 + temp_r6) & ~temp_r31;
+    *(lbl_802CE700 + temp_r6) = *(lbl_802CE700 + temp_r6) & ~temp_r31;
     Scr_PushInt((long)(arg0), (long)(0));
     return 0;
 }
@@ -193,35 +193,34 @@ s32 scr_PadSetNormalXlatRatio(s32 arg0) {
     return 0;
 }
 
-s32 *fn_80095240(s32 arg0) {
+void *fn_80095240(s32 arg0) {
     s32 *temp_r4;
     s32 *var_r4;
     s32 var_ctr;
     s32 var_r6;
 
     if ((arg0 > 0) && (arg0 < (s32) lbl_803519E0)) {
-        temp_r4 = &lbl_801CDAE0 + (arg0 * 0x64);
+        temp_r4 = (long *)((u8 *)lbl_801CDAE0 + (arg0 * 0x64));
         if (arg0 == (s32) *temp_r4) {
             return temp_r4;
         }
     }
-    var_r6 = lbl_803519E0;
-    var_r6 -= 1;
-    var_r4 = &lbl_801CDAE0 + (var_r6 * 0x64);
+    var_r6 = lbl_803519E0 - 1;
+    var_r4 = (long *)((u8 *)lbl_801CDAE0 + (var_r6 * 0x64));
     var_ctr = var_r6 + 1;
     if (var_r6 >= 0) {
-loop_5:
-        if (arg0 == (s32) *var_r4) {
-            return &lbl_801CDAE0 + (var_r6 * 0x64);
+        while (1) {
+            if (arg0 == (s32) *var_r4) {
+                return ((u8 *)lbl_801CDAE0) + (var_r6 * 0x64);
+            }
+            var_r4 -= 0x64;
+            var_r6 -= 1;
+            var_ctr -= 1;
+            if (var_ctr == 0) {
+                /* Duplicate return node #8. Try simplifying control flow for better match */
+                return NULL;
+            }
         }
-        var_r4 -= 0x64;
-        var_r6 -= 1;
-        var_ctr -= 1;
-        if (var_ctr == 0) {
-            /* Duplicate return node #8. Try simplifying control flow for better match */
-            return NULL;
-        }
-        goto loop_5;
     }
     return NULL;
 }

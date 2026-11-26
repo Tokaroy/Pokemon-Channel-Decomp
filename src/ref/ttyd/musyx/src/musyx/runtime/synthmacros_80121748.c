@@ -1376,8 +1376,8 @@ static void macHandleActive(SYNTH_VOICE* svoice) {
     svoice->loop = 0;
     svoice->sweepNum[0] = 0;
     svoice->sweepNum[1] = 0;
-    svoice->sweepOff[0] = 0;
     svoice->sweepOff[1] = 0;
+    svoice->sweepOff[0] = 0;
     svoice->lfo[0].period = 0;
     svoice->lfo[0].value = 0;
     svoice->lfo[0].lastValue = 0x7fff;
@@ -1395,7 +1395,6 @@ static void macHandleActive(SYNTH_VOICE* svoice) {
 #if MUSY_VERSION >= MUSY_VERSION_CHECK(2, 0, 1)
     svoice->sampleId = 0xFFFF;
 #endif
-    svoice->pbLast = 0x2000;
     svoice->curOutputVolume = 0;
     svoice->cFlags &= 8;
     svoice->cFlags |= 0x300000000000;
@@ -1403,6 +1402,7 @@ static void macHandleActive(SYNTH_VOICE* svoice) {
     svoice->waitTime = macRealTime;
     svoice->macStartTime = macRealTime;
     synthStartSynthJobHandling(svoice);
+    svoice->pbLast = 0x2000;
   }
 
   DebugMacroSteps = 0;

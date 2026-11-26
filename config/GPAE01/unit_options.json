@@ -10874,5 +10874,118 @@
    "include/ref/roeming_mssb-dtk"
   ],
   "shift_jis": true
+ },
+ "game/t800CA040.c": {
+  "mw_version": "GC/1.2.5n"
+ },
+ "game/t800CA0D8.c": {
+  "mw_version": "GC/1.2.5n"
+ },
+ "game/t800CBCA8.c": {
+  "mw_version": "GC/1.2.5n"
+ },
+ "game/t800CD9D8.c": {
+  "mw_version": "GC/1.2.5n"
+ },
+ "game/t800CE300.c": {
+  "mw_version": "GC/1.2.5n"
+ },
+ "game/t800CE61C.c": {
+  "mw_version": "GC/1.2.5n"
+ },
+ "game/t800CE964.c": {
+  "mw_version": "GC/1.2.5n"
+ },
+ "game/t800CF1DC.c": {
+  "mw_version": "GC/1.2.5n"
+ },
+ "game/t800D0734.c": {
+  "mw_version": "GC/1.2.5n"
+ },
+ "game/t800D1118.c": {
+  "mw_version": "GC/1.2.5n"
+ },
+ "game/t800D4648.c": {
+  "mw_version": "GC/1.2.5n"
+ },
+ "game/t800D4F14.c": {
+  "mw_version": "GC/1.2.5n"
+ },
+ "game/t800D86CC.c": {
+  "mw_version": "GC/1.2.5n"
+ },
+ "game/t800D9EB4.c": {
+  "mw_version": "GC/1.2.5n"
+ },
+ "game/t800DBF34.c": {
+  "mw_version": "GC/1.2.5n"
+ },
+ "game/t800DDBF0.c": {
+  "mw_version": "GC/1.2.5n"
+ },
+ "game/t800DFDCC.c": {
+  "mw_version": "GC/1.2.5n"
+ },
+ "game/t800E15B0.c": {
+  "mw_version": "GC/1.2.5n"
+ },
+ "game/t800E167C.c": {
+  "mw_version": "GC/1.2.5n"
+ },
+ "game/t800E176C.c": {
+  "mw_version": "GC/1.2.5n"
+ },
+ "game/t800E1804.c": {
+  "mw_version": "GC/1.2.5n"
+ },
+ "game/t800E38B0.c": {
+  "mw_version": "GC/1.2.5n"
+ },
+ "game/t800FF734.c": {
+  "mw_version": "GC/1.3.2"
+ },
+ "game/t8011E4D4.c": {
+  "mw_version": "GC/2.0"
+ },
+ "game/t80136408.c": {
+  "mw_version": "GC/1.2.5n"
+ },
+ "ref/pkmn-colosseum/trk/TRKInit_8015D0D0.c": {
+  "mw_version": "GC/1.3",
+  "cflags": [
+   "-nodefaults",
+   "-proc",
+   "gekko",
+   "-align",
+   "powerpc",
+   "-enum",
+   "int",
+   "-fp",
+   "hard",
+   "-Cpp_exceptions",
+   "off",
+   "-O4,p",
+   "-inline",
+   "auto",
+   "-pragma",
+   "\"cats off\"",
+   "-nosyspath",
+   "-RTTI",
+   "off",
+   "-fp_contract",
+   "on",
+   "-str",
+   "reuse",
+   "-multibyte",
+   "-i",
+   "include/ref/dougchansan_pkmn-colosseum/include",
+   "-use_lmw_stmw",
+   "on",
+   "-inline",
+   "auto,deferred",
+   "-i",
+   "include/ref/dougchansan_pkmn-colosseum"
+  ],
+  "shift_jis": true
  }
 }

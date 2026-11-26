@@ -1197,7 +1197,7 @@ static void* __StringWrite(void* pCtrl, const char* pBuffer, size_t char_num) {
 }
 
 int printf(const char* format, ...) {
-    int res;
+    u8 res;
 
     if (fwide(stdout, -1) >= 0) {
         return -1;
@@ -1214,7 +1214,7 @@ int printf(const char* format, ...) {
 }
 
 int fprintf(FILE* file, const char* format, ...) {
-    int res;
+    u8 res;
 
     if (fwide(file, -1) >= 0) {
         return -1;

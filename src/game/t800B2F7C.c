@@ -3,7 +3,7 @@
 s32 EXILock();
 
 M2C_UNK fn_800B33A4(void *, M2C_UNK);
-extern M2C_UNK lbl_802CF9F0;
+extern M2C_UNK lbl_802CF9F0[];
 extern M2C_UNK lbl_803507E0;
 extern u16 lbl_803507F8;
 M2C_UNK fn_800B392C(void *);
@@ -60,7 +60,7 @@ void fn_800B2FA0(void) {
     u8 temp_r4;
 
     temp_r4 = lbl_803507F8 * 0xC;
-    OSSignalSemaphore(&lbl_802CF9F0 + temp_r4, temp_r4);
+    OSSignalSemaphore(lbl_802CF9F0 + temp_r4, temp_r4);
 }
 
 u16 fn_800B2FD4(void *arg0, u16 arg1) {
@@ -89,7 +89,7 @@ u16 fn_800B2FD4(void *arg0, u16 arg1) {
         do {
 
         } while ((s32) *((u8 *)&lbl_803507D0 + (lbl_803507F8 * 4)) == 0);
-        if (EXILock((s32) lbl_803507F8, 0U, &fn_800B2F6C) == 0) {
+        if ((u16)EXILock(lbl_803507F8, 0U, &fn_800B2F6C) == 0) {
             temp_r4 = lbl_803507F8 * 2;
             *((u8 *)&lbl_803507E0 + temp_r4) = *((u8 *)&lbl_803507E0 + temp_r4) | 0xA0;
             var_r29 = *((u8 *)&lbl_803507E0 + (lbl_803507F8 * 2));
@@ -115,7 +115,7 @@ block_4:
     }
     spE = 0;
     M2C_FIELD(sp8, u8 *, 0) = (u8) *((u8 *)&lbl_80350808 + lbl_803507F8);
-    if (EXIImmEx((s32) lbl_803507F8, sp8, 1, 2U) == 0) {
+    if (EXIImmEx((s32) lbl_803507F8, sp8, 1) == 0) {
         temp_r4_4 = lbl_803507F8 * 2;
         *((u8 *)&lbl_803507E0 + temp_r4_4) = *((u8 *)&lbl_803507E0 + temp_r4_4) | 0xF0;
         if (EXIDeselect((s32) lbl_803507F8) == 0) {
@@ -128,31 +128,33 @@ block_4:
         }
         return *((u8 *)&lbl_803507E0 + (lbl_803507F8 * 2));
     }
-    temp_r28 = OSGetTick();
-loop_26:
-    if (M2C_FIELD(sp8, u8 *, 0) & 0x80) {
-        M2C_FIELD(sp8, u8 *, 0) = (u8) *((u8 *)&lbl_80350808 + lbl_803507F8);
-        if (EXIImmEx((s32) lbl_803507F8, sp8, 1, 2U) == 0) {
-            temp_r4_7 = lbl_803507F8 * 2;
-            *((u8 *)&lbl_803507E0 + temp_r4_7) = *((u8 *)&lbl_803507E0 + temp_r4_7) | 0xF0;
-        } else if (M2C_FIELD(sp8, u8 *, 0) & 0x80) {
-            if (fn_800B65C8((u32) temp_r28, 0x1F4U) != 0) {
-                M2C_FIELD(sp8, u8 *, 0) = (u8) *((u8 *)&lbl_80350808 + lbl_803507F8);
-                if (EXIImmEx((s32) lbl_803507F8, sp8, 1, 2U) == 0) {
-                    temp_r4_8 = lbl_803507F8 * 2;
-                    *((u8 *)&lbl_803507E0 + temp_r4_8) = *((u8 *)&lbl_803507E0 + temp_r4_8) | 0xF0;
-                } else if (M2C_FIELD(sp8, u8 *, 0) & 0x80) {
-                    temp_r4_9 = lbl_803507F8 * 2;
-                    *((u8 *)&lbl_803507E0 + temp_r4_9) = *((u8 *)&lbl_803507E0 + temp_r4_9) | 0x4000;
+    temp_r28 = OSGetTick(temp_r28);
+    while (1) {
+        if (M2C_FIELD(sp8, u8 *, 0) & 0x80) {
+            M2C_FIELD(sp8, u8 *, 0) = (u8) *((u8 *)&lbl_80350808 + lbl_803507F8);
+            if (EXIImmEx((s32) lbl_803507F8, sp8) == 0) {
+                temp_r4_7 = lbl_803507F8 * 2;
+                *((u8 *)&lbl_803507E0 + temp_r4_7) = *((u8 *)&lbl_803507E0 + temp_r4_7) | 0xF0;
+            } else if (M2C_FIELD(sp8, u8 *, 0) & 0x80) {
+                if (fn_800B65C8((u32) temp_r28, 0x1F4U) != 0) {
+                    M2C_FIELD(sp8, u8 *, 0) = (u8) *((u8 *)&lbl_80350808 + lbl_803507F8);
+                    if (EXIImmEx((s32) lbl_803507F8, sp8, 1, 2U) == 0) {
+                        temp_r4_8 = lbl_803507F8 * 2;
+                        *((u8 *)&lbl_803507E0 + temp_r4_8) = *((u8 *)&lbl_803507E0 + temp_r4_8) | 0xF0;
+                    } else if (M2C_FIELD(sp8, u8 *, 0) & 0x80) {
+                        temp_r4_9 = lbl_803507F8 * 2;
+                        *((u8 *)&lbl_803507E0 + temp_r4_9) = *((u8 *)&lbl_803507E0 + temp_r4_9) | 0x4000;
+                    }
+                } else {
+                    continue;
                 }
-            } else {
-                goto loop_26;
             }
         }
+        break;
     }
     if (arg1 > 1U) {
         M2C_FIELD(sp8, u8 *, 1) = (u8) *((u8 *)&lbl_80350808 + lbl_803507F8);
-        if (EXIImmEx((s32) lbl_803507F8, sp8 + 1, arg1 - 1, 2U) == 0) {
+        if (EXIImmEx((s32) lbl_803507F8, sp8 + 1) == 0) {
             temp_r4_10 = lbl_803507F8 * 2;
             *((u8 *)&lbl_803507E0 + temp_r4_10) = *((u8 *)&lbl_803507E0 + temp_r4_10) | 0xF0;
         }

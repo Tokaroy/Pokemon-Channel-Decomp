@@ -341,14 +341,12 @@ void __DVDPrepareResetAsync(DVDCBCallback callback) {
 	if (Canceling) {
 		CancelCallback = callback;
 	} else {
-		if (executing) {
-			executing->callback = NULL;
-		}
+		executing->callback = !(executing) ? executing->callback : NULL;
 
 		DVDCancelAllAsync(callback);
 	}
 
-	OSRestoreInterrupts(enabled);
+	OSRestoreInterrupts((u16)enabled);
 }
 
 

@@ -128,12 +128,12 @@ s32 InitializeUART(void) {
 s32 fn_800CA148(void *arg0, u32 arg1) {
     s32 sp14;
     u32 sp10;
-    s32 temp_r27;
+    u32 var_r26;
     s32 var_r0;
-    s32 var_r25;
-    s32 var_r26;
-    u32 var_r28;
-    u32 var_r31;
+    u32 var_r25;
+    s32 var_r28;
+    s32 temp_r27;
+    s32 var_r31;
     u8 *var_r30;
     u8 *var_r4;
 
@@ -148,60 +148,62 @@ s32 fn_800CA148(void *arg0, u32 arg1) {
         return 0;
     }
     var_r4 = var_r30;
-loop_8:
-    if ((u32) (var_r4 - var_r30) < var_r31) {
+    while ((u32) (var_r4 - var_r30) < var_r31) {
         if ((s32) *var_r4 == 0xA) {
             *var_r4 = 0xDU;
         }
         var_r4 += 1;
-        goto loop_8;
     }
     sp14 = 0xA0010000;
     var_r25 = 0;
-loop_29:
-    if (var_r31 != 0) {
-        if (EXISelect(lbl_80350908, lbl_8035090C, 3) == 0) {
-            var_r0 = -1;
-        } else {
-            sp10 = 0x20010000;
-            EXIImm(lbl_80350908, &sp10, 4, 1U, 0U);
-            EXISync(lbl_80350908);
-            EXIImm(lbl_80350908, &sp10, 1, 0U, 0U);
-            EXISync(lbl_80350908);
-            EXIDeselect(lbl_80350908);
-            var_r0 = 0x10 - (sp10 >> 0x18U);
-        }
-        var_r26 = var_r0;
-        if (var_r0 < 0) {
-            var_r25 = 3;
-        } else if ((var_r0 >= 0xC) || ((u32) var_r0 >= var_r31)) {
+    while (1) {
+        if (var_r31 != 0) {
             if (EXISelect(lbl_80350908, lbl_8035090C, 3) == 0) {
-                var_r25 = 3;
+                var_r0 = -1;
             } else {
-                EXIImm(lbl_80350908, &sp14, 4, 1U, 0U);
+                sp10 = 0x20010000;
+                EXIImm(lbl_80350908, &sp10, 4, 1U, 0U);
                 EXISync(lbl_80350908);
-loop_26:
-                if ((var_r26 != 0) && (var_r31 != 0)) {
-                    if ((var_r26 >= 4) || ((u32) var_r26 >= var_r31)) {
-                        if (var_r31 < 4U) {
-                            var_r28 = var_r31;
-                        } else {
-                            var_r28 = 4;
-                        }
-                        EXIImm(lbl_80350908, var_r30, (s32) var_r28, 1U, 0U);
-                        var_r30 += var_r28;
-                        var_r31 -= var_r28;
-                        var_r26 -= var_r28;
-                        EXISync(lbl_80350908);
-                        goto loop_26;
-                    }
-                }
+                EXIImm(lbl_80350908, &sp10, 1, 0U, 0U);
+                EXISync(lbl_80350908);
                 EXIDeselect(lbl_80350908);
-                goto loop_29;
+                var_r0 = 0x10 - (sp10 >> 0x18U);
             }
-        } else {
-            goto loop_29;
+            var_r26 = var_r0;
+            if (var_r0 < 0) {
+                var_r25 = 3;
+            } else if ((var_r0 >= 0xC) || ((u32) var_r0 >= var_r31)) {
+                if (EXISelect(lbl_80350908, lbl_8035090C, 3) == 0) {
+                    var_r25 = 3;
+                } else {
+                    EXIImm(lbl_80350908, &sp14, 4, 1U, 0U);
+                    EXISync(lbl_80350908);
+                    while (1) {
+                        if ((var_r26 != 0) && (var_r31 != 0)) {
+                            if ((var_r26 >= 4) || ((u32) var_r26 >= var_r31)) {
+                                if (var_r31 < 4U) {
+                                    var_r28 = var_r31;
+                                } else {
+                                    var_r28 = 4;
+                                }
+                                EXIImm(lbl_80350908, var_r30, (s32) var_r28, 1U, 0U);
+                                var_r30 += var_r28;
+                                var_r26 -= var_r28;
+                                var_r31 -= var_r28;
+                                EXISync(lbl_80350908);
+                                continue;
+                            }
+                        }
+                        break;
+                    }
+                    EXIDeselect(lbl_80350908);
+                    continue;
+                }
+            } else {
+                continue;
+            }
         }
+        break;
     }
     EXIUnlock(lbl_80350908);
     OSRestoreInterrupts(temp_r27);

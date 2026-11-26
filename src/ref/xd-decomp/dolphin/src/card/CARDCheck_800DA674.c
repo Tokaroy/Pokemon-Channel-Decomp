@@ -335,5 +335,5 @@ s32 CARDCheckAsync(s32 chan, CARDCallback callback) {
 
 s32 CARDCheck(s32 chan) {
     s32 xferBytes;
-    return CARDCheckEx(chan, &xferBytes);
-}
+    xferBytes = CARDCheckEx(chan, &xferBytes);
+    return xferBytes;}

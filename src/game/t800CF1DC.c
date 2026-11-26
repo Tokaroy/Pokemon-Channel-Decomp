@@ -10,7 +10,7 @@ void __DVDStoreErrorCode();
 void cbForStateError_800CE514();
 extern void *executing_803509A0;
 extern u32 CurrCommand_803509BC;
-extern M2C_UNK DummyCommandBlock_8031C760;
+extern M2C_UNK DummyCommandBlock_8031C760[];
 extern s32 ResetRequired_803509D8;
 extern s32 ResumeFromHere_803509C8;
 extern u32 lbl_803509C0;
@@ -21,7 +21,7 @@ s32 memcmp(void *, s32, M2C_UNK);
 extern M2C_UNK BB2_8031C720;
 extern s32 IDShouldBe_803509A4;
 s32 DVDLowRequestError();
-extern M2C_UNK cbForStateGettingError;
+extern M2C_UNK cbForStateGettingError[];
 M2C_UNK OSPanic(M2C_UNK *, M2C_UNK, M2C_UNK *);
 M2C_UNK DVDLowRead();
 extern void *bootInfo_803509A8;
@@ -40,7 +40,7 @@ extern s32 CancelLastError_803509CC;
 extern s32 FatalErrorFlag_803509B8;
 extern s32 PauseFlag_803509AC;
 extern s32 PausingFlag_803509B0;
-extern M2C_UNK lbl_802A6FC8;
+extern M2C_UNK lbl_802A6FC8[];
 extern u32 lbl_8034FF8C;
 extern s32 lbl_803509B4;
 s32 OSDisableInterrupts();
@@ -114,11 +114,11 @@ void cbForStateCoverClosed(u32 arg0) {
         fn_800CEBE4();
         return;
     }
-    DVDLowRequestError((s32) &cbForStateGettingError);
+    DVDLowRequestError((s32) cbForStateGettingError);
 }
 
 void fn_800CF27C(void) {
-    DVDLowWaitCoverClose((u16)cbForStateMotorStopped);
+    DVDLowWaitCoverClose(cbForStateMotorStopped);
 }
 
 static void cbForStateMotorStopped(void) {
@@ -141,7 +141,7 @@ static void cbForStateMotorStopped(void) {
 block_10:
             DVDReset();
             OSCreateAlarm((u8 *)&BB2_8031C720 + 0x70);
-            OSSetAlarm((u8 *)&BB2_8031C720 + 0x70, 0x10624DD3, 0, (u8 *) ((*(u32 *)0x800000F8 / 4000) * 0x47E), (s32) &AlarmHandler_800CF0CC);
+            OSSetAlarm((u8 *)&BB2_8031C720 + 0x70);
             return;
         }
         goto block_7;
@@ -150,8 +150,7 @@ block_7:
     __DVDClearWaitingQueue();
     temp_r4 = executing_803509A0;
     executing_803509A0 = (u8 *)&BB2_8031C720 + 0x40;
-    temp_r12 = M2C_FIELD(temp_r4, M2C_UNK (**)(M2C_UNK), 0x28);
-    if (temp_r12 != NULL) {
+    if ((temp_r12 = M2C_FIELD(temp_r4, M2C_UNK (**)(M2C_UNK), 0x28)) != NULL) {
         temp_r12(-4);
     }
     stateReady_800CF388();
@@ -163,7 +162,7 @@ void stateReady_800CF388(void) {
     void *temp_r4;
     void *temp_r4_2;
 
-    if ((u16)__DVDCheckWaitingQueue(&BB2_8031C720) == 0) {
+    if (__DVDCheckWaitingQueue(&BB2_8031C720) == 0) {
         executing_803509A0 = NULL;
         return;
     }
@@ -177,8 +176,7 @@ void stateReady_800CF388(void) {
         temp_r4 = executing_803509A0;
         M2C_FIELD(executing_803509A0, s32 *, 0xC) = -1;
         executing_803509A0 = &BB2_8031C720 + 0x40;
-        temp_r12 = M2C_FIELD(temp_r4, M2C_UNK (**)(M2C_UNK), 0x28);
-        if (temp_r12 != NULL) {
+        if ((temp_r12 = M2C_FIELD(temp_r4, M2C_UNK (**)(M2C_UNK), 0x28)) != NULL) {
             temp_r12(-1);
         }
         stateReady_800CF388();
@@ -215,17 +213,16 @@ void stateReady_800CF388(void) {
 block_31:
                     DVDReset();
                     OSCreateAlarm(&BB2_8031C720 + 0x70);
-                    OSSetAlarm(&BB2_8031C720 + 0x70, 0x10624DD3, 0, (*(u32 *)0x800000F8 / 4000) * 0x47E, AlarmHandler);
+                    OSSetAlarm(&BB2_8031C720 + 0x70, 0x10624DD3, 0);
                 } else {
                     goto block_28;
                 }
             } else {
 block_28:
-                temp_r4_2 = (u8*) &executing_803509A0;
-                executing_803509A0 = &BB2_8031C720 + 0x40;
                 __DVDClearWaitingQueue();
-                temp_r12_2 = M2C_FIELD(temp_r4_2, M2C_UNK (**)(M2C_UNK), 0x28);
-                if (temp_r12_2 != NULL) {
+                temp_r4_2 = executing_803509A0;
+                executing_803509A0 = &BB2_8031C720 + 0x40;
+                if ((temp_r12_2 = M2C_FIELD(temp_r4_2, M2C_UNK (**)(M2C_UNK), 0x28)) != NULL) {
                     temp_r12_2(-4);
                 }
                 stateReady_800CF388();
@@ -233,7 +230,7 @@ block_28:
             break;
         case 5:
             M2C_FIELD(executing_803509A0, s32 *, 0xC) = -1;
-            __DVDStoreErrorCode((long)(CancelLastError_803509CC), (void *)(0));
+            __DVDStoreErrorCode((long)(CancelLastError_803509CC));
             DVDLowStopMotor(&cbForStateError_800CE514);
             break;
         }
@@ -285,7 +282,7 @@ void fn_800CF8D8(u32 arg0) {
     if ((CurrCommand_803509BC == 3U) || ((u32) CurrCommand_803509BC == 0xFU)) {
         if (arg0 & 2) {
             M2C_FIELD(executing_803509A0, s32 *, 0xC) = -1;
-            __DVDStoreErrorCode(0x01234567, executing_803509A0);
+            __DVDStoreErrorCode(0x01234567);
             DVDLowStopMotor(cbForStateError_800CE514);
             return;
         }
@@ -295,8 +292,8 @@ void fn_800CF8D8(u32 arg0) {
         }
         if ((u32) lbl_803509C0 != 0U) {
             temp_r30 = executing_803509A0;
-            lbl_803509C0 = 0U;
             executing_803509A0 = &BB2_8031C720 + 0x40;
+            lbl_803509C0 = 0U;
             M2C_FIELD(temp_r30, s32 *, 0xC) = 0xA;
             temp_r12 = M2C_FIELD(temp_r30, M2C_UNK (**)(M2C_UNK, void *), 0x28);
             ResumeFromHere_803509C8 = 7;
@@ -311,9 +308,11 @@ void fn_800CF8D8(u32 arg0) {
         } else {
             var_r0 = 0;
         }
-        if (var_r0 == 0) {
-            M2C_FIELD(executing_803509A0, s32 *, 0xC) = 7;
-            DVDLowWaitCoverClose(cbForStateMotorStopped, executing_803509A0);
+        switch (var_r0) {
+        case 0:
+                M2C_FIELD(executing_803509A0, s32 *, 0xC) = 7;
+                DVDLowWaitCoverClose(cbForStateMotorStopped);
+            break;
         }
     } else {
         if (((u32) CurrCommand_803509BC == 1U) || ((u32) (CurrCommand_803509BC - 4) <= 1U) || ((u32) CurrCommand_803509BC == 0xEU)) {
@@ -324,15 +323,14 @@ void fn_800CF8D8(u32 arg0) {
             var_r0_2 = 0;
         }
         if (var_r0_2 != 0) {
-            M2C_FIELD(executing_803509A0, u32 *, 0x20) = (u32) (M2C_FIELD(executing_803509A0, u32 *, 0x20) + (M2C_FIELD(executing_803509A0, u32 *, 0x1C) - M2C_FIELD((void *)0xCC006000, s32 *, 0x18)));
+            M2C_FIELD((s32)executing_803509A0, u32 *, 0x20) = (u32) (M2C_FIELD(executing_803509A0, u32 *, 0x20) + (M2C_FIELD(executing_803509A0, u32 *, 0x1C) - M2C_FIELD((void *)0xCC006000, s32 *, 0x18)));
         }
         if (arg0 & 8) {
             temp_r30_2 = executing_803509A0;
             lbl_803509C0 = 0U;
             executing_803509A0 = &BB2_8031C720 + 0x40;
             M2C_FIELD(temp_r30_2, s32 *, 0xC) = 0xA;
-            temp_r12_2 = M2C_FIELD(temp_r30_2, M2C_UNK (**)(M2C_UNK, void *), 0x28);
-            if (temp_r12_2 != NULL) {
+            if ((temp_r12_2 = M2C_FIELD(temp_r30_2, M2C_UNK (**)(M2C_UNK, void *), 0x28)) != NULL) {
                 temp_r12_2(-3, temp_r30_2);
             }
             if (((M2C_UNK (*)(M2C_UNK, void *)) lbl_803509C4) != NULL) {
@@ -345,11 +343,11 @@ void fn_800CF8D8(u32 arg0) {
             var_r4 = 0;
             lbl_803509D4 = 0;
             if ((u32) lbl_803509C0 != 0U) {
-                ResumeFromHere_803509C8 = 0;
-                temp_r30_3 = executing_803509A0;
+                temp_r30_3 = (char*)executing_803509A0;
                 lbl_803509C0 = 0U;
                 M2C_FIELD(temp_r30_3, s32 *, 0xC) = 0xA;
                 temp_r12_3 = M2C_FIELD(temp_r30_3, M2C_UNK (**)(M2C_UNK, void *), 0x28);
+                ResumeFromHere_803509C8 = 0;
                 executing_803509A0 = &BB2_8031C720 + 0x40;
                 if (temp_r12_3 != NULL) {
                     temp_r12_3(-3, temp_r30_3);
@@ -376,8 +374,7 @@ void fn_800CF8D8(u32 arg0) {
                     }
                     executing_803509A0 = &BB2_8031C720 + 0x40;
                     M2C_FIELD(temp_r3, s32 *, 0xC) = 0;
-                    temp_r12_4 = M2C_FIELD(temp_r3, M2C_UNK (**)(s32), 0x28);
-                    if (temp_r12_4 != NULL) {
+                    if ((temp_r12_4 = M2C_FIELD(temp_r3, M2C_UNK (**)(s32), 0x28)) != NULL) {
                         temp_r12_4(M2C_FIELD(temp_r3, s32 *, 0x20));
                     }
                     stateReady_800CF388();
@@ -385,11 +382,11 @@ void fn_800CF8D8(u32 arg0) {
                 }
                 if ((u32) (CurrCommand_803509BC - 9) <= 3U) {
                     var_r0_4 = 1;
-                } else if ((u32) CurrCommand_803509BC == (u32) M2C_FIELD(&lbl_802A6FC8, u32 *, 0)) {
+                } else if ((u32) CurrCommand_803509BC == (u32) M2C_FIELD(lbl_802A6FC8, u32 *, 0)) {
                     var_r0_4 = 1;
-                } else if ((u32) CurrCommand_803509BC == (u32) M2C_FIELD(&lbl_802A6FC8, u32 *, 4)) {
+                } else if ((u32) CurrCommand_803509BC == (u32) M2C_FIELD(lbl_802A6FC8, u32 *, 4)) {
                     var_r0_4 = 1;
-                } else if ((u32) CurrCommand_803509BC == (u32) M2C_FIELD((&lbl_802A6FC8 + 4), u32 *, 4)) {
+                } else if ((u32) CurrCommand_803509BC == (u32) M2C_FIELD((lbl_802A6FC8 + 4), u32 *, 4)) {
                     var_r0_4 = 1;
                 } else {
                     var_r0_4 = 0;
@@ -401,8 +398,7 @@ void fn_800CF8D8(u32 arg0) {
                     temp_r4 = executing_803509A0;
                     executing_803509A0 = &BB2_8031C720 + 0x40;
                     M2C_FIELD(temp_r4, s32 *, 0xC) = 0;
-                    temp_r12_5 = M2C_FIELD(temp_r4, M2C_UNK (**)(), 0x28);
-                    if (temp_r12_5 != NULL) {
+                    if ((temp_r12_5 = M2C_FIELD(temp_r4, M2C_UNK (**)(), 0x28)) != NULL) {
                         temp_r12_5();
                     }
                     stateReady_800CF388();
@@ -422,8 +418,8 @@ void fn_800CF8D8(u32 arg0) {
                             return;
                         }
                         DVDLowAudioStream(0, M2C_FIELD(executing_803509A0, u32 *, 0x14), M2C_FIELD(executing_803509A0, s32 *, 0x10), (u16)fn_800CF8D8);
-                        M2C_FIELD(temp_r4_2, s32 *, 0x1C) = 1;
                         lbl_803509B4 = 0;
+                        M2C_FIELD(temp_r4_2, s32 *, 0x1C) = 1;
                         return;
                     }
                     executing_803509A0 = &BB2_8031C720 + 0x40;
@@ -447,17 +443,17 @@ void fn_800CF8D8(u32 arg0) {
         } else {
             if ((u32) CurrCommand_803509BC == 0xEU) {
                 M2C_FIELD(executing_803509A0, s32 *, 0xC) = -1;
-                __DVDStoreErrorCode(0x01234567, executing_803509A0);
+                __DVDStoreErrorCode(0x01234567);
                 DVDLowStopMotor(cbForStateError_800CE514);
                 return;
             }
             if ((((u32) CurrCommand_803509BC == 1U) || (CurrCommand_803509BC == 4U) || ((u32) CurrCommand_803509BC == 5U) || ((u32) CurrCommand_803509BC == 0xEU)) && (temp_r30_4 = executing_803509A0, (((u32) M2C_FIELD(temp_r30_4, u32 *, 0x20) == (u32) M2C_FIELD(temp_r30_4, u32 *, 0x14)) != 0))) {
                 if ((u32) lbl_803509C0 != 0U) {
-                    ResumeFromHere_803509C8 = 0;
                     lbl_803509C0 = 0U;
                     executing_803509A0 = &BB2_8031C720 + 0x40;
                     M2C_FIELD(temp_r30_4, s32 *, 0xC) = 0xA;
                     temp_r12_9 = M2C_FIELD(temp_r30_4, M2C_UNK (**)(M2C_UNK, void *), 0x28);
+                    ResumeFromHere_803509C8 = 0;
                     if (temp_r12_9 != NULL) {
                         temp_r12_9(-3, temp_r30_4);
                     }
@@ -471,10 +467,10 @@ void fn_800CF8D8(u32 arg0) {
                 }
                 switch (var_r0_5) {
                 case 0:
-                        temp_r4_4 = executing_803509A0;
+                        temp_r4_4 = (u8*) &executing_803509A0;
                         executing_803509A0 = &BB2_8031C720 + 0x40;
-                        M2C_FIELD(temp_r4_4, s32 *, 0xC) = 0;
                         temp_r12_10 = M2C_FIELD(temp_r4_4, M2C_UNK (**)(s32), 0x28);
+                        M2C_FIELD(temp_r4_4, s32 *, 0xC) = 0;
                         if (temp_r12_10 != NULL) {
                             temp_r12_10(M2C_FIELD(temp_r4_4, s32 *, 0x20));
                         }
@@ -482,21 +478,22 @@ void fn_800CF8D8(u32 arg0) {
                     break;
                 }
             } else {
-                DVDLowRequestError(&cbForStateGettingError);
+                DVDLowRequestError(cbForStateGettingError);
             }
         }
     }
 }
 #pragma pop
 
-s32 DVDReadAbsAsyncPrio(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+s32 DVDReadAbsAsyncPrio(void *arg0, s32 arg1_in, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    s32 arg1 = arg1_in;
     s32 temp_r31;
     s32 temp_r3_2;
     u32 temp_r3;
 
-    M2C_FIELD(arg0, u32 *, 8) = 1U;
-    M2C_FIELD(arg0, s32 *, 0x18) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x14) = arg2;
+    M2C_FIELD((s32)arg0, u32 *, 8) = 1U;
+    M2C_FIELD((s32)arg0, s32 *, 0x18) = arg1;
+    M2C_FIELD((s32)arg0, s32 *, 0x14) = arg2;
     M2C_FIELD(arg0, s32 *, 0x10) = arg3;
     M2C_FIELD(arg0, s32 *, 0x20) = 0;
     M2C_FIELD(arg0, s32 *, 0x28) = arg4;
@@ -525,7 +522,7 @@ s32 DVDReadAbsAsyncForBS(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_FIELD(arg0, s32 *, 0x20) = 0;
     M2C_FIELD(arg0, s32 *, 0x28) = arg4;
     if (((s32) autoInvalidation_8034FF7C != 0) && ((temp_r3 = M2C_FIELD(arg0, u32 *, 8), ((temp_r3 == 1U) != 0)) || ((u32) (temp_r3 - 4) <= 1U) || (temp_r3 == 0xEU))) {
-        DCInvalidateRange(M2C_FIELD(arg0, s32 *, 0x18), M2C_FIELD(arg0, s32 *, 0x14));
+        DCInvalidateRange(arg0);
     }
     temp_r3_2 = OSDisableInterrupts();
     M2C_FIELD(arg0, s32 *, 0xC) = 2;
@@ -549,7 +546,7 @@ s32 DVDReadDiskID(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x20) = 0;
     M2C_FIELD(arg0, s32 *, 0x28) = arg2;
     if (((s32) autoInvalidation_8034FF7C != 0) && ((temp_r3 = M2C_FIELD(arg0, u32 *, 8), ((temp_r3 == 1U) != 0)) || ((u32) (temp_r3 - 4) <= 1U) || (temp_r3 == 0xEU))) {
-        DCInvalidateRange(M2C_FIELD(arg0, s32 *, 0x18), M2C_FIELD(arg0, s32 *, 0x14));
+        DCInvalidateRange(arg0);
     }
     temp_r3_2 = OSDisableInterrupts();
     M2C_FIELD(arg0, s32 *, 0xC) = 2;
@@ -561,12 +558,13 @@ s32 DVDReadDiskID(void *arg0, s32 arg1, s32 arg2) {
     return temp_r31;
 }
 
-s32 DVDCancelStreamAsync(void *arg0, s32 arg1) {
+s32 DVDCancelStreamAsync(void *arg0, s32 arg1_in) {
+    s32 arg1 = arg1_in;
     s32 temp_r31;
     s32 temp_r3_2;
     u32 temp_r3;
 
-    M2C_FIELD(arg0, u32 *, 8) = 7U;
+    M2C_FIELD((s32)arg0, u32 *, 8) = 7U;
     M2C_FIELD(arg0, s32 *, 0x28) = arg1;
     if (((s32) autoInvalidation_8034FF7C != 0) && ((temp_r3 = M2C_FIELD(arg0, u32 *, 8), ((temp_r3 == 1U) != 0)) || ((u32) (temp_r3 - 4) <= 1U) || (temp_r3 == 0xEU))) {
         DCInvalidateRange(M2C_FIELD(arg0, s32 *, 0x18), M2C_FIELD(arg0, s32 *, 0x14));
@@ -592,7 +590,7 @@ s32 DVDInquiryAsync(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x20) = 0;
     M2C_FIELD(arg0, s32 *, 0x28) = arg2;
     if (((s32) autoInvalidation_8034FF7C != 0) && ((temp_r3 = M2C_FIELD(arg0, u32 *, 8), ((temp_r3 == 1U) != 0)) || ((u32) (temp_r3 - 4) <= 1U) || (temp_r3 == 0xEU))) {
-        DCInvalidateRange(M2C_FIELD(arg0, s32 *, 0x18), M2C_FIELD(arg0, s32 *, 0x14));
+        DCInvalidateRange(arg0);
     }
     temp_r3_2 = OSDisableInterrupts();
     M2C_FIELD(arg0, s32 *, 0xC) = 2;
@@ -621,12 +619,10 @@ s32 DVDGetCommandBlockStatus(void *arg0) {
     } else {
         var_r31 = (M2C_FIELD(arg0, s32 *, 0xC));
     }
-    OSRestoreInterrupts((long)(0));
+    OSRestoreInterrupts();
     return var_r31;
 }
 
-#pragma push
-#pragma peephole off
 s32 DVDGetDriveStatus(void) {
     s32 temp_r30;
     s32 var_r31;
@@ -641,21 +637,21 @@ s32 DVDGetDriveStatus(void) {
         temp_r31 = executing_803509A0;
         if (temp_r31 == NULL) {
             var_r31 = 0;
-        } else if (temp_r31 == &DummyCommandBlock_8031C760) {
+        } else if (temp_r31 == DummyCommandBlock_8031C760) {
             var_r31 = 0;
         } else {
-            OSDisableInterrupts();
+            s32 temp_r3;
+            temp_r3 = OSDisableInterrupts();
             var_r31 = M2C_FIELD(temp_r31, s32 *, 0xC);
             if (var_r31 == 3) {
                 var_r31 = 1;
             }
-            OSRestoreInterrupts((long)(0));
+            OSRestoreInterrupts();
         }
     }
     OSRestoreInterrupts(temp_r30);
     return var_r31;
 }
-#pragma pop
 
 s32 fn_800D0458(s32 arg0) {
     s32 temp_r0;
@@ -665,6 +661,8 @@ s32 fn_800D0458(s32 arg0) {
     return temp_r0;
 }
 
+#pragma push
+#pragma peephole off
 void DVDResume(void) {
     s32 temp_r3;
 
@@ -676,6 +674,7 @@ void DVDResume(void) {
     }
     OSRestoreInterrupts(temp_r3);
 }
+#pragma pop
 
 s32 DVDCancelAsync(void *arg0, void *arg1) {
     M2C_UNK (*temp_r12)(M2C_UNK, u8 *);
@@ -695,95 +694,97 @@ s32 DVDCancelAsync(void *arg0, void *arg1) {
             ((M2C_UNK (*)(M2C_UNK, u8 *)) arg1)(0, arg0);
         }
     default:
-block_42:
-        OSRestoreInterrupts(temp_r31);
-        return 1;
-    case 1:
-        if ((u32) lbl_803509C0 != 0U) {
+    while (1) {
             OSRestoreInterrupts(temp_r31);
-            return 0;
-        }
-        lbl_803509C4 = (long)(arg1);
-        lbl_803509C0 = 1U;
-        temp_r0 = M2C_FIELD(arg0, u32 *, 8);
-        if ((temp_r0 == 4U) || (temp_r0 == 1U)) {
-            fn_800CD9D8();
-        }
-        goto block_42;
-    case 2:
-        __DVDDequeueWaitingQueue(arg0);
-        M2C_FIELD(arg0, s32 *, 0xC) = 0xA;
-        temp_r12 = M2C_FIELD(arg0, M2C_UNK (**)(M2C_UNK, u8 *), 0x28);
-        if (temp_r12 != NULL) {
-            temp_r12(-3, arg0);
-        }
-        if (arg1 != NULL) {
-            ((M2C_UNK (*)(M2C_UNK, u8 *)) arg1)(0, arg0);
-        }
-        goto block_42;
-    case 3:
-        temp_r0_2 = M2C_FIELD(arg0, u32 *, 8);
-        if ((s32) temp_r0_2 != 0xD) {
-            if ((s32) temp_r0_2 < 0xD) {
-                if ((s32) temp_r0_2 < 6) {
-                    if ((s32) temp_r0_2 < 4) {
-                        goto block_22;
+            return 1;
+        case 1:
+            if ((u32) lbl_803509C0 != 0U) {
+                OSRestoreInterrupts(temp_r31);
+                return 0;
+            }
+            lbl_803509C4 = (long)(arg1);
+            lbl_803509C0 = 1U;
+            temp_r0 = M2C_FIELD(arg0, u32 *, 8);
+            if ((temp_r0 == 4U) || (temp_r0 == 1U)) {
+                fn_800CD9D8();
+            }
+            continue;
+        case 2:
+            __DVDDequeueWaitingQueue(arg0);
+            M2C_FIELD(arg0, s32 *, 0xC) = 0xA;
+            temp_r12 = M2C_FIELD(arg0, M2C_UNK (**)(M2C_UNK, u8 *), 0x28);
+            if (temp_r12 != NULL) {
+                temp_r12(-3, arg0);
+            }
+            if (arg1 != NULL) {
+                ((M2C_UNK (*)(M2C_UNK, u8 *)) arg1)(0, arg0);
+            }
+            continue;
+        case 3:
+            temp_r0_2 = M2C_FIELD(arg0, u32 *, 8);
+            if ((s32) temp_r0_2 != 0xD) {
+                if ((s32) temp_r0_2 < 0xD) {
+                    if ((s32) temp_r0_2 < 6) {
+                        if ((s32) temp_r0_2 < 4) {
+                            goto block_22;
+                        }
+                        goto block_20;
                     }
-                    goto block_20;
+                    goto block_22;
                 }
-                goto block_22;
-            }
-            if ((s32) temp_r0_2 != 0xF) {
+                if ((s32) temp_r0_2 != 0xF) {
 block_22:
-                if ((u32) lbl_803509C0 != 0U) {
-                    OSRestoreInterrupts(temp_r31);
-                    return 0;
+                    if ((u32) lbl_803509C0 != 0U) {
+                        OSRestoreInterrupts();
+                        return 0;
+                    }
+                    lbl_803509C4 = (long)(arg1);
+                    lbl_803509C0 = 1U;
+                    continue;
                 }
-                lbl_803509C4 = (long)(arg1);
-                lbl_803509C0 = 1U;
-                goto block_42;
+                goto block_20;
             }
-            goto block_20;
-        }
 block_20:
-        if (arg1 != NULL) {
-            ((M2C_UNK (*)(M2C_UNK, u8 *)) arg1)(0, arg0);
-        }
-        goto block_42;
-    case 4:
-    case 5:
-    case 6:
-    case 7:
-    case 11:
-        if (fn_800CD9EC() != (s32)(cbForStateMotorStopped)) {
-            OSRestoreInterrupts(temp_r31);
-            return 0;
-        }
-        if ((s32) M2C_FIELD(arg0, s32 *, 0xC) == 4) {
-            ResumeFromHere_803509C8 = 3;
-        }
-        if ((s32) M2C_FIELD(arg0, s32 *, 0xC) == 5) {
-            ResumeFromHere_803509C8 = 4;
-        }
-        if ((s32) M2C_FIELD(arg0, s32 *, 0xC) == 6) {
-            ResumeFromHere_803509C8 = 1;
-        }
-        if ((s32) M2C_FIELD(arg0, s32 *, 0xC) == 0xB) {
-            ResumeFromHere_803509C8 = 2;
-        }
-        if ((s32) M2C_FIELD(arg0, s32 *, 0xC) == 7) {
-            ResumeFromHere_803509C8 = 7;
-        }
-        executing_803509A0 = &DummyCommandBlock_8031C760;
-        M2C_FIELD(arg0, s32 *, 0xC) = 0xA;
-        temp_r12_2 = M2C_FIELD(arg0, M2C_UNK (**)(M2C_UNK, u8 *), 0x28);
-        if (temp_r12_2 != NULL) {
-            temp_r12_2(-3, arg0);
-        }
-        if (arg1 != NULL) {
-            ((M2C_UNK (*)(M2C_UNK, u8 *)) arg1)(0, arg0);
-        }
-        stateReady_800CF388();
-        goto block_42;
+            if (arg1 != NULL) {
+                ((M2C_UNK (*)(M2C_UNK, u8 *)) arg1)(0, arg0);
+            }
+            continue;
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+        case 11:
+            if (fn_800CD9EC() != (s32)(cbForStateMotorStopped)) {
+                OSRestoreInterrupts(temp_r31);
+                return 0;
+            }
+            if ((s32) M2C_FIELD(arg0, s32 *, 0xC) == 4) {
+                ResumeFromHere_803509C8 = 3;
+            }
+            if ((s32) M2C_FIELD(arg0, s32 *, 0xC) == 5) {
+                ResumeFromHere_803509C8 = 4;
+            }
+            if ((s32) M2C_FIELD(arg0, s32 *, 0xC) == 6) {
+                ResumeFromHere_803509C8 = 1;
+            }
+            if ((s32) M2C_FIELD(arg0, s32 *, 0xC) == 0xB) {
+                ResumeFromHere_803509C8 = 2;
+            }
+            if ((s32) M2C_FIELD(arg0, s32 *, 0xC) == 7) {
+                ResumeFromHere_803509C8 = 7;
+            }
+            executing_803509A0 = DummyCommandBlock_8031C760;
+            M2C_FIELD(arg0, s32 *, 0xC) = 0xA;
+            temp_r12_2 = M2C_FIELD(arg0, M2C_UNK (**)(M2C_UNK, u8 *), 0x28);
+            if (temp_r12_2 != NULL) {
+                temp_r12_2(-3, arg0);
+            }
+            if (arg1 != NULL) {
+                ((M2C_UNK (*)(M2C_UNK, u8 *)) arg1)(0, arg0);
+            }
+            stateReady_800CF388();
+            continue;
+        break;
+    }
     }
 }

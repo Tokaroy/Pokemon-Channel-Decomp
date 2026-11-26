@@ -238,7 +238,7 @@ void __str2dec(decimal* d, const char* s, short exp) {
 static const char* const unused = "179769313486231580793729011405303420";
 
 void __two_exp(decimal* result, long exp) {
-    switch (exp) {
+    switch ((u16)exp) {
     case -64:
         __str2dec(result, "542101086242752217003726400434970855712890625", -20);
         return;
@@ -533,7 +533,7 @@ void __num2dec_internal(decimal* d, double x) {
     {
         int exp;
         double frac = frexp(x, &exp);
-        long num_bits_extract = DBL_MANT_DIG - __count_trailing_zero(frac);
+        s16 num_bits_extract = DBL_MANT_DIG - __count_trailing_zero(frac);
         double integer;
         decimal int_d, pow2_d;
 
@@ -712,9 +712,9 @@ double __dec2num(const decimal* d)
 				__num2dec_internal(&feedback2, next_guess);
 
 				while (__less_dec(&feedback2, &dec)) {
+					++*ull;
 					feedback1   = feedback2;
 					first_guess = next_guess;
-					++*ull;
 					if (isinf(next_guess)) {
 						first_guess = next_guess;
 						goto done;

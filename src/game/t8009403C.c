@@ -79,8 +79,8 @@ s32 scr_RequestModel(void *arg0) {
     u8 *sp10;
     u8 *spC;
     M2C_UNK sp8;
-    s32 temp_r3;
     u8 *temp_r30;
+    s32 temp_r3;
     u8 *var_r3;
 
     temp_r3 = Scr_PopInt((s32) arg0);
@@ -99,10 +99,8 @@ s32 scr_RequestModel(void *arg0) {
         temp_r30 = (unsigned char *)(((s32)arg0) + 0x2F8);
         sp10 = NULL;
         var_r3 = M2C_FIELD(arg0, u8 **, 0x2FC);
-loop_9:
-        if ((var_r3 != temp_r30) && ((u32) M2C_FIELD(var_r3, u32 *, 8) != (s32)(sp14))) {
+        while ((var_r3 != temp_r30) && ((u32) M2C_FIELD(var_r3, u32 *, 8) != (s32)(sp14))) {
             var_r3 = M2C_FIELD(var_r3, u8 **, 4);
-            goto loop_9;
         }
         if (var_r3 == temp_r30) {
             fn_80020054(temp_r3);
@@ -122,10 +120,10 @@ loop_9:
 }
 
 s32 scr_IsModelLoaded(void *arg0) {
-    s32 temp_r3;
+    u8 *var_r31;
     u8 var_r29;
     u8 *temp_r3_2;
-    u8 *var_r31;
+    s32 temp_r3;
 
     temp_r3 = Scr_PopInt();
     var_r29 = 0;
@@ -133,15 +131,17 @@ s32 scr_IsModelLoaded(void *arg0) {
         var_r29 = 1;
     } else if ((u8) (temp_r3 == 0) != 0) {
         var_r31 = M2C_FIELD(arg0, u8 **, 0x2FC);
-loop_4:
-        if ((s32)(var_r31) == (u32) (((s32)arg0) + 0x2F8)) {
-            var_r29 = 1;
-        } else {
-            temp_r3_2 = M2C_FIELD(var_r31, u8 **, 8);
-            if (IsModelLoaded(M2C_FIELD(M2C_FIELD(M2C_FIELD(temp_r3_2, u8 **, 4), u8 *(**)(u8 *), 0x18)(temp_r3_2), s32 *, 4)) != 0) {
-                var_r31 = M2C_FIELD(var_r31, u8 **, 4);
-                goto loop_4;
+        while (1) {
+            if ((s32)(var_r31) == (u32) (((s32)arg0) + 0x2F8)) {
+                var_r29 = 1;
+            } else {
+                temp_r3_2 = M2C_FIELD(var_r31, u8 **, 8);
+                if (IsModelLoaded(M2C_FIELD(M2C_FIELD(M2C_FIELD(temp_r3_2, u8 **, 4), u8 *(**)(u8 *), 0x18)(temp_r3_2), s32 *, 4)) != 0) {
+                    var_r31 = M2C_FIELD(var_r31, u8 **, 4);
+                    continue;
+                }
             }
+            break;
         }
     } else {
         var_r29 = IsModelLoaded();
@@ -157,7 +157,6 @@ s32 scr_ReleaseModelIndeed(void *arg0, M2C_UNK arg_sp0) {
     u8 *sp10;
     u8 *spC;
     u8 *sp8;
-    M2C_UNK var_r31;
     s32 temp_r3;
     u8 var_r25;
     u8 var_r26;
@@ -166,6 +165,7 @@ s32 scr_ReleaseModelIndeed(void *arg0, M2C_UNK arg_sp0) {
     u8 *temp_r3_4;
     u8 *var_r28;
     u8 *var_r29;
+    M2C_UNK var_r31;
 
     temp_r3 = Scr_PopInt();
     var_r26 = 0;
@@ -174,38 +174,42 @@ s32 scr_ReleaseModelIndeed(void *arg0, M2C_UNK arg_sp0) {
     if (temp_r3 != 0x19D) {
         if ((u8) (temp_r3 == 0) != 0) {
             var_r29 = M2C_FIELD(arg0, u8 **, 0x2FC);
-loop_3:
-            if ((s32)(var_r29) != (u32) (((s32)arg0) + 0x2F8)) {
-                temp_r3_2 = M2C_FIELD(var_r29, u8 **, 8);
-                if (M2C_FIELD(M2C_FIELD(temp_r3_2, u8 **, 4), s32 (**)(u8 *), 0x28)(temp_r3_2) == 2) {
-                    sp10 = var_r29;
-                    /* draft: did not compile: fn_800947B0(&sp14, arg0 + 0x2F4, &sp10); */
-                    var_r29 = sp14;
-                    var_r25 = 1;
-                } else {
-                    var_r29 = M2C_FIELD(var_r29, u8 **, 4);
-                    var_r26 = 1;
+            while (1) {
+                if ((s32)(var_r29) != (u32) (((s32)arg0) + 0x2F8)) {
+                    temp_r3_2 = M2C_FIELD(var_r29, u8 **, 8);
+                    if (M2C_FIELD(M2C_FIELD(temp_r3_2, u8 **, 4), s32 (**)(u8 *), 0x28)(temp_r3_2) == 2) {
+                        sp10 = var_r29;
+                        fn_800947B0((void ***)(&sp14), (long *)(((u8 *)arg0) + 0x2F4), (void ***)(&sp10));
+                        var_r29 = sp14;
+                        var_r25 = 1;
+                    } else {
+                        var_r29 = M2C_FIELD(var_r29, u8 **, 4);
+                        var_r26 = 1;
+                    }
+                    continue;
                 }
-                goto loop_3;
+                break;
             }
         } else {
             var_r28 = M2C_FIELD(arg0, u8 **, 0x2FC);
-loop_8:
-            if (var_r28 != (u8 *) (((s32)arg0) + 0x2F8)) {
-                temp_r3_3 = M2C_FIELD(var_r28, u8 **, 8);
-                if (temp_r3 == (s32) M2C_FIELD(M2C_FIELD(M2C_FIELD(temp_r3_3, u8 **, 4), u8 *(**)(u8 *), 0x18)(temp_r3_3), s32 *, 4)) {
-                    temp_r3_4 = M2C_FIELD(var_r28, u8 **, 8);
-                    if (M2C_FIELD(M2C_FIELD(temp_r3_4, u8 **, 4), s32 (**)(u8 *), 0x28)(temp_r3_4) == 2) {
-                        sp8 = var_r28;
-                        /* draft: did not compile: fn_800947B0(&spC, arg0 + 0x2F4, &sp8); */
-                        var_r25 = 1;
+            while (1) {
+                if (var_r28 != (u8 *) (((s32)arg0) + 0x2F8)) {
+                    temp_r3_3 = M2C_FIELD(var_r28, u8 **, 8);
+                    if (temp_r3 == (s32) M2C_FIELD(M2C_FIELD(M2C_FIELD(temp_r3_3, u8 **, 4), u8 *(**)(u8 *), 0x18)(temp_r3_3), s32 *, 4)) {
+                        temp_r3_4 = M2C_FIELD(var_r28, u8 **, 8);
+                        if (M2C_FIELD(M2C_FIELD(temp_r3_4, u8 **, 4), s32 (**)(u8 *), 0x28)(temp_r3_4) == 2) {
+                            sp8 = var_r28;
+                            fn_800947B0((void ***)(&spC), (long *)(((u8 *)arg0) + 0x2F4), (void ***)(&sp8));
+                            var_r25 = 1;
+                        } else {
+                            var_r26 = 1;
+                        }
                     } else {
-                        var_r26 = 1;
+                        var_r28 = M2C_FIELD(var_r28, u8 **, 4);
+                        continue;
                     }
-                } else {
-                    var_r28 = M2C_FIELD(var_r28, u8 **, 4);
-                    goto loop_8;
                 }
+                break;
             }
         }
     }

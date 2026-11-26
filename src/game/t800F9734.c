@@ -111,13 +111,13 @@ void HSD_FogReqAnimByFlags(void *arg0, s32 arg1, f32 farg0) {
     s32 temp_cr0_eq_3;
     s32 temp_cr0_eq_4;
     s32 temp_cr0_eq_5;
-    u32 temp_r29;
-    u8 *var_r24;
-    u8 *var_r25;
-    u8 *var_r26;
-    u8 *var_r28;
-    u8 *var_r30;
     u8 *var_r31;
+    u8 *var_r26;
+    u8 *var_r25;
+    u8 *var_r24;
+    u8 *var_r30;
+    u32 temp_r29;
+    u8 *var_r28;
 
     temp_cr0_eq = arg0 == NULL;
     if (temp_cr0_eq == 0) {
@@ -133,8 +133,7 @@ void HSD_FogReqAnimByFlags(void *arg0, s32 arg1, f32 farg0) {
         if (!(M2C_FIELD(arg0, s32 *, 0x14) & 0x1000)) {
             var_r28 = M2C_FIELD(arg0, u8 **, 0x10);
             temp_r29 = arg1 & 1;
-loop_59:
-            if (var_r28 != NULL) {
+            while (var_r28 != NULL) {
                 temp_cr0_eq_2 = var_r28 == NULL;
                 if (temp_cr0_eq_2 == 0) {
                     if (temp_cr0_eq_2 == 0) {
@@ -148,8 +147,7 @@ loop_59:
                     }
                     if (!(M2C_FIELD(var_r28, s32 *, 0x14) & 0x1000)) {
                         var_r31 = M2C_FIELD(var_r28, u8 **, 0x10);
-loop_57:
-                        if (var_r31 != NULL) {
+                        while (var_r31 != NULL) {
                             temp_cr0_eq_3 = var_r31 == NULL;
                             if (temp_cr0_eq_3 == 0) {
                                 if (temp_cr0_eq_3 == 0) {
@@ -163,8 +161,7 @@ loop_57:
                                 }
                                 if (!(M2C_FIELD(var_r31, s32 *, 0x14) & 0x1000)) {
                                     var_r30 = M2C_FIELD(var_r31, u8 **, 0x10);
-loop_55:
-                                    if (var_r30 != NULL) {
+                                    while (var_r30 != NULL) {
                                         temp_cr0_eq_4 = var_r30 == NULL;
                                         if (temp_cr0_eq_4 == 0) {
                                             if (temp_cr0_eq_4 == 0) {
@@ -178,8 +175,7 @@ loop_55:
                                             }
                                             if (!(M2C_FIELD(var_r30, s32 *, 0x14) & 0x1000)) {
                                                 var_r26 = M2C_FIELD(var_r30, u8 **, 0x10);
-loop_53:
-                                                if (var_r26 != NULL) {
+                                                while (var_r26 != NULL) {
                                                     temp_cr0_eq_5 = var_r26 == NULL;
                                                     if (temp_cr0_eq_5 == 0) {
                                                         if (temp_cr0_eq_5 == 0) {
@@ -193,42 +189,34 @@ loop_53:
                                                         }
                                                         if (!(M2C_FIELD(var_r26, s32 *, 0x14) & 0x1000)) {
                                                             var_r25 = M2C_FIELD(var_r26, u8 **, 0x10);
-loop_51:
-                                                            if (var_r25 != NULL) {
+                                                            while (var_r25 != NULL) {
                                                                 if (var_r25 != NULL) {
                                                                     HSD_JObjReqAnimByFlags(var_r25, arg1, farg0);
                                                                     if (!(M2C_FIELD(var_r25, s32 *, 0x14) & 0x1000)) {
                                                                         var_r24 = M2C_FIELD(var_r25, u8 **, 0x10);
-loop_49:
-                                                                        if (var_r24 != NULL) {
+                                                                        while (var_r24 != NULL) {
                                                                             HSD_FogReqAnimByFlags(var_r24, arg1, farg0);
                                                                             var_r24 = M2C_FIELD(var_r24, u8 **, 8);
-                                                                            goto loop_49;
                                                                         }
                                                                     }
                                                                 }
                                                                 var_r25 = M2C_FIELD(var_r25, u8 **, 8);
-                                                                goto loop_51;
                                                             }
                                                         }
                                                     }
                                                     var_r26 = M2C_FIELD(var_r26, u8 **, 8);
-                                                    goto loop_53;
                                                 }
                                             }
                                         }
                                         var_r30 = M2C_FIELD(var_r30, u8 **, 8);
-                                        goto loop_55;
                                     }
                                 }
                             }
                             var_r31 = M2C_FIELD(var_r31, u8 **, 8);
-                            goto loop_57;
                         }
                     }
                 }
                 var_r28 = M2C_FIELD(var_r28, u8 **, 8);
-                goto loop_59;
             }
         }
     }

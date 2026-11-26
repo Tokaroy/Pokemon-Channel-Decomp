@@ -98,8 +98,8 @@ void __ARQInterruptServiceRoutine(void) {
         } else {
             ARStartDMA(M2C_FIELD(lbl_80350AE0, s32 *, 0x14), M2C_FIELD(lbl_80350AE0, s32 *, 0x10), M2C_FIELD(lbl_80350AE0, s32 *, 0x18));
         }
-        /* draft: did not compile: lbl_80350AF8 = M2C_FIELD(lbl_80350AE0, M2C_UNK (**)(void *), 0x1C); */
-        lbl_80350AF0 = (u8*) &lbl_80350AE0;
+        lbl_80350AF8 = (long)(M2C_FIELD(lbl_80350AE0, M2C_UNK (**)(void *), 0x1C));
+        lbl_80350AF0 = lbl_80350AE0;
         lbl_80350AE0 = M2C_FIELD(lbl_80350AE0, void **, 0);
     }
     if ((void *) lbl_80350AF0 == NULL) {
@@ -139,7 +139,7 @@ void ARQPostRequest(M2C_UNK *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 a
     } else {
         /* draft: did not compile: M2C_FIELD(arg0, M2C_UNK ((long (*)(...))(**))(), 0x1C) = (long (*)(...))(fn_800D6A94); */
     }
-    temp_r31 = OSDisableInterrupts();
+    temp_r31 = OSDisableInterrupts(temp_r31);
     switch (arg3) {                                 /* irregular */
     case 0:
         if ((M2C_UNK *) lbl_80350AE8 != NULL) {

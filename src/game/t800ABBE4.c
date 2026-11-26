@@ -116,30 +116,30 @@ s32 fn_800ABBE4(s32 arg0, s32 arg1) {
     var_r5 = (u8*) &lbl_8035079C;
     var_ctr = lbl_80350798;
     if ((s32) lbl_80350798 > 0) {
-loop_1:
-        if ((s32) M2C_FIELD(var_r5, s32 *, 0) < 0) {
-            M2C_FIELD(var_r5, s32 *, 0) = (s32) ((arg1 & 0xFFFFFFE0) - temp_r7);
-            M2C_FIELD(temp_r7, s32 *, 0) = 0;
-            M2C_FIELD(temp_r7, s32 *, 4) = 0;
-            M2C_FIELD(temp_r7, s32 *, 8) = (s32) M2C_FIELD(var_r5, s32 *, 0);
-            M2C_FIELD(var_r5, s32 *, 4) = temp_r7;
-            M2C_FIELD(var_r5, s32 *, 8) = 0;
-            return var_r3;
+        while (1) {
+            if ((s32) M2C_FIELD(var_r5, s32 *, 0) < 0) {
+                M2C_FIELD(var_r5, s32 *, 0) = (s32) ((arg1 & 0xFFFFFFE0) - temp_r7);
+                M2C_FIELD(temp_r7, s32 *, 0) = 0;
+                M2C_FIELD(temp_r7, s32 *, 4) = 0;
+                M2C_FIELD(temp_r7, s32 *, 8) = (s32) M2C_FIELD(var_r5, s32 *, 0);
+                M2C_FIELD(var_r5, s32 *, 4) = temp_r7;
+                M2C_FIELD(var_r5, s32 *, 8) = 0;
+                return var_r3;
+            }
+            /* draft: did not compile: var_r5 += 0xC; */
+            var_r3 += 1;
+            var_ctr -= 1;
+            if (var_ctr == 0) {
+                /* Duplicate return node #4. Try simplifying control flow for better match */
+                return -1;
+            }
         }
-        /* draft: did not compile: var_r5 += 0xC; */
-        var_r3 += 1;
-        var_ctr -= 1;
-        if (var_ctr == 0) {
-            /* Duplicate return node #4. Try simplifying control flow for better match */
-            return -1;
-        }
-        goto loop_1;
     }
     return -1;
 }
 
 void fn_800ABC50(s32 arg0) {
-    /* draft: did not compile: *(lbl_8035079C + (arg0 * 0xC)) = -1; */
+    *(s32 *)(((u8 *)lbl_8035079C) + (arg0 * 0xC)) = -1;
 }
 
 

@@ -389,8 +389,8 @@ DSError TRKTargetAccessExtended2(u32 firstRegister, u32 lastRegister,
 
     TRKPPCAccessSPR(value_buf0, SPR_HID2, TRUE);
 
-    value_buf0[0] |= 0xA0000000;
     TRKPPCAccessSPR(value_buf0, SPR_HID2, FALSE);
+    value_buf0[0] |= 0xA0000000;
 
     value_buf0[0] = 0;
     TRKPPCAccessSPR(value_buf0, SPR_GQR0, FALSE);
@@ -400,11 +400,11 @@ DSError TRKTargetAccessExtended2(u32 firstRegister, u32 lastRegister,
 
     for (i = firstRegister; (i <= lastRegister) && (err == DS_NoError); i++) {
         if (read) {
-            err = TRKPPCAccessPairedSingleRegister((u64*)value_buf, i, read);
+            err = TRKPPCAccessPairedSingleRegister((u64*)value_buf, i, (u16)read);
             err = TRKAppendBuffer1_ui64(b, *(u64*)value_buf);
         } else {
             err = TRKReadBuffer1_ui64(b, (u64*)value_buf);
-            err = TRKPPCAccessPairedSingleRegister((u64*)value_buf, i, read);
+            err = TRKPPCAccessPairedSingleRegister((u64*)value_buf, i, (u8)read);
         }
 
         *registerStorageSize += sizeof(u64);

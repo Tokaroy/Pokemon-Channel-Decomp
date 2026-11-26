@@ -1,7 +1,7 @@
 /* Automatic first draft: m2c output made compilable. Not matching yet. */
 #include "draft.h"
 
-extern M2C_UNK lbl_802CFCA8;
+extern M2C_UNK lbl_802CFCA8[];
 u16 fn_800C10A0(void *, u16, s32, M2C_UNK, u16, u16);
 u16 FS_strncmp();
 extern M2C_UNK lbl_8022BB60;
@@ -86,7 +86,7 @@ s32 fn_800BCB74(void **arg0, s32 arg1) {
     if ((u16) M2C_FIELD(*arg0, u16 *, 4) != 1) {
         return 0xA016;
     }
-    if ((void *) *arg0 != (void *) (&lbl_802CFCA8 + (M2C_FIELD(*arg0, u16 *, 0) * 0x25E48) + 8)) {
+    if ((void *) *arg0 != (void *) (lbl_802CFCA8 + (M2C_FIELD(*arg0, u16 *, 0) * 0x25E48) + 8)) {
         return 0xA02E;
     }
     return fn_800BCC1C(arg0, spC);

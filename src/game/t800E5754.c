@@ -95,7 +95,7 @@ void GXSetViewportJitter(u32 arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f
     f32 temp_f30;
     f32 temp_f28;
     f32 temp_f29;
-    f32 temp_f27;
+    s32 temp_f27;
     f32 temp_f26;
     f32 var_f2;
 
@@ -123,8 +123,8 @@ void GXSetViewportJitter(u32 arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f
     *(s8 *)0xCC008000 = 0x5101A;
     *(s8 *)0xCC008000 = temp_f31;
     *(s8 *)0xCC008000 = temp_f29;
-    *(s8 *)0xCC008000 = temp_f28;
     M2C_FIELD(gx, s16 *, 2) = 1;
+    *(s8 *)0xCC008000 = temp_f28;
     *(s8 *)0xCC008000 = temp_f27;
     *(s8 *)0xCC008000 = temp_f26;
     *(s8 *)0xCC008000 = temp_f30;

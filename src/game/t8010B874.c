@@ -2,7 +2,7 @@
 #include "draft.h"
 
 M2C_UNK __assert(M2C_UNK *, M2C_UNK, M2C_UNK *);
-extern M2C_UNK lbl_802AA6C8;
+extern M2C_UNK lbl_802AA6C8[];
 extern M2C_UNK lbl_803502F8;
 M2C_UNK hsdFreeMemPiece(M2C_UNK);
 extern M2C_UNK lbl_80350300;
@@ -45,23 +45,25 @@ s32 HSD_HashSearch(void *arg0, s32 arg1, s32 *arg2) {
     temp_r6 = M2C_FIELD(arg0, u8 **, 0);
     temp_r3 = M2C_FIELD(temp_r6, u32 (**)(u8 *), 0x3C)(temp_r6);
     if (temp_r3 >= (u32) M2C_FIELD(arg0, u32 *, 8)) {
-        __assert(&lbl_803502F8, 0x71, &lbl_802AA6C8);
+        __assert(&lbl_803502F8, 0x71, lbl_802AA6C8);
     }
-    var_r31 = (unsigned char *)(*(((u8 *)M2C_FIELD(arg0, s32 *, 4)) + (temp_r3 * 4)));
+    var_r31 = (unsigned char *)(*(s32 *)(((u8 *)M2C_FIELD(arg0, s32 *, 4)) + (temp_r3 * 4)));
     if (var_r31 == NULL) {
         var_r31 = NULL;
     } else {
-loop_8:
-        if (var_r31 == NULL) {
-            var_r31 = NULL;
-        } else {
-            temp_r6_2 = M2C_FIELD(arg0, u8 **, 0);
-            if (M2C_FIELD(temp_r6_2, s32 (**)(u8 *, s32, s32, u8 *), 0x40)(arg0, M2C_FIELD(var_r31, s32 *, 4), arg1, temp_r6_2) == 0) {
-
+        while (1) {
+            if (var_r31 == NULL) {
+                var_r31 = NULL;
             } else {
-                var_r31 = M2C_FIELD(var_r31, u8 **, 0);
-                goto loop_8;
+                temp_r6_2 = M2C_FIELD(arg0, u8 **, 0);
+                if (M2C_FIELD(temp_r6_2, s32 (**)(u8 *, s32, s32, u8 *), 0x40)(arg0, M2C_FIELD(var_r31, s32 *, 4), arg1, temp_r6_2) == 0) {
+
+                } else {
+                    var_r31 = M2C_FIELD(var_r31, u8 **, 0);
+                    continue;
+                }
             }
+            break;
         }
     }
     if (arg2 != NULL) {
@@ -146,14 +148,15 @@ void HSD_TExpUnref(void *arg0, u8 arg1, M2C_UNK arg_sp0) {
     s32 var_r27_3;
     s32 var_r27_4;
     s32 var_r28;
+    u8 *var_r30;
     s32 var_r31;
     s32 var_r31_2;
     u32 temp_r0;
     u32 temp_r0_2;
     u32 temp_r0_3;
-    u8 temp_r27;
-    u8 temp_r27_2;
-    u8 temp_r27_3;
+    unsigned int temp_r27;
+    unsigned int temp_r27_2;
+    int temp_r27_3;
     u8 temp_r27_4;
     u8 temp_r3_10;
     u8 temp_r3_11;
@@ -167,7 +170,6 @@ void HSD_TExpUnref(void *arg0, u8 arg1, M2C_UNK arg_sp0) {
     u8 *var_r26_3;
     u8 *var_r26_4;
     u8 *var_r29;
-    u8 *var_r30;
     u8 *var_r30_2;
 
     if (arg0 == NULL) {

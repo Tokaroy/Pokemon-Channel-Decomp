@@ -1,7 +1,7 @@
 /* Automatic first draft: m2c output made compilable. Not matching yet. */
 #include "draft.h"
 
-extern M2C_UNK gTRKState;
+extern M2C_UNK gTRKState[];
 M2C_UNK TRK_flush_cache();
 M2C_UNK TRKConstructEvent(M2C_UNK *, M2C_UNK);
 M2C_UNK TRKPostEvent(M2C_UNK *);
@@ -9,7 +9,7 @@ s32 HandlePositionFileSupportRequest(s32, s32 *, u8, u8 *, s32);
 s32 HandleCloseFileSupportRequest(s32, u8 *);
 s32 HandleOpenFileSupportRequest(s32, u8, s32, u8 *);
 s32 TRKSuppAccessFile(u8, s32, s32, u8 *, M2C_UNK, s32);
-extern M2C_UNK gTRKCPUState;
+extern M2C_UNK gTRKCPUState[];
 extern M2C_UNK lbl_802B0F24;
 s32 TRKAppendBuffer1_ui32();
 M2C_UNK TRKAppendBuffer1_ui16(s32, u16);
@@ -30,7 +30,7 @@ s32 TRKPPCAccessFPRegister(s32 *, u32, s32);
 M2C_UNK TRK_ppc_memcpy(u32, u32, s32, s32, s32);
 extern M2C_UNK lbl_801DB278;
 s32 InitMetroTRKCommTable();
-extern s32 lbl_8034BEF8;
+extern s32 lbl_8034BEF8[];
 M2C_UNK EnableEXI2Interrupts();
 s32 TRKInitializeNub();
 M2C_UNK TRKNubMainLoop();
@@ -112,43 +112,9 @@ void fn_8015D0C8(void) {
     M2C_ERROR(/* unknown instruction: twui $r0, 0x0 */);
 }
 
-void InitMetroTRK(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg_sp0) {
-    s32 saved_reg_lr;
-    arg_sp0 = arg0;
-    M2C_FIELD(&gTRKCPUState, u8 **, 4) = (u8 *) sp;
-    M2C_FIELD(&gTRKCPUState, s32 *, 0xC) = arg_sp0;
-    M2C_FIELD(&gTRKCPUState, s32 *, 0x84) = (s32) saved_reg_lr;
-    M2C_FIELD(&gTRKCPUState, s32 *, 0x80) = (s32) saved_reg_lr;
-    M2C_FIELD(&gTRKCPUState, s32 *, 0x88) = (s32) M2C_ERROR(/* unknown instruction: mfcr $r4 */);
-    M2C_ERROR(/* unknown instruction: mfmsr $r4 */);
-    M2C_ERROR(/* unknown instruction: mtmsr $r3 */);
-    M2C_ERROR(/* unknown instruction: mtsrr1 $r4 */);
-    TRKSaveExtended1Block();
-    M2C_ERROR(/* unknown instruction: mtspr IABR, $r0 */);
-    M2C_ERROR(/* unknown instruction: mtspr DABR, $r0 */);
-    if (InitMetroTRKCommTable(M2C_ERROR(/* Read from unset register $r5 */)) == 1) {
-        return;
-    }
-    TRK_main();
-}
 
-s32 TRKInitializeTarget(void) {
-    M2C_FIELD(&gTRKState, s32 *, 0x98) = 1;
-    M2C_FIELD(&gTRKState, s32 *, 0x8C) = __TRK_get_MSR(&gTRKState);
-    lbl_8034BEF8 = 0xE0000000;
-    return 0;
-}
 
-u32 TRKTargetTranslate(u32 arg0) {
-    if ((arg0 < (u32) lbl_8034BEF8) || (arg0 >= (u32) (lbl_8034BEF8 + 0x4000)) || !(M2C_FIELD(&gTRKCPUState, s32 *, 0x238) & 3)) {
-        return (arg0 & 0x3FFFFFFF) | 0x80000000;
-    }
-    return arg0;
-}
 
-void EnableMetroTRKInterrupts(void) {
-    EnableEXI2Interrupts();
-}
 
 
 

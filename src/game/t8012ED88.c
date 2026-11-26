@@ -27,7 +27,7 @@ extern s32 lbl_80350E6C;
 extern s32 lbl_80350E70;
 extern s32 lbl_80350E2C;
 extern M2C_UNK lbl_80343AF0;
-extern M2C_UNK lbl_80343D74;
+extern M2C_UNK lbl_80343D74[];
 s32 OSDisableInterrupts();
 M2C_UNK OSRestoreInterrupts();
 M2C_UNK ARQPostRequest(void *, s32, s32, s32, s32, s32, s32, s32);
@@ -137,7 +137,7 @@ void fn_8012EE14(void *arg0) {
 
     var_r31 = &lbl_80343AF0;
     if ((u32) M2C_FIELD(arg0, u32 *, 0xC) == 1U) {
-        var_r31 = &lbl_80343D74;
+        var_r31 = lbl_80343D74;
     }
     var_r29 = 0U;
     var_r30 = var_r31;

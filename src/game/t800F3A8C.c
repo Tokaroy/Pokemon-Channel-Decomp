@@ -10,7 +10,7 @@ M2C_UNK HSD_CObjGetInterestWObj(void *);
 M2C_UNK HSD_CObjGetEyePositionWObj_800F2A0C(void *);
 f32 fn_800F2BFC(void *, f32 *);
 M2C_UNK fn_800F2DE4(void *, M2C_UNK *);
-M2C_UNK fn_800F3130(void *, M2C_UNK *);
+M2C_UNK fn_800F3130();
 M2C_UNK HSD_CObjSetMtxDirty(void *);
 M2C_UNK HSD_WObjGetPosition(M2C_UNK *);
 M2C_UNK __assert(M2C_UNK *, M2C_UNK, M2C_UNK *);
@@ -26,17 +26,17 @@ extern f64 lbl_80351EF0;
 extern f64 lbl_80351EF8;
 extern s32 lbl_80350C4C;
 s32 hsdNew();
-extern M2C_UNK lbl_802A92C8;
+extern M2C_UNK lbl_802A92C8[];
 extern M2C_UNK *lbl_80350C48;
 M2C_UNK HSD_WObjInit(s32, s32);
-extern M2C_UNK lbl_802A93F0;
+extern M2C_UNK lbl_802A93F0[];
 u32 hsdSearchClassInfo();
 s32 HSD_WObjAlloc();
 M2C_UNK HSD_AObjRemove(s32);
 M2C_UNK HSD_MtxFree();
-M2C_UNK hsdInitClassInfo(M2C_UNK *, M2C_UNK *, void *, void *, M2C_UNK, M2C_UNK);
-extern M2C_UNK CObjUpdateFunc;
-extern M2C_UNK lbl_802AA3D0;
+void hsdInitClassInfo();
+extern M2C_UNK CObjUpdateFunc[];
+extern M2C_UNK lbl_802AA3D0[];
 M2C_UNK HSD_ObjAllocInit(M2C_UNK *, M2C_UNK, M2C_UNK);
 extern M2C_UNK lbl_8031D290;
 M2C_UNK HSD_FObjFree();
@@ -159,7 +159,7 @@ s32 fn_800F3BF8(void) {
     s32 temp_r3;
 
     var_r3 = lbl_80350C48;
-    var_r3 = var_r3 != NULL ? var_r3 : &lbl_802A92C8;
+    var_r3 = var_r3 != NULL ? var_r3 : lbl_802A92C8;
     temp_r3 = hsdNew(var_r3);
     if (temp_r3 == 0) {
         __assert(&lbl_80350120, 0x796, &lbl_80350128);
@@ -194,9 +194,9 @@ s32 CObjLoad(void *arg0, void *arg1) {
     }
     if (M2C_FIELD(arg1, u16 *, 4) & 1) {
         if ((u32) M2C_FIELD(arg1, u32 *, 0x24) != 0U) {
-            fn_800F3130((void *)(arg0), (long *)(0));
+            fn_800F3130((void *)(arg0));
         } else {
-            fn_800F3130(arg0, &lbl_802A93F0);
+            fn_800F3130(arg0, lbl_802A93F0);
         }
     } else {
         HSD_CObjSetRoll(arg0, M2C_FIELD(arg1, f32 *, 0x20));
@@ -243,11 +243,7 @@ void **HSD_CObjLoadDesc(u32 *arg0) {
     if (arg0 != NULL) {
         if (((u32) *arg0 == 0U) || (hsdSearchClassInfo() == 0U)) {
             var_r3 = lbl_80350C48;
-            if (var_r3 != NULL) {
-
-            } else {
-                var_r3 = &lbl_802A92C8;
-            }
+            var_r3 = var_r3 != NULL ? var_r3 : lbl_802A92C8;
             var_r31 = (unsigned char **)(hsdNew(var_r3));
             if (var_r31 == NULL) {
                 __assert(&lbl_80350120, 0x796, &lbl_80350128);
@@ -265,12 +261,10 @@ void **HSD_CObjLoadDesc(u32 *arg0) {
     return NULL;
 }
 
-#pragma push
-#pragma peephole off
 s32 CObjInit(void *arg0) {
     s32 temp_r3;
 
-    temp_r3 = M2C_FIELD(M2C_FIELD(&lbl_802A92C8, void **, 0x14), s32 (**)(void *), 0x2C)(M2C_FIELD(&lbl_802A92C8, void **, 0x14));
+    temp_r3 = M2C_FIELD(M2C_FIELD(lbl_802A92C8, void **, 0x14), s32 (**)(void *), 0x2C)(M2C_FIELD(lbl_802A92C8, void **, 0x14));
     if (temp_r3 < 0) {
         return temp_r3;
     }
@@ -281,7 +275,6 @@ s32 CObjInit(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x28) = HSD_WObjAlloc();
     return 0;
 }
-#pragma pop
 
 void CObjRelease(void *arg0) {
     s32 var_r0;
@@ -339,26 +332,26 @@ void CObjRelease(void *arg0) {
     if ((u32) M2C_FIELD(arg0, u32 *, 0x88) != 0U) {
         HSD_MtxFree();
     }
-    M2C_FIELD(M2C_FIELD(&lbl_802A92C8, void **, 0x14), M2C_UNK (**)(void *, void *), 0x30)(arg0, M2C_FIELD(&lbl_802A92C8, void **, 0x14));
+    M2C_FIELD(M2C_FIELD(lbl_802A92C8, void **, 0x14), M2C_UNK (**)(void *, void *), 0x30)(arg0, M2C_FIELD(lbl_802A92C8, void **, 0x14));
 }
 
 void fn_800F413C(u32 arg0) {
     if (arg0 == (u32) lbl_80350C48) {
         lbl_80350C48 = 0U;
     }
-    if (arg0 == (s32)(&lbl_802A92C8)) {
+    if (arg0 == (s32)(lbl_802A92C8)) {
         lbl_80350C4C = 0;
     }
-    M2C_FIELD(M2C_FIELD(&lbl_802A92C8, u8 **, 0x14), M2C_UNK (**)(u8 *), 0x38)(M2C_FIELD(&lbl_802A92C8, u8 **, 0x14));
+    M2C_FIELD(M2C_FIELD(lbl_802A92C8, u8 **, 0x14), M2C_UNK (**)(u8 *), 0x38)(M2C_FIELD(lbl_802A92C8, u8 **, 0x14));
 }
 
 void PObjInfoInit(void) {
-    hsdInitClassInfo(&lbl_802A92C8, &lbl_802AA3D0, &lbl_802A92C8 + 0x134, &lbl_802A92C8 + 0x14C, 0x44, 0x8C);
-    M2C_FIELD(&lbl_802A92C8, M2C_UNK (**)(), 0x2C) = CObjInit;
-    /* draft: did not compile: M2C_FIELD(&lbl_802A92C8, M2C_UNK (**)(), 0x30) = CObjRelease; */
-    /* draft: did not compile: M2C_FIELD(&lbl_802A92C8, M2C_UNK (**)(), 0x38) = fn_800F413C; */
-    M2C_FIELD(&lbl_802A92C8, M2C_UNK **, 0x40) = &CObjUpdateFunc;
-    M2C_FIELD(&lbl_802A92C8, M2C_UNK (**)(), 0x3C) = CObjLoad;
+    hsdInitClassInfo(lbl_802A92C8, lbl_802AA3D0, (s32) ((u8 *)lbl_802A92C8 + 0x134), (s32) ((u8 *)lbl_802A92C8 + 0x14C), 0x44, 0x8C);
+    M2C_FIELD(lbl_802A92C8, s32 (**)(u8 *), 0x2C) = (long (*)(unsigned char *))(CObjInit);
+    M2C_FIELD(lbl_802A92C8, void (**)(u8 *), 0x30) = (void (*)(unsigned char *))(CObjRelease);
+    M2C_FIELD(lbl_802A92C8, void (**)(u32), 0x38) = fn_800F413C;
+    M2C_FIELD(lbl_802A92C8, s32 (**)(u8 *, u8 *), 0x3C) = (long (*)(unsigned char *, unsigned char *))(CObjLoad);
+    M2C_FIELD(lbl_802A92C8, M2C_UNK **, 0x40) = CObjUpdateFunc;
 }
 
 

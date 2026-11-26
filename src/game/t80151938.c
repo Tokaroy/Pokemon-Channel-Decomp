@@ -4,7 +4,7 @@
 extern u32 lbl_80350380;
 M2C_UNK exit(M2C_UNK);
 extern M2C_UNK lbl_80349F58;
-extern M2C_UNK lbl_801DAE98;
+extern M2C_UNK lbl_801DAE98[];
 extern f64 lbl_80350390;
 extern f64 lbl_80350398;
 extern s32 lbl_80350F48;
@@ -52,36 +52,38 @@ void parse_format_8015126C() { } /* draft: stub */
 s32 fn_80151938(s32 arg0, s32 arg1) {
     s32 sp8[8];
     s32 temp_r7;
-    u8 temp_r0;
+    s32 temp_r0;
     u8 temp_r0_2;
     u8 *var_r30;
     u8 *var_r7;
 
     var_r30 = (unsigned char *)(arg1 - 1);
-    sp8[0] = M2C_FIELD(&lbl_801DAE98, s32 *, 0);
-    sp8[1] = M2C_FIELD(&lbl_801DAE98, s32 *, 4);
-    sp8[2] = M2C_FIELD(&lbl_801DAE98, s32 *, 8);
-    sp8[3] = M2C_FIELD(&lbl_801DAE98, s32 *, 0xC);
-    sp8[4] = M2C_FIELD(&lbl_801DAE98, s32 *, 0x10);
-    sp8[5] = M2C_FIELD(&lbl_801DAE98, s32 *, 0x14);
-    sp8[6] = M2C_FIELD(&lbl_801DAE98, s32 *, 0x18);
-    sp8[7] = M2C_FIELD(&lbl_801DAE98, s32 *, 0x1C);
-loop_2:
+    sp8[0] = M2C_FIELD(lbl_801DAE98, s32 *, 0);
+    sp8[1] = M2C_FIELD(lbl_801DAE98, s32 *, 4);
+    sp8[2] = M2C_FIELD(lbl_801DAE98, s32 *, 8);
+    sp8[3] = M2C_FIELD(lbl_801DAE98, s32 *, 0xC);
+    sp8[4] = M2C_FIELD(lbl_801DAE98, s32 *, 0x10);
+    sp8[5] = M2C_FIELD(lbl_801DAE98, s32 *, 0x14);
+    sp8[6] = M2C_FIELD(lbl_801DAE98, s32 *, 0x18);
+    sp8[7] = M2C_FIELD(lbl_801DAE98, s32 *, 0x1C);
     temp_r0 = M2C_FIELD(var_r30, u8 *, 1);
     var_r30 += 1;
-    if ((s32) temp_r0 != 0) {
+    while ((s32) temp_r0 != 0) {
         temp_r7 = (temp_r0 >> 3U) & 0x1F;
         *((u8 *)sp8 + temp_r7) = *((u8 *)sp8 + temp_r7) | (1 << (temp_r0 & 7));
-        goto loop_2;
+        temp_r0 = M2C_FIELD(var_r30, u8 *, 1);
+        var_r30 += 1;
     }
     var_r7 = (unsigned char *)(arg0 - 1);
-loop_5:
-    temp_r0_2 = M2C_FIELD(var_r7, u8 *, 1);
-    var_r7 += 1;
-    if ((s32) temp_r0_2 != 0) {
-        if (*((u8 *)sp8 + ((temp_r0_2 >> 3U) & 0x1F)) & (1 << (temp_r0_2 & 7))) {
-            goto loop_5;
+    while (1) {
+        temp_r0_2 = M2C_FIELD(var_r7, u8 *, 1);
+        var_r7 += 1;
+        if ((s32) temp_r0_2 != 0) {
+            if (*((u8 *)sp8 + ((temp_r0_2 >> 3U) & 0x1F)) & (1 << (temp_r0_2 & 7))) {
+                continue;
+            }
         }
+        break;
     }
     return (long)(var_r7 - arg0);
 }

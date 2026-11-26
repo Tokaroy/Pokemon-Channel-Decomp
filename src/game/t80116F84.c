@@ -124,7 +124,7 @@ s32 synthStartSound(u16 arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4, u8 arg5, s3
         sp1C = (s32) arg_sp14;
         sp20 = (s32) arg_sp1C;
         sp24 = arg_sp20;
-        return macStart(arg0, var_r0, arg2, arg0, arg3, arg4, arg5, arg6);
+        return macStart((s32)arg0, var_r0, arg2, arg0, arg3, arg4, arg5, arg6);
     case 0x4000:
         temp_r3_2 = fn_8011E668(arg0);
         if (0 /* draft: did not compile */) {
@@ -191,12 +191,14 @@ s32 synthStartSound(u16 arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4, u8 arg5, s3
         }
         if ((u32) (var_r15 + 0x10000) != -1U) {
             var_r3_4 = fn_80123AC4(var_r15);
-loop_46:
-            if ((u32) (var_r3_4 + 0x10000) != -1U) {
-                temp_r5 = var_r3_4 * 0x404;
-                /* draft: did not compile: *(lbl_80350D60 + (temp_r5 + 0x11C)) = 0; */
-                /* draft: did not compile: var_r3_4 = (u8) *(lbl_80350D60 + (temp_r5 + 0xEC)); */
-                goto loop_46;
+            while (1) {
+                if ((u32) (var_r3_4 + 0x10000) != -1U) {
+                    temp_r5 = var_r3_4 * 0x404;
+                    *(f32 *)(((u8 *)lbl_80350D60) + (temp_r5 + 0x11C)) = 0;
+                    /* draft: did not compile: var_r3_4 = (u8) *(lbl_80350D60 + (temp_r5 + 0xEC)); */
+                    continue;
+                }
+                break;
             }
         }
         return var_r15;
@@ -212,12 +214,14 @@ loop_46:
         temp_r3 = StartLayer(arg0, var_r0, arg2, arg0, arg3, arg4, arg5, arg6);
         if ((u32) (temp_r3 + 0x10000) != -1U) {
             var_r3_5 = fn_80123AC4();
-loop_51:
-            if ((u32) (var_r3_5 + 0x10000) != -1U) {
-                temp_r5_2 = var_r3_5 * 0x404;
-                /* draft: did not compile: *(lbl_80350D60 + (temp_r5_2 + 0x11C)) = 0; */
-                /* draft: did not compile: var_r3_5 = (u8) *(lbl_80350D60 + (temp_r5_2 + 0xEC)); */
-                goto loop_51;
+            while (1) {
+                if ((u32) (var_r3_5 + 0x10000) != -1U) {
+                    temp_r5_2 = var_r3_5 * 0x404;
+                    *(((u8 *)lbl_80350D60) + (temp_r5_2 + 0x11C)) = 0;
+                    var_r3_5 = (u8) *(((u8 *)lbl_80350D60) + (temp_r5_2 + 0xEC));
+                    continue;
+                }
+                break;
             }
         }
         return temp_r3;

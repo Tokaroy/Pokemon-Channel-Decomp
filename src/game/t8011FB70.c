@@ -70,9 +70,9 @@ void fn_8011FB70(void *arg0, void *arg1) {
 
     temp_r31 = (u32) M2C_FIELD(arg1, u32 *, 0) >> 0x10U;
     M2C_FIELD(arg0, u32 *, 0x188) = temp_r31;
-    sndConvertMs(((s32)arg0) + 0x188);
-    M2C_FIELD(arg0, s32 *, 0x170) = (s32) ((M2C_FIELD(arg1, u32 *, 0) << 8) & 0xFF0000);
+    sndConvertMs();
     temp_r3 = (s8) M2C_FIELD(arg1, s32 *, 4) << 0x10;
+    M2C_FIELD(arg0, s32 *, 0x170) = (s32) ((M2C_FIELD(arg1, u32 *, 0) << 8) & 0xFF0000);
     M2C_FIELD(arg0, s32 *, 0x180) = (s32) (M2C_FIELD(arg0, s32 *, 0x170) + temp_r3);
     if ((u32) M2C_FIELD(arg0, u32 *, 0x188) != 0) {
         M2C_FIELD(arg0, s32 *, 0x178) = (s32) (temp_r3 / (s32) temp_r31);

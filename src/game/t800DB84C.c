@@ -9,7 +9,7 @@ s32 __CARDGetControlBlock();
 s32 __CARDPutControlBlock(void *, s32);
 M2C_UNK __CARDSync(s32);
 extern M2C_UNK __CARDSyncCallback;
-extern M2C_UNK lbl_802A79C0;
+extern M2C_UNK lbl_802A79C0[];
 extern u16 lbl_80350000;
 s32 EXIProbeEx(s32);
 s32 EXIGetState(s32);
@@ -25,8 +25,8 @@ s32 __CARDEnableInterrupt(s32, M2C_UNK);
 s32 __CARDReadStatus(s32, u8 *);
 s32 __CARDClearStatus(s32, s32 *, s32);
 s32 __CARDUnlock();
-extern M2C_UNK __CARDExiHandler;
-extern M2C_UNK lbl_802A79E0;
+extern M2C_UNK __CARDExiHandler[];
+extern M2C_UNK lbl_802A79E0[];
 s32 EXILock(s32, M2C_UNK, M2C_UNK *);
 extern M2C_UNK __CARDUnlockedHandler;
 s32 EXIAttach(s32, M2C_UNK *);
@@ -116,10 +116,10 @@ s32 fn_800DB84C(s32 arg0) {
         if (var_r30 >= 0) {
             M2C_FIELD(temp_r3_2, u32 *, 0x108) = sp18;
             M2C_FIELD(temp_r3_2, u16 *, 8) = (u16) (sp18 & 0xFC);
-            M2C_FIELD(temp_r3_2, s32 *, 0xC) = (s32) *((u8 *)&lbl_802A79C0 + ((sp18 >> 9U) & 0x1C));
+            M2C_FIELD(temp_r3_2, s32 *, 0xC) = (s32) *((u8 *)lbl_802A79C0 + ((sp18 >> 9U) & 0x1C));
             temp_r5 = (s32) (M2C_FIELD(temp_r3_2, u16 *, 8) << 0x14) / 8;
             M2C_FIELD(temp_r3_2, s16 *, 0x10) = (s16) (temp_r5 / (s32) M2C_FIELD(temp_r3_2, s32 *, 0xC));
-            temp_r4 = (long *)((u8 *)&lbl_802A79E0 + ((sp18 >> 6U) & 0x1C));
+            temp_r4 = (long *)((u8 *)lbl_802A79E0 + ((sp18 >> 6U) & 0x1C));
             M2C_FIELD(temp_r3_2, s32 *, 0x14) = (s32) *temp_r4;
             var_r30 = __CARDClearStatus(arg0, temp_r4, temp_r5);
             if (var_r30 >= 0) {
@@ -198,7 +198,7 @@ block_22:
         M2C_FIELD(temp_r3_2, s32 *, 0x24) = 2;
         var_r30 = __CARDEnableInterrupt(arg0, 1);
         if (var_r30 >= 0) {
-            EXISetExiCallback(arg0, &__CARDExiHandler);
+            EXISetExiCallback(arg0, __CARDExiHandler);
             EXIUnlock(arg0);
             DCInvalidateRange(M2C_FIELD(temp_r3_2, s32 *, 0x80), 0xA000);
             goto block_29;

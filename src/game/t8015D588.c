@@ -33,10 +33,10 @@ void *InitMetroTRKCommTable(M2C_UNK);
 extern s32 lbl_8034BEF8;
 M2C_UNK EnableEXI2Interrupts();
 s32 TRKInitializeNub();
-M2C_UNK TRKNubMainLoop();
-M2C_UNK TRKNubWelcome();
+void TRKNubMainLoop();
+void TRKNubWelcome();
 s32 TRKTerminateNub();
-extern s32 TRK_mainError_8034BF00;
+extern s32 TRK_mainError_8034BF00[];
 M2C_UNK TRKInterruptHandler(s32, s32, u16, s32, s32, s32, s32, s32);
 extern s32 sp;
 
@@ -111,14 +111,12 @@ void TRK_main(void) {
     s32 temp_r3;
 
     temp_r3 = TRKInitializeNub();
-    TRK_mainError_8034BF00 = temp_r3;
-    switch (temp_r3) {
-    case 0:
-            TRKNubWelcome();
-            TRKNubMainLoop();
-        break;
+    TRK_mainError_8034BF00[0] = temp_r3;
+    if (temp_r3 == 0) {
+        TRKNubWelcome();
+        TRKNubMainLoop();
     }
-    TRK_mainError_8034BF00 = TRKTerminateNub();
+    TRK_mainError_8034BF00[0] = TRKTerminateNub();
 }
 
 void TRKLoadContext(void *arg0, s32 arg1) {

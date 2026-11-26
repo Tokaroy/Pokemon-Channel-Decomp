@@ -82,7 +82,7 @@ void GXPixModeSync(void) {
 }
 
 void fn_800E16A0(s32 arg0, u8 arg1) {
-    M2C_FIELD(__peReg, s16 *, 6) = (s16) ((arg1 & ~0xFFFFFF00) | (arg0 << 8));
+    M2C_FIELD(__peReg, s16 *, 6) = (s16) ((arg0 << 8) | (arg1 & ~0xFFFFFF00));
 }
 
 void fn_800E16B4(s32 arg0) {

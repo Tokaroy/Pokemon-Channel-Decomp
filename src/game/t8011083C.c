@@ -154,7 +154,6 @@ s32 SimplifyByMerge(void *arg0, M2C_UNK arg_sp0) {
     u8 temp_r6_2;
     u8 temp_r6_4;
     u8 temp_r6_5;
-    u8 temp_r6_6;
     u8 temp_r7;
     u8 temp_r7_2;
     u8 var_r25_2;
@@ -165,7 +164,6 @@ s32 SimplifyByMerge(void *arg0, M2C_UNK arg_sp0) {
     u8 *temp_r20_3;
     u8 *temp_r21;
     u8 *temp_r23;
-    u8 *temp_r3_11;
     u8 *temp_r4;
     u8 *temp_r4_2;
     u8 *temp_r4_9;
@@ -706,12 +704,11 @@ block_311:
         temp_r6_5 = M2C_FIELD(arg0, u8 *, 0x19);
         if (((temp_r6_5 == 0) || (temp_r6_5 == 1)) && ((u8) M2C_FIELD(arg0, u8 *, 0x55) == 7)) {
             temp_r0_12 = M2C_FIELD(arg0, u8 *, 0x44);
-            temp_r3_11 = M2C_FIELD(arg0, u8 **, 0x48);
             var_r25_2 = M2C_FIELD(arg0, u8 *, 0x45);
-            var_r26_3 = temp_r3_11;
-            if ((temp_r0_12 == 1) && ((u8) M2C_FIELD(temp_r3_11, u8 *, 0x1D) == 0) && ((u8) M2C_FIELD(temp_r3_11, u8 *, 0x5D) == 7)) {
+            var_r26_3 = (M2C_FIELD(arg0, u8 **, 0x48));
+            if ((temp_r0_12 == 1) && ((u8) M2C_FIELD((M2C_FIELD(arg0, u8 **, 0x48)), u8 *, 0x1D) == 0) && ((u8) M2C_FIELD((M2C_FIELD(arg0, u8 **, 0x48)), u8 *, 0x5D) == 7)) {
                 temp_r5_8 = M2C_FIELD(arg0, u32 *, 0x64);
-                if ((temp_r5_8 != 0U) && (temp_r4_5 = M2C_FIELD(temp_r3_11, u32 *, 0x64), ((temp_r4_5 == 0U) == 0)) && (temp_r5_8 != temp_r4_5)) {
+                if ((temp_r5_8 != 0U) && (temp_r4_5 = M2C_FIELD((M2C_FIELD(arg0, u8 **, 0x48)), u32 *, 0x64), ((temp_r4_5 == 0U) == 0)) && (temp_r5_8 != temp_r4_5)) {
                     var_r4 = 1;
                 } else {
                     temp_r5_9 = M2C_FIELD(arg0, u8 *, 0x68);
@@ -756,14 +753,13 @@ block_353:
                     }
                 }
                 if (var_r4_2 == 0) {
-                    temp_r6_6 = M2C_FIELD(var_r26_3, u8 *, 0x44);
                     var_r5_5 = 0;
-                    if ((temp_r6_6 == 4) || ((u8) M2C_FIELD(var_r26_3, u8 *, 0x4C) == 4) || ((u8) M2C_FIELD(var_r26_3, u8 *, 0x54) == 4) || ((u8) M2C_FIELD(var_r26_3, u8 *, 0x5C) == 4)) {
+                    if (((M2C_FIELD(var_r26_3, u8 *, 0x44)) == 4) || ((u8) M2C_FIELD(var_r26_3, u8 *, 0x4C) == 4) || ((u8) M2C_FIELD(var_r26_3, u8 *, 0x54) == 4) || ((u8) M2C_FIELD(var_r26_3, u8 *, 0x5C) == 4)) {
                         var_r5_5 = 1;
                     }
                     if (var_r5_5 != 0) {
                         var_r5_6 = 0;
-                        if ((temp_r6_6 == 4) || ((u8) M2C_FIELD(var_r26_3, u8 *, 0x4C) == 4) || ((u8) M2C_FIELD(var_r26_3, u8 *, 0x54) == 4) || ((u8) M2C_FIELD(var_r26_3, u8 *, 0x5C) == 4)) {
+                        if (((M2C_FIELD(var_r26_3, u8 *, 0x44)) == 4) || ((u8) M2C_FIELD(var_r26_3, u8 *, 0x4C) == 4) || ((u8) M2C_FIELD(var_r26_3, u8 *, 0x54) == 4) || ((u8) M2C_FIELD(var_r26_3, u8 *, 0x5C) == 4)) {
                             var_r5_6 = 1;
                         }
                         if (var_r5_6 == 0) {
@@ -771,7 +767,7 @@ block_353:
                         }
                     } else {
 block_379:
-                        if ((temp_r0_12 != 1) || ((u8) M2C_FIELD(temp_r3_11, u8 *, 0x1D) == 0) || ((u8) M2C_FIELD(temp_r3_11, u8 *, 0x1A) == 1)) {
+                        if ((temp_r0_12 != 1) || ((u8) M2C_FIELD((M2C_FIELD(arg0, u8 **, 0x48)), u8 *, 0x1D) == 0) || ((u8) M2C_FIELD((M2C_FIELD(arg0, u8 **, 0x48)), u8 *, 0x1A) == 1)) {
                             temp_r5_12 = (s32) M2C_FIELD(arg0, u8 *, 0x44);
                             temp_r4_9 = M2C_FIELD(arg0, u8 **, 0x48);
                             sp8 = temp_r5_12;
@@ -1246,45 +1242,47 @@ void HSD_TExpCalcCost(void *arg0) {
 block_13:
         var_r3 = arg0;
         var_ctr = 3;
-loop_14:
-        if (M2C_FIELD(var_r3, u8 *, 0x25) != 7) {
-            if ((u8) M2C_FIELD(arg0, u8 *, 0xD) == 1) {
-                M2C_FIELD(arg0, s8 *, 0x11) = 1;
-            } else {
-                var_r4 = var_r4 + 0x100;
-                goto block_19;
-            }
-        } else {
-            /* draft: did not compile: var_r3 += 8; */
-            var_ctr = var_ctr - 1;
-            if (var_ctr == 0) {
-block_19:
-                temp_r0 = M2C_FIELD(arg0, u8 *, 0xF);
-                switch ((s32) temp_r0) {            /* switch 1; irregular */
-                case 1:                             /* switch 1 */
-                    var_r4 = var_r4 + 0x80;
-                case 3:                default:                            /* switch 1 */
-                    temp_r0_2 = M2C_FIELD(arg0, u8 *, 0x10);
-                    switch ((s32) temp_r0_2) {      /* switch 2; irregular */
-                    case 1:                         /* switch 2 */
-                        var_r4 = var_r4 * 2;
-                        break;
-                    case 2:                         /* switch 2 */
-                        var_r4 = var_r4 * 4;
-                        break;
-                    case 3:                         /* switch 2 */
-                        var_r4 = (u32) ((s32) ((var_r4 >> 0x1FU) + var_r4) >> 1);
-                        break;
-                    }
-                    M2C_FIELD(arg0, s8 *, 0x11) = (s8) ((s32) var_r4 > 0x100);
-                    break;
-                case 2:                             /* switch 1 */
+        while (1) {
+            if (M2C_FIELD(var_r3, u8 *, 0x25) != 7) {
+                if ((u8) M2C_FIELD(arg0, u8 *, 0xD) == 1) {
                     M2C_FIELD(arg0, s8 *, 0x11) = 1;
-                    break;
+                } else {
+                    var_r4 = var_r4 + 0x100;
+                    goto block_19;
                 }
             } else {
-                goto loop_14;
+                /* draft: did not compile: var_r3 += 8; */
+                var_ctr = var_ctr - 1;
+                if (var_ctr == 0) {
+block_19:
+                    temp_r0 = M2C_FIELD(arg0, u8 *, 0xF);
+                    switch ((s32) temp_r0) {            /* switch 1; irregular */
+                    case 1:                             /* switch 1 */
+                        var_r4 = var_r4 + 0x80;
+                    case 3:                default:                            /* switch 1 */
+                        temp_r0_2 = M2C_FIELD(arg0, u8 *, 0x10);
+                        switch ((s32) temp_r0_2) {      /* switch 2; irregular */
+                        case 1:                         /* switch 2 */
+                            var_r4 = var_r4 * 2;
+                            break;
+                        case 2:                         /* switch 2 */
+                            var_r4 = var_r4 * 4;
+                            break;
+                        case 3:                         /* switch 2 */
+                            var_r4 = (u32) ((s32) ((var_r4 >> 0x1FU) + var_r4) >> 1);
+                            break;
+                        }
+                        M2C_FIELD(arg0, s8 *, 0x11) = (s8) ((s32) var_r4 > 0x100);
+                        break;
+                    case 2:                             /* switch 1 */
+                        M2C_FIELD(arg0, s8 *, 0x11) = 1;
+                        break;
+                    }
+                } else {
+                    continue;
+                }
             }
+            break;
         }
     }
     var_r4_2 = 0;
@@ -1304,44 +1302,46 @@ block_19:
 block_43:
     var_r3_2 = arg0;
     var_ctr_2 = 3;
-loop_44:
-    if (M2C_FIELD(var_r3_2, u8 *, 0x45) != 7) {
-        if ((u8) M2C_FIELD(arg0, u8 *, 0x19) == 1) {
-            M2C_FIELD(arg0, s8 *, 0x1D) = 1;
-            return;
-        }
-        var_r4_2 = var_r4_2 + 0x100;
-        goto block_49;
-    }
-    /* draft: did not compile: var_r3_2 += 8; */
-    var_ctr_2 = var_ctr_2 - 1;
-    if (var_ctr_2 == 0) {
-block_49:
-        temp_r0_3 = M2C_FIELD(arg0, u8 *, 0x1B);
-        switch ((s32) temp_r0_3) {                  /* switch 3; irregular */
-        case 1:                                     /* switch 3 */
-            var_r4_2 = var_r4_2 + 0x80;
-        case 3:        default:                                    /* switch 3 */
-            temp_r0_4 = M2C_FIELD(arg0, u8 *, 0x1C);
-            switch ((s32) temp_r0_4) {              /* switch 4; irregular */
-            case 1:                                 /* switch 4 */
-                var_r4_2 = var_r4_2 * 2;
-                break;
-            case 2:                                 /* switch 4 */
-                var_r4_2 = var_r4_2 * 4;
-                break;
-            case 3:                                 /* switch 4 */
-                var_r4_2 = (u32) ((s32) ((var_r4_2 >> 0x1FU) + var_r4_2) >> 1);
-                break;
+    while (1) {
+        if (M2C_FIELD(var_r3_2, u8 *, 0x45) != 7) {
+            if ((u8) M2C_FIELD(arg0, u8 *, 0x19) == 1) {
+                M2C_FIELD(arg0, s8 *, 0x1D) = 1;
+                return;
             }
-            M2C_FIELD(arg0, s8 *, 0x1D) = (s8) ((s32) var_r4_2 > 0x100);
-            return;
-        case 2:                                     /* switch 3 */
-            M2C_FIELD(arg0, s8 *, 0x1D) = 1;
-            return;
+            var_r4_2 = var_r4_2 + 0x100;
+            goto block_49;
         }
-    } else {
-        goto loop_44;
+        /* draft: did not compile: var_r3_2 += 8; */
+        var_ctr_2 = var_ctr_2 - 1;
+        if (var_ctr_2 == 0) {
+block_49:
+            temp_r0_3 = M2C_FIELD(arg0, u8 *, 0x1B);
+            switch ((s32) temp_r0_3) {                  /* switch 3; irregular */
+            case 1:                                     /* switch 3 */
+                var_r4_2 = var_r4_2 + 0x80;
+            case 3:        default:                                    /* switch 3 */
+                temp_r0_4 = M2C_FIELD(arg0, u8 *, 0x1C);
+                switch ((s32) temp_r0_4) {              /* switch 4; irregular */
+                case 1:                                 /* switch 4 */
+                    var_r4_2 = var_r4_2 * 2;
+                    break;
+                case 2:                                 /* switch 4 */
+                    var_r4_2 = var_r4_2 * 4;
+                    break;
+                case 3:                                 /* switch 4 */
+                    var_r4_2 = (u32) ((s32) ((var_r4_2 >> 0x1FU) + var_r4_2) >> 1);
+                    break;
+                }
+                M2C_FIELD(arg0, s8 *, 0x1D) = (s8) ((s32) var_r4_2 > 0x100);
+                return;
+            case 2:                                     /* switch 3 */
+                M2C_FIELD(arg0, s8 *, 0x1D) = 1;
+                return;
+            }
+        } else {
+            continue;
+        }
+        break;
     }
 }
 

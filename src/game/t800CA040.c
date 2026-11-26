@@ -120,12 +120,9 @@ static void __init_cpp(void) {
     M2C_UNK (*temp_r12)();
 
     /* draft: did not compile: var_r31 = &_ctors; */
-loop_4:
-    temp_r12 = *var_r31;
-    if (temp_r12 != NULL) {
+    while ((temp_r12 = *var_r31) != NULL) {
         temp_r12();
         var_r31 += 4;
-        goto loop_4;
     }
 }
 

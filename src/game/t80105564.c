@@ -5,10 +5,10 @@ extern M2C_UNK lbl_80350208;
 
 extern M2C_UNK lbl_8031EBA8;
 extern M2C_UNK lbl_8031EBD4;
-extern M2C_UNK lbl_802A9FC0;
+extern M2C_UNK lbl_802A9FC0[];
 u32 _HSD_MemAlloc(s32, M2C_UNK);
 void __assert();
-extern M2C_UNK lbl_802A9FD0;
+extern M2C_UNK lbl_802A9FD0[];
 extern M2C_UNK lbl_80350210;
 u32 fn_8010959C();
 extern void *lbl_80350CE0;
@@ -165,10 +165,10 @@ s32 HSD_Index2PosNrmMtx(u32 arg0) {
 }
 
 void HSD_ObjSetHeap(s32 arg0, s32 arg1) {
-    M2C_FIELD(&lbl_802A9FC0, s32 *, 4) = arg1;
-    M2C_FIELD(&lbl_802A9FC0, s32 *, 0) = arg1;
-    M2C_FIELD(&lbl_802A9FC0, s32 *, 0xC) = arg0;
-    M2C_FIELD(&lbl_802A9FC0, s32 *, 8) = arg0;
+    M2C_FIELD(lbl_802A9FC0, s32 *, 4) = arg1;
+    M2C_FIELD(lbl_802A9FC0, s32 *, 0) = arg1;
+    M2C_FIELD(lbl_802A9FC0, s32 *, 0xC) = arg0;
+    M2C_FIELD(lbl_802A9FC0, s32 *, 8) = arg0;
 }
 
 u32 fn_801056E0(void *arg0, u32 arg1) {
@@ -181,13 +181,13 @@ u32 fn_801056E0(void *arg0, u32 arg1) {
     s32 temp_r3_2;
     s32 temp_r3_6;
     s32 temp_r4_2;
-    s32 temp_r4_3;
+    u32 var_r3;
     s32 temp_r7;
     s32 temp_r7_2;
     s32 temp_r8_2;
     s32 temp_r9_3;
     s32 var_ctr_2;
-    u32 temp_r0;
+    u16 temp_r0;
     u32 temp_r3;
     u32 temp_r3_3;
     u32 temp_r3_4;
@@ -204,20 +204,20 @@ u32 fn_801056E0(void *arg0, u32 arg1) {
     u32 temp_r9_8;
     u32 var_ctr;
     u32 var_r31;
-    u32 var_r3;
+    s32 temp_r4_3;
     u32 var_r5;
     u32 var_r6;
 
     var_r31 = arg1;
     if (arg0 == NULL) {
-        __assert(&lbl_802A9FD0, 0xEE, &lbl_80350210);
+        __assert(lbl_802A9FD0, 0xEE, &lbl_80350210);
     }
     temp_r8 = M2C_FIELD(arg0, u32 *, 0x20);
     var_r3 = temp_r8 * var_r31;
-    if ((u32) M2C_FIELD(&lbl_802A9FC0, u32 *, 0) != 0U) {
+    if ((u32) M2C_FIELD(lbl_802A9FC0, u32 *, 0) != 0U) {
         temp_r7 = M2C_FIELD(arg0, s32 *, 0x24) - 1;
-        temp_r9 = M2C_FIELD(&lbl_802A9FC0, u32 *, 0) + M2C_FIELD(&lbl_802A9FC0, s32 *, 8);
-        var_r5 = (M2C_FIELD(&lbl_802A9FC0, s32 *, 4) + temp_r7) & ~temp_r7;
+        temp_r9 = M2C_FIELD(lbl_802A9FC0, u32 *, 0) + M2C_FIELD(lbl_802A9FC0, s32 *, 8);
+        var_r5 = (M2C_FIELD(lbl_802A9FC0, s32 *, 4) + temp_r7) & ~temp_r7;
         if (var_r5 > temp_r9) {
             return 0U;
         }
@@ -230,8 +230,8 @@ u32 fn_801056E0(void *arg0, u32 arg1) {
             return 0U;
         }
         temp_r4_2 = var_r5 + var_r3;
-        M2C_FIELD(&lbl_802A9FC0, s32 *, 4) = temp_r4_2;
-        M2C_FIELD(&lbl_802A9FC0, s32 *, 0xC) = (s32) (temp_r9 - temp_r4_2);
+        M2C_FIELD(lbl_802A9FC0, s32 *, 4) = temp_r4_2;
+        M2C_FIELD(lbl_802A9FC0, s32 *, 0xC) = (s32) (temp_r9 - temp_r4_2);
         goto block_12;
     }
     var_r5 = _HSD_MemAlloc(M2C_FIELD(arg0, s32 *, 0x24), 1);
@@ -258,20 +258,20 @@ block_12:
                     temp_r7_2 = var_r6 + 8;
                     temp_r9_3 = temp_r9_2 * var_r6;
                     temp_r8_2 = var_r5 + (temp_r9_2 * temp_r10);
+                    *(((u8 *)var_r5) + temp_r9_3) = temp_r8_2;
                     var_r6 += 8;
-                    /* draft: did not compile: *(var_r5 + temp_r9_3) = temp_r8_2; */
                     temp_r9_4 = M2C_FIELD(arg0, u32 *, 0x20);
-                    /* draft: did not compile: *(var_r5 + (temp_r9_4 * temp_r10)) = var_r5 + (temp_r9_4 * temp_r11); */
+                    *(s32 *)(((u8 *)var_r5) + (temp_r9_4 * temp_r10)) = var_r5 + (temp_r9_4 * temp_r11);
                     temp_r9_5 = M2C_FIELD(arg0, u32 *, 0x20);
-                    /* draft: did not compile: *(var_r5 + (temp_r9_5 * temp_r11)) = var_r5 + (temp_r9_5 * temp_r12); */
+                    *(s32 *)(((u8 *)var_r5) + (temp_r9_5 * temp_r11)) = var_r5 + (temp_r9_5 * temp_r12);
                     temp_r9_6 = M2C_FIELD(arg0, u32 *, 0x20);
-                    /* draft: did not compile: *(var_r5 + (temp_r9_6 * temp_r12)) = var_r5 + (temp_r9_6 * temp_r29); */
+                    *(s32 *)(((u8 *)var_r5) + (temp_r9_6 * temp_r12)) = var_r5 + (temp_r9_6 * temp_r29);
                     temp_r9_7 = M2C_FIELD(arg0, u32 *, 0x20);
-                    /* draft: did not compile: *(var_r5 + (temp_r9_7 * temp_r29)) = var_r5 + (temp_r9_7 * temp_r0_2); */
+                    *(((u8 *)var_r5) + (temp_r9_7 * temp_r29)) = var_r5 + (temp_r9_7 * temp_r0_2);
                     temp_r9_8 = M2C_FIELD(arg0, u32 *, 0x20);
-                    /* draft: did not compile: *(var_r5 + (temp_r9_8 * temp_r0_2)) = var_r5 + (temp_r9_8 * temp_r3_2); */
+                    *(s32 *)(((u8 *)var_r5) + (temp_r9_8 * temp_r0_2)) = var_r5 + (temp_r9_8 * temp_r3_2);
                     temp_r8_3 = M2C_FIELD(arg0, u32 *, 0x20);
-                    /* draft: did not compile: *(var_r5 + (temp_r8_3 * temp_r3_2)) = var_r5 + (temp_r8_3 * temp_r4_3); */
+                    *(((u8 *)var_r5) + (temp_r8_3 * temp_r3_2)) = var_r5 + (temp_r8_3 * temp_r4_3);
                     temp_r3_3 = M2C_FIELD(arg0, u32 *, 0x20);
                     /* draft: did not compile: *(var_r5 + (temp_r3_3 * temp_r4_3)) = var_r5 + (temp_r3_3 * temp_r7_2); */
                     var_ctr -= 1;
@@ -286,12 +286,12 @@ block_12:
                 temp_r0_3 = temp_r3_5 * (var_r6 + 1);
                 temp_r3_6 = temp_r3_5 * var_r6;
                 var_r6 += 1;
-                /* draft: did not compile: *(var_r5 + temp_r3_6) = var_r5 + temp_r0_3; */
+                *(s32 *)(((u8 *)var_r5) + temp_r3_6) = var_r5 + temp_r0_3;
                 var_ctr_2 -= 1;
             } while (var_ctr_2 != 0);
         }
     }
-    /* draft: did not compile: *(var_r5 + (M2C_FIELD(arg0, u32 *, 0x20) * var_r6)) = M2C_FIELD(arg0, u32 *, 4); */
+    *(((u8 *)var_r5) + (M2C_FIELD(arg0, u32 *, 0x20) * var_r6)) = M2C_FIELD(arg0, u32 *, 4);
     M2C_FIELD(arg0, u32 *, 4) = var_r5;
     M2C_FIELD(arg0, s32 *, 0xC) = (s32) (M2C_FIELD(arg0, s32 *, 0xC) + var_r31);
     return var_r31;
@@ -309,9 +309,9 @@ M2C_UNK *fn_80105930(void *arg0) {
         return NULL;
     }
     if (((u8) M2C_FIELD(arg0, u8 *, 0) >> 6U) & 1) {
-        if ((u32) (M2C_FIELD(arg0, u32 *, 0x1C) + 0x10000) == -1U) {
-            if ((u32) M2C_FIELD(&lbl_802A9FC0, u32 *, 0) != 0U) {
-                var_r3 = M2C_FIELD(&lbl_802A9FC0, u32 *, 0xC);
+        if ((u32) (M2C_FIELD(arg0, u32 *, 0x1C) + 0x10000) == 0xFFFFU) {
+            if ((u32) M2C_FIELD(lbl_802A9FC0, u32 *, 0) != 0U) {
+                var_r3 = M2C_FIELD((u16)lbl_802A9FC0, u32 *, 0xC);
             } else {
                 var_r3 = fn_8010959C();
             }
@@ -319,8 +319,8 @@ M2C_UNK *fn_80105930(void *arg0) {
                 M2C_FIELD(arg0, u32 *, 0x1C) = (u32) (M2C_FIELD(arg0, u32 *, 8) + M2C_FIELD(arg0, u32 *, 0xC));
             }
         } else {
-            if ((u32) M2C_FIELD(&lbl_802A9FC0, u32 *, 0) != 0U) {
-                var_r3_2 = M2C_FIELD(&lbl_802A9FC0, u32 *, 0xC);
+            if ((u32) M2C_FIELD(lbl_802A9FC0, u32 *, 0) != 0U) {
+                var_r3_2 = M2C_FIELD((u16)lbl_802A9FC0, u32 *, 0xC);
             } else {
                 var_r3_2 = fn_8010959C();
             }
@@ -336,7 +336,7 @@ M2C_UNK *fn_80105930(void *arg0) {
 block_17:
     if ((u32) M2C_FIELD(arg0, u32 *, 0xC) == 0U) {
         if ((u32) M2C_FIELD(arg0, u32 *, 0x20) > 0x2000U) {
-            __assert(&lbl_802A9FC0 + 0x10, 0x147, &lbl_802A9FC0 + 0x1C);
+            __assert(lbl_802A9FC0 + 0x10);
         }
         fn_801056E0(arg0, 0x2000U / (u32) M2C_FIELD(arg0, u32 *, 0x20));
         if ((u32) M2C_FIELD(arg0, u32 *, 0xC) == 0U) {
@@ -370,19 +370,16 @@ void HSD_ObjAllocInit(void *arg0, s32 arg1, u32 arg2) {
     u8 *temp_r4;
 
     if (arg0 == NULL) {
-        __assert((u8 *)&lbl_802A9FC0 + 0x10, 0x183, (s32) &lbl_80350210);
+        __assert((u8 *)lbl_802A9FC0 + 0x10, 0x183, (s32) &lbl_80350210);
     }
     if (arg0 != NULL) {
         var_r3 = (unsigned char **)(&lbl_80350CE0);
-loop_7:
-        temp_r4 = *var_r3;
-        if (temp_r4 != NULL) {
+        while ((temp_r4 = *var_r3) != NULL) {
             if (temp_r4 == arg0) {
                 *var_r3 = M2C_FIELD(temp_r4, u8 **, 0x28);
             } else {
                 var_r3 = (unsigned char **)(temp_r4 + 0x28);
             }
-            goto loop_7;
         }
     } else {
         lbl_80350CE0 = NULL;
@@ -392,10 +389,10 @@ loop_7:
     M2C_FIELD(arg0, s32 *, 0x18) = 0;
     M2C_FIELD(arg0, s32 *, 0x1C) = -1;
     if (arg2 > 0x20U) {
-        __assert((u8 *)&lbl_802A9FC0 + 0x10, 0x18E, (s32) ((u8 *)&lbl_802A9FC0 + 0x30));
+        __assert((u8 *)lbl_802A9FC0 + 0x10);
     }
     if (HSD_GetNbBits(arg2) != 1) {
-        __assert((u8 *)&lbl_802A9FC0 + 0x10, 0x18F, (s32) ((u8 *)&lbl_802A9FC0 + 0x3C));
+        __assert((u8 *)lbl_802A9FC0 + 0x10, 0x18F);
     }
     M2C_FIELD(arg0, u32 *, 0x24) = arg2;
     temp_r3 = M2C_FIELD(arg0, u32 *, 0x24) - 1;

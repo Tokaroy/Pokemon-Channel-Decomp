@@ -6,8 +6,8 @@ M2C_UNK fn_800A3244();
 M2C_UNK EnableTouchPanel();
 M2C_UNK DisableTouchPanel();
 u8 IsTouchPanelShown();
-M2C_UNK Scr_PopFloat();
-M2C_UNK SetFocusHilightRatio();
+f32 Scr_PopFloat();
+void SetFocusHilightRatio();
 M2C_UNK *__nw__FUl();
 M2C_UNK __dl__FPv(M2C_UNK *);
 M2C_UNK string_dtor(M2C_UNK *, M2C_UNK);
@@ -16,7 +16,7 @@ M2C_UNK *string_assign(M2C_UNK *);
 M2C_UNK fn_8002EF7C(M2C_UNK **, M2C_UNK);
 M2C_UNK fn_8002FA14(s32, s32, u8 *);
 M2C_UNK fn_8002FCC0(M2C_UNK *, M2C_UNK);
-M2C_UNK fn_8002FD20(M2C_UNK *);
+M2C_UNK fn_8002FD20();
 M2C_UNK fn_8002FDB4(M2C_UNK *, M2C_UNK);
 M2C_UNK fn_8002FEA4(M2C_UNK *);
 M2C_UNK fn_80031578(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK);
@@ -30,9 +30,9 @@ M2C_UNK *Scr_PopInt();
 s32 Scr_PopString(s32);
 M2C_UNK fn_8014B048(s32, M2C_UNK **);
 extern s32 lbl_803504F0;
-extern M2C_UNK lbl_8022A038;
-extern M2C_UNK lbl_8022A044;
-extern M2C_UNK lbl_8022A050;
+extern M2C_UNK lbl_8022A038[];
+extern M2C_UNK lbl_8022A044[];
+extern M2C_UNK lbl_8022A050[];
 M2C_UNK RemoveSystemMenuProgram(s32, s32, s32);
 M2C_UNK RemoveSystemMenuTV(s32, s32, s32);
 M2C_UNK OpenSystemMenu(s32);
@@ -41,8 +41,8 @@ M2C_UNK SelectSystemMenu();
 M2C_UNK ForceBalloonModel();
 s32 CreatePointLight(s32 *, f32, f32, f32);
 s32 fn_800A6F74(s32, s32);
-s32 CreateAmbientLight(s32 *);
-s32 CreateInfiniteLight(s32 *);
+s32 CreateAmbientLight();
+s32 CreateInfiniteLight();
 s32 CreateSpotLight(s32 *, f32, f32, f32);
 M2C_UNK fn_80033964(s32, s32 *);
 void *fn_800A713C();
@@ -57,9 +57,9 @@ s32 scr_DisableTouchPanel(s32 arg0);
 s32 scr_IsTouchPanelShown(s32 arg0);
 s32 scr_SetFocusHilightRatio(void *arg0);
 s32 fn_8008C564(s32 arg0, s32 arg1);
-void scr_AddSystemMenuItem(void);
-void scr_AddSystemMenuTV(void);
-void scr_AddSystemMenuProgram(void);
+void scr_AddSystemMenuItem(s32 arg0);
+void scr_AddSystemMenuTV(s32 arg0);
+void scr_AddSystemMenuProgram(s32 arg0);
 s32 scr_RemoveSystemMenuProgram(void *arg0);
 s32 scr_RemoveSystemMenuTV(void *arg0);
 s32 scr_OpenSystemMenu(s32 arg0);
@@ -75,14 +75,14 @@ s32 scr_CreateInfiniteLight(void *arg0);
 s32 scr_CreateSpotLight(void *arg0);
 s32 scr_method_setColor(void *arg0);
 s32 fn_8008D318(s32 arg0, s32 arg1);
-void scr_method_setDistAttnGentle(void);
-void scr_method_setDistAttnMedium(void);
-void scr_method_setDistAttnSteep(void);
+void scr_method_setDistAttnGentle(s32 arg0);
+void scr_method_setDistAttnMedium(s32 arg0);
+void scr_method_setDistAttnSteep(s32 arg0);
 s32 fn_8008D410(s32 arg0, s32 arg1);
-void scr_method_setSpotAttnFlat(void);
-void scr_method_setSpotAttnCos(void);
-void scr_method_setSpotAttnCos2(void);
-void scr_method_setSpotAttnSharp(void);
+void scr_method_setSpotAttnFlat(s32 arg0);
+void scr_method_setSpotAttnCos(s32 arg0);
+void scr_method_setSpotAttnCos2(s32 arg0);
+void scr_method_setSpotAttnSharp(s32 arg0);
 
 s32 scr_HideTouchPanel(s32 arg0) {
     fn_800A3244();
@@ -108,12 +108,17 @@ s32 scr_IsTouchPanelShown(s32 arg0) {
 }
 
 s32 scr_SetFocusHilightRatio(void *arg0) {
-    void *temp_r3;
+    f32 temp_f1;
+    u8 *temp_r3;
+    u8 *temp_r3_2;
 
-    Scr_PopFloat();
-    temp_r3 = M2C_FIELD(arg0, void **, 0x2E4);
-    if ((temp_r3 != NULL) && ((u32) M2C_FIELD(temp_r3, u32 *, 0x24) != 0U)) {
-        SetFocusHilightRatio();
+    temp_f1 = Scr_PopFloat((s32) arg0);
+    temp_r3 = M2C_FIELD(arg0, u8 **, 0x2E4);
+    if (temp_r3 != NULL) {
+        temp_r3_2 = M2C_FIELD(temp_r3, u8 **, 0x24);
+        if (temp_r3_2 != NULL) {
+            SetFocusHilightRatio(temp_r3_2, temp_f1);
+        }
     }
     Scr_PushInt(arg0, 0);
     return 0;
@@ -165,8 +170,7 @@ s32 fn_8008C564(s32 arg0, s32 arg1) {
     temp_r3 = Scr_FetchInt();
     var_r30 = 0;
     temp_r29 = (s32) ((temp_r3 >> 0x1FU) + temp_r3) >> 1;
-loop_133:
-    if (var_r30 < temp_r29) {
+    while (var_r30 < temp_r29) {
         M2C_FIELD(sp24, u8 *, 0xC) = 0;
         if (fn_8007F61C(arg0) != 0) {
             temp_r26 = Scr_PopInt(arg0);
@@ -187,7 +191,7 @@ loop_133:
                 temp_cr0_eq_2 = sp2C == NULL;
                 if (temp_cr0_eq_2 == 0) {
                     if ((temp_cr0_eq_2 == 0) && ((u32) M2C_FIELD(sp2C, u32 *, 4) != 0)) {
-                        fn_8002FD20(sp2C);
+                        fn_8002FD20(sp2C, arg1);
                     }
                     __dl__FPv(sp2C);
                 }
@@ -386,7 +390,6 @@ loop_133:
         }
         var_r30 += 1;
         M2C_FIELD(sp24, u8 *, 0xC) = 0;
-        goto loop_133;
     }
     M2C_FIELD(sp40, M2C_UNK* *, 0x0) = Scr_PopInt(arg0);
     fn_8014B048(lbl_803504F0, (long **)(sp40));
@@ -395,31 +398,31 @@ loop_133:
     return 0;
 }
 
-void scr_AddSystemMenuItem(void) {
+void scr_AddSystemMenuItem(s32 arg0) {
     s32 sp8[3];
 
-    sp8[0] = M2C_FIELD(&lbl_8022A038, s32 *, 0);
-    sp8[1] = M2C_FIELD(&lbl_8022A038, s32 *, 4);
-    sp8[2] = M2C_FIELD(&lbl_8022A038, s32 *, 8);
-    fn_8008C564((long)(sp8), (long)(M2C_FIELD(&lbl_8022A038, s32 *, 4)));
+    sp8[0] = M2C_FIELD(lbl_8022A038, s32 *, 0);
+    sp8[1] = M2C_FIELD(lbl_8022A038, s32 *, 4);
+    sp8[2] = M2C_FIELD(lbl_8022A038, s32 *, 8);
+    fn_8008C564((long)((u8 *) arg0), (s32) sp8);
 }
 
-void scr_AddSystemMenuTV(void) {
+void scr_AddSystemMenuTV(s32 arg0) {
     s32 sp8[3];
 
-    sp8[0] = M2C_FIELD(&lbl_8022A044, s32 *, 0);
-    sp8[1] = M2C_FIELD(&lbl_8022A044, s32 *, 4);
-    sp8[2] = M2C_FIELD(&lbl_8022A044, s32 *, 8);
-    fn_8008C564((long)(sp8), (long)(M2C_FIELD(&lbl_8022A044, s32 *, 4)));
+    sp8[0] = M2C_FIELD(lbl_8022A044, s32 *, 0);
+    sp8[1] = M2C_FIELD(lbl_8022A044, s32 *, 4);
+    sp8[2] = M2C_FIELD(lbl_8022A044, s32 *, 8);
+    fn_8008C564((long)((u8 *) arg0), (s32) sp8);
 }
 
-void scr_AddSystemMenuProgram(void) {
+void scr_AddSystemMenuProgram(s32 arg0) {
     s32 sp8[3];
 
-    sp8[0] = M2C_FIELD(&lbl_8022A050, s32 *, 0);
-    sp8[1] = M2C_FIELD(&lbl_8022A050, s32 *, 4);
-    sp8[2] = M2C_FIELD(&lbl_8022A050, s32 *, 8);
-    fn_8008C564((long)(sp8), (long)(M2C_FIELD(&lbl_8022A050, s32 *, 4)));
+    sp8[0] = M2C_FIELD(lbl_8022A050, s32 *, 0);
+    sp8[1] = M2C_FIELD(lbl_8022A050, s32 *, 4);
+    sp8[2] = M2C_FIELD(lbl_8022A050, s32 *, 8);
+    fn_8008C564((long)((u8 *) arg0), (s32) sp8);
 }
 
 s32 scr_RemoveSystemMenuProgram(void *arg0) {
@@ -464,7 +467,7 @@ s32 scr_HasSystemMenuBeenUsed(s32 arg0) {
 
 s32 scr_NotifyExplainable(s32 arg0) {
     M2C_FIELD(lbl_803504F0, s8 *, 0x57) = (s8) (Scr_PopInt() != 0);
-    Scr_PushInt(arg0, 0, lbl_803504F0);
+    Scr_PushInt(arg0, 0);
     return 0;
 }
 
@@ -484,7 +487,7 @@ s32 scr_CreatePointLight(void *arg0) {
     s8 sp8;
     f32 temp_f30;
     f32 temp_f31;
-    s32 temp_r28;
+    u8 temp_r28;
     s32 var_r4;
     s8 temp_r29;
     s8 temp_r30;
@@ -493,23 +496,23 @@ s32 scr_CreatePointLight(void *arg0) {
     temp_r29 = (signed char)(Scr_PopInt());
     temp_r30 = (signed char)(Scr_PopInt(arg0));
     temp_r31 = (signed char)(Scr_PopInt(arg0));
-    temp_f30 = Scr_PopFloat(arg0);
     temp_f31 = Scr_PopFloat(arg0);
+    temp_f30 = Scr_PopFloat(arg0);
     M2C_FIELD(spC, f32 *, 0x4) = Scr_PopFloat(arg0);
+    M2C_FIELD(spC, f32 *, 0xC) = temp_f30;
+    M2C_FIELD(spC, f32 *, 0x18) = M2C_FIELD(spC, f32 *, 0xC);
     temp_r28 = M2C_FIELD(arg0, s32 *, 0x2E0);
     M2C_FIELD(spC, f32 *, 0x8) = temp_f31;
-    M2C_FIELD(spC, f32 *, 0xC) = temp_f30;
     M2C_FIELD(spC, f32 *, 0x10) = M2C_FIELD(spC, f32 *, 0x4);
     M2C_FIELD(spC, f32 *, 0x14) = M2C_FIELD(spC, f32 *, 0x8);
-    M2C_FIELD(spC, f32 *, 0x18) = M2C_FIELD(spC, f32 *, 0xC);
     var_r4 = (long)(__nw__FUl(0x84, M2C_FIELD(spC, f32 *, 0x8), M2C_FIELD(spC, f32 *, 0x4)));
     if (var_r4 != 0) {
         sp8 = temp_r31;
         sp9 = temp_r30;
         spA = temp_r29;
         spB = 0xFF;
-        M2C_FIELD(spC, s32 *, 0x0) = (s32) sp8;
         var_r4 = CreatePointLight(spC, M2C_FIELD(spC, f32 *, 0x10), M2C_FIELD(spC, f32 *, 0x14), M2C_FIELD(spC, f32 *, 0x18));
+        M2C_FIELD(spC, s32 *, 0x0) = (s32) sp8;
     }
     Scr_PushInt(arg0, fn_800A6F74(temp_r28, var_r4));
     return 0;
@@ -529,7 +532,7 @@ s32 scr_CreateAmbientLight(void *arg0) {
     var_r4 = (long)(__nw__FUl(0x80));
     if (var_r4 != 0) {
         M2C_FIELD(sp8, s32 *, 0x0) = (s32) M2C_FIELD(sp8, s8 *, 0x4);
-        var_r4 = CreateAmbientLight(sp8);
+        var_r4 = CreateAmbientLight();
     }
     Scr_PushInt(arg0, fn_800A6F74(temp_r31, var_r4));
     return 0;
@@ -548,7 +551,7 @@ s32 scr_CreateInfiniteLight(void *arg0) {
     var_r4 = (long)(__nw__FUl(0x80));
     if (var_r4 != 0) {
         M2C_FIELD(sp8, s32 *, 0x0) = (s32) M2C_FIELD(sp8, s8 *, 0x4);
-        var_r4 = CreateInfiniteLight(sp8);
+        var_r4 = CreateInfiniteLight();
     }
     Scr_PushInt(arg0, fn_800A6F74(temp_r31, var_r4));
     return 0;
@@ -561,22 +564,22 @@ s32 scr_CreateSpotLight(void *arg0) {
     s32 temp_r31;
     s32 var_r4;
 
-    M2C_FIELD(sp8, s8 *, 0x7) = 0xFF;
-    M2C_FIELD(sp8, s8 *, 0x6) = (signed char)(Scr_PopInt());
-    M2C_FIELD(sp8, s8 *, 0x5) = (signed char)(Scr_PopInt(arg0));
-    M2C_FIELD(sp8, s8 *, 0x4) = (signed char)(Scr_PopInt(arg0));
+    M2C_FIELD(sp8, u8 *, 0x7) = 0xFF;
+    M2C_FIELD(sp8, u8 *, 0x6) = (signed char)(Scr_PopInt());
+    M2C_FIELD(sp8, u8 *, 0x5) = (signed char)(Scr_PopInt(arg0));
+    M2C_FIELD(sp8, u8 *, 0x4) = (signed char)(Scr_PopInt(arg0));
     temp_f30 = Scr_PopFloat(arg0);
     temp_f31 = Scr_PopFloat(arg0);
     M2C_FIELD(sp8, f32 *, 0x8) = Scr_PopFloat(arg0);
-    temp_r31 = M2C_FIELD(arg0, s32 *, 0x2E0);
     M2C_FIELD(sp8, f32 *, 0xC) = temp_f31;
+    M2C_FIELD(sp8, f32 *, 0x18) = M2C_FIELD(sp8, f32 *, 0xC);
+    temp_r31 = M2C_FIELD(arg0, s32 *, 0x2E0);
     M2C_FIELD(sp8, f32 *, 0x10) = temp_f30;
     M2C_FIELD(sp8, f32 *, 0x14) = M2C_FIELD(sp8, f32 *, 0x8);
-    M2C_FIELD(sp8, f32 *, 0x18) = M2C_FIELD(sp8, f32 *, 0xC);
     M2C_FIELD(sp8, f32 *, 0x1C) = M2C_FIELD(sp8, f32 *, 0x10);
     var_r4 = (long)(__nw__FUl(0x84, M2C_FIELD(sp8, f32 *, 0xC), M2C_FIELD(sp8, f32 *, 0x8)));
     if (var_r4 != 0) {
-        M2C_FIELD(sp8, s32 *, 0x0) = (s32) M2C_FIELD(sp8, s8 *, 0x4);
+        M2C_FIELD(sp8, s32 *, 0x0) = (s32) M2C_FIELD(sp8, u8 *, 0x4);
         var_r4 = CreateSpotLight(sp8, M2C_FIELD(sp8, f32 *, 0x14), M2C_FIELD(sp8, f32 *, 0x18), M2C_FIELD(sp8, f32 *, 0x1C));
     }
     Scr_PushInt(arg0, fn_800A6F74(temp_r31, var_r4));
@@ -595,15 +598,15 @@ s32 scr_method_setColor(void *arg0) {
     if (temp_r3 == 5) {
         var_f31 = Scr_PopFloat(arg0);
     }
-    M2C_FIELD(spC, s8 *, 0x6) = (signed char)(Scr_PopInt(arg0));
-    M2C_FIELD(spC, s8 *, 0x5) = (signed char)(Scr_PopInt(arg0));
-    M2C_FIELD(spC, s8 *, 0x4) = (signed char)(Scr_PopInt(arg0));
+    M2C_FIELD(spC, u8 *, 0x6) = (signed char)(Scr_PopInt(arg0));
+    M2C_FIELD(spC, u8 *, 0x5) = (signed char)(Scr_PopInt(arg0));
+    M2C_FIELD(spC, u8 *, 0x4) = (signed char)(Scr_PopInt(arg0));
     temp_r3_2 = fn_800A713C(M2C_FIELD(arg0, s32 *, 0x2E0), Scr_PopInt(arg0));
     if (temp_r3 == 5) {
-        M2C_FIELD(spC, s32 *, 0x0) = (s32) M2C_FIELD(spC, s8 *, 0x4);
+        M2C_FIELD(spC, s32 *, 0x0) = (s32) M2C_FIELD(spC, u8 *, 0x4);
         fn_80033964((s32) (60.0f * var_f31), spC);
     } else {
-        sp8 = (s32) M2C_FIELD(spC, s8 *, 0x4);
+        sp8 = (s32) M2C_FIELD(spC, u8 *, 0x4);
         HSD_LObjSetColor(M2C_FIELD(temp_r3_2, s32 *, 0x7C), &sp8);
     }
     Scr_PushInt(arg0, 0);
@@ -621,16 +624,16 @@ s32 fn_8008D318(s32 arg0, s32 arg1) {
     return 0;
 }
 
-void scr_method_setDistAttnGentle(void) {
-    fn_8008D318((long)(1), (long)(0));
+void scr_method_setDistAttnGentle(s32 arg0) {
+    fn_8008D318((long)((u8 *) arg0), 1);
 }
 
-void scr_method_setDistAttnMedium(void) {
-    fn_8008D318((long)(2), (long)(0));
+void scr_method_setDistAttnMedium(s32 arg0) {
+    fn_8008D318((long)((u8 *) arg0), 2);
 }
 
-void scr_method_setDistAttnSteep(void) {
-    fn_8008D318((long)(3), (long)(0));
+void scr_method_setDistAttnSteep(s32 arg0) {
+    fn_8008D318((long)((u8 *) arg0), 3);
 }
 
 s32 fn_8008D410(s32 arg0, s32 arg1) {
@@ -642,18 +645,18 @@ s32 fn_8008D410(s32 arg0, s32 arg1) {
     return 0;
 }
 
-void scr_method_setSpotAttnFlat(void) {
-    fn_8008D410((long)(1), (long)(0));
+void scr_method_setSpotAttnFlat(s32 arg0) {
+    fn_8008D410((long)((u8 *) arg0), 1);
 }
 
-void scr_method_setSpotAttnCos(void) {
-    fn_8008D410((long)(2), (long)(0));
+void scr_method_setSpotAttnCos(s32 arg0) {
+    fn_8008D410((long)((u8 *) arg0), 2);
 }
 
-void scr_method_setSpotAttnCos2(void) {
-    fn_8008D410((long)(3), (long)(0));
+void scr_method_setSpotAttnCos2(s32 arg0) {
+    fn_8008D410((long)((u8 *) arg0), 3);
 }
 
-void scr_method_setSpotAttnSharp(void) {
-    fn_8008D410((long)(4), (long)(0));
+void scr_method_setSpotAttnSharp(s32 arg0) {
+    fn_8008D410((long)((u8 *) arg0), 4);
 }

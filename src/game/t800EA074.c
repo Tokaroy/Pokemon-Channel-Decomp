@@ -42,7 +42,7 @@ void *HSD_LObjGetActiveByIndex(s32);
 M2C_UNK HSD_LObjSetup(s32 *, f32);
 M2C_UNK HSD_MulColor();
 extern M2C_UNK lbl_802A8750;
-extern M2C_UNK lbl_8031D198;
+extern M2C_UNK lbl_8031D198[];
 extern s32 lbl_803500A8;
 M2C_UNK HSD_StateSetNumTexGens();
 s32 HSD_StateGetNumTevStages();
@@ -86,7 +86,7 @@ M2C_UNK GXSetDither(u8);
 extern u8 lbl_80350BA0;
 extern s8 lbl_80350BD8;
 M2C_UNK HSD_ClearVtxDesc_800F673C();
-extern M2C_UNK lbl_802A8870;
+extern M2C_UNK lbl_802A8870[];
 
 s32 HSD_Index2TexMtx(u32 arg0);
 s32 HSD_Index2TexMap_800E9594(u32 arg0);
@@ -145,20 +145,20 @@ void HSD_SetMaterialColor(s32 *arg0, s32 *arg1, s32 *arg2, f32 farg0) {
     f32 var_f2;
 
     var_f2 = lbl_80351E40;
-    M2C_FIELD(&lbl_8031D198, s32 *, 4) = (s32) *arg1;
-    M2C_FIELD(&lbl_8031D198, s32 *, 0) = (s32) *arg0;
-    M2C_FIELD(&lbl_8031D198, s32 *, 8) = (s32) *arg2;
+    M2C_FIELD((u16)lbl_8031D198, s32 *, 4) = (s32) *arg1;
+    M2C_FIELD(lbl_8031D198, s32 *, 8) = (s32) *arg2;
+    M2C_FIELD(lbl_8031D198, s32 *, 0) = (s32) *arg0;
     if (farg0 <= var_f2) {
 
     } else {
         var_f2 = lbl_80351E44;
         var_f2 = farg0 >= var_f2 ? var_f2 : farg0;
     }
-    M2C_FIELD(&lbl_8031D198, s8 *, 0xC) = (s8) (lbl_80351E48 * var_f2);
+    M2C_FIELD(lbl_8031D198, s8 *, 0xC) = (s8) (lbl_80351E48 * var_f2);
 }
 
 void HSD_SetMaterialShininess(f32 farg0) {
-    M2C_FIELD(&lbl_8031D198, f32 *, 0x10) = farg0;
+    M2C_FIELD(lbl_8031D198, f32 *, 0x10) = farg0;
 }
 
 void fn_800EA0F8(u8 arg0, s32 arg1) {
@@ -297,14 +297,11 @@ void HSD_StateInvalidate(s32 arg0) {
     M2C_UNK *var_r31;
     s32 temp_r0;
 
-    var_r31 = &lbl_802A8870;
-loop_4:
-    temp_r0 = M2C_FIELD(var_r31, s32 *, 0);
-    if (temp_r0 != 0) {
+    var_r31 = lbl_802A8870;
+    while ((temp_r0 = M2C_FIELD(var_r31, s32 *, 0)) != 0) {
         if (arg0 & temp_r0) {
             M2C_FIELD(var_r31, M2C_UNK (**)(), 4)();
         }
         var_r31 += 8;
-        goto loop_4;
     }
 }

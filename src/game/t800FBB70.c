@@ -29,8 +29,8 @@ M2C_UNK HSD_DObjResolveRefsAll(s32, s32);
 M2C_UNK HSD_RObjResolveRefsAll(s32, s32);
 void *HSD_IDGetDataFromTable();
 extern M2C_UNK lbl_802A97A8;
-extern M2C_UNK lbl_802A9988;
-extern M2C_UNK lbl_802A9994;
+extern M2C_UNK lbl_802A9988[];
+extern M2C_UNK lbl_802A9994[];
 extern M2C_UNK lbl_802A99BC;
 M2C_UNK OSReport(void *);
 
@@ -76,8 +76,8 @@ void HSD_IDGetData(s32 arg0, s32 arg1) {
 
 void ref_INC_nocheck(void *arg0) {
     M2C_FIELD(arg0, u16 *, 4) = (u16) (M2C_FIELD(arg0, u16 *, 4) + 1);
-    if ((u16) M2C_FIELD(arg0, u16 *, 4) == -1U) {
-        __assert(&lbl_802A9988, 0x5D, &lbl_802A9994);
+    if ((u16) M2C_FIELD(arg0, u16 *, 4) == 0xFFFFU) {
+        __assert(lbl_802A9988, 0x5D, lbl_802A9994);
     }
 }
 

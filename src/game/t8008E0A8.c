@@ -144,9 +144,9 @@ s32 scr_method_unmountMCard(s32 arg0) {
 }
 
 s32 scr_method_setRegion(s32 arg0) {
-    s32 temp_r29;
-    s32 temp_r30;
     s32 temp_r31;
+    s32 temp_r30;
+    s32 temp_r29;
 
     temp_r31 = Scr_PopInt(arg0);
     temp_r30 = Scr_PopInt(arg0);
@@ -205,13 +205,11 @@ s32 scr_method_writeHeaderAsync(s32 arg0) {
     return 0;
 }
 
-#pragma push
-#pragma peephole off
 s32 scr_method_savePortables(s32 arg0) {
     u32 spC;
     s32 sp8;
-    s32 temp_r30;
     s32 temp_r31;
+    s32 temp_r30;
 
     temp_r31 = Scr_PopInt(arg0);
     temp_r30 = Scr_PopInt(arg0);
@@ -222,7 +220,6 @@ s32 scr_method_savePortables(s32 arg0) {
     Scr_PushInt((u8 *) arg0, fn_80037E3C((u8 *) temp_r30, temp_r31, sp8));
     return 0;
 }
-#pragma pop
 
 s32 scr_method_savePortablesAsync(s32 arg0) {
     u32 spC;
@@ -241,10 +238,10 @@ s32 scr_method_savePortablesAsync(s32 arg0) {
 }
 
 s32 scr_method_loadPortables(s32 arg0) {
+    s32 temp_r31;
     u32 spC;
     s32 sp8;
     s32 temp_r30;
-    s32 temp_r31;
     s32 temp_r3;
     s32 temp_r3_2;
     u32 temp_r3_3;
@@ -271,8 +268,8 @@ s32 scr_method_loadPortables(s32 arg0) {
 s32 scr_method_loadPortablesAsync(s32 arg0) {
     s32 spC;
     s32 sp8;
-    s32 temp_r30;
     s32 temp_r31;
+    s32 temp_r30;
 
     temp_r31 = (long)(Scr_PopInt());
     temp_r30 = (long)(Scr_PopInt(arg0));

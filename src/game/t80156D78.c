@@ -61,7 +61,7 @@ M2C_UNK TRKTargetContinue();
 M2C_UNK TRKTargetInterrupt(u8 *);
 s32 TRKTargetStopped();
 M2C_UNK TRKTargetSupportRequest();
-extern u8 *gTRKInputPendingPtr;
+extern u8 *gTRKInputPendingPtr[];
 M2C_UNK TRKReleaseBuffer(s32);
 
 s32 __kernel_rem_pio2(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, M2C_UNK arg_sp0);
@@ -86,7 +86,7 @@ void fn_80156E70(void);
 void fn_80156E90(void);
 void Log10(void);
 void Pow(void);
-f32 tanf(void);
+f32 tanf(f32 farg0);
 f32 sinf(f32 farg0);
 f32 cosf(void);
 f32 acosf(void);
@@ -128,7 +128,7 @@ f64 tan(f64 farg0) {
     if (temp_r3 >= 0x7FF00000) {
         return farg0 - farg0;
     }
-    return __kernel_tan(1 - ((__ieee754_rem_pio2(&sp10) * 2) & 2), sp10, sp18);
+    return __kernel_tan(1 - ((__ieee754_rem_pio2(&sp10) * 2) & 2), sp10);
 }
 
 void acos(void) {
@@ -163,8 +163,8 @@ void Pow(void) {
     fn_80154420();
 }
 
-f32 tanf(void) {
-    return (f32) tan((double)(0));
+f32 tanf(f32 farg0) {
+    return (f32) tan((f64) farg0);
 }
 
 f32 sinf(f32 farg0) {
@@ -180,15 +180,14 @@ f32 acosf(void) {
 }
 
 void TRKNubMainLoop(void) {
-    s32 sp10;
+    s32 var_r31;
     u8 sp8;
     s32 var_r30;
-    s32 var_r31;
+    s32 sp10;
 
     var_r31 = 0;
     var_r30 = 0;
-loop_21:
-    if (var_r31 == 0) {
+    while (var_r31 == 0) {
         if (TRKGetNextEvent(&sp8) != 0) {
             var_r30 = 0;
             switch ((s32) sp8) {                    /* irregular */
@@ -209,7 +208,7 @@ loop_21:
                 break;
             }
             TRKDestructEvent(&sp8);
-        } else if ((var_r30 == 0) || ((u8) *gTRKInputPendingPtr != 0)) {
+        } else if ((var_r30 == 0) || ((u8) *gTRKInputPendingPtr[0] != 0)) {
             var_r30 = 1;
             TRKGetInput();
         } else {
@@ -218,7 +217,6 @@ loop_21:
             }
             var_r30 = 0;
         }
-        goto loop_21;
     }
 }
 

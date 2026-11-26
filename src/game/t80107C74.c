@@ -27,8 +27,8 @@ M2C_UNK *fn_80105930(M2C_UNK *);
 extern M2C_UNK lbl_8035023C;
 extern M2C_UNK lbl_802AA018;
 M2C_UNK HSD_ObjAllocInit(M2C_UNK *, M2C_UNK, M2C_UNK);
-extern M2C_UNK lbl_8031EC58;
-extern M2C_UNK lbl_8031EC84;
+extern M2C_UNK lbl_8031EC58[];
+extern M2C_UNK lbl_8031EC84[];
 extern M2C_UNK lbl_80350248;
 extern M2C_UNK lbl_80350250;
 M2C_UNK HSD_AObjRemove(s32);
@@ -122,11 +122,11 @@ void HSD_FogInit(void *arg0, void *arg1);
 
 
 void HSD_IDInitAllocData(void) {
-    HSD_ObjAllocInit(&lbl_8031EC58, 0xC, 4);
+    HSD_ObjAllocInit(lbl_8031EC58, 0xC, 4);
 }
 
 void fn_80107CA4(void) {
-    memset(&lbl_8031EC84, 0, 0x194);
+    memset(lbl_8031EC84, 0, 0x194);
 }
 
 

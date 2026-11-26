@@ -262,12 +262,12 @@ static void SPEC2_MakeStatus(s32 chan, PADStatus* status, u32 data[2]) {
     }
 
     origin = &Origin[chan];
-    status->stickX = ClampS8(status->stickX, origin->stickX);
     status->stickY = ClampS8(status->stickY, origin->stickY);
     status->substickX = ClampS8(status->substickX, origin->substickX);
-    status->substickY = ClampS8(status->substickY, origin->substickY);
+    status->stickX = ClampS8(status->stickX, origin->stickX);
     status->triggerLeft = ClampU8(status->triggerLeft, origin->triggerLeft);
     status->triggerRight = ClampU8(status->triggerRight, origin->triggerRight);
+    status->substickY = ClampS8(status->substickY, origin->substickY);
 }
 
 

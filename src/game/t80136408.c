@@ -1,5 +1,6 @@
 /* Automatic first draft: m2c output made compilable. Not matching yet. */
 #include "draft.h"
+s32 __GBATransfer();
 s32 SITransfer(s32, void *, s32, void *, s32, M2C_UNK (*)(), s32, s32);
 
 M2C_UNK fn_801301D8();
@@ -34,14 +35,14 @@ M2C_UNK OSRestoreInterrupts(s32);
 M2C_UNK OSSleepThread();
 M2C_UNK __OSReschedule();
 M2C_UNK *OSGetCurrentContext();
-extern M2C_UNK lbl_803470C0;
+extern M2C_UNK lbl_803470C0[];
 M2C_UNK OSInitAlarm();
 M2C_UNK DSPInit();
 extern M2C_UNK lbl_802AFA60;
 extern M2C_UNK lbl_80346FC0;
 extern s32 lbl_80350ED0;
-M2C_UNK __GBASync(s32);
-extern M2C_UNK __GBASyncCallback;
+s32 __GBASync();
+extern M2C_UNK __GBASyncCallback[];
 
 void fn_801346DC(void *arg0, void *arg1);
 void fn_80134B44(void **arg0, void *arg1, s32 arg2);
@@ -68,8 +69,8 @@ void fn_8013617C(s32 arg0, s32 arg1);
 s32 fn_8013629C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void ShortCommandProc(s32 arg0);
 void GBAInit(void);
-void fn_80136408(s32 arg0, s32 arg1);
-void fn_80136498(s32 arg0, s32 arg1);
+s32 fn_80136408(s32 arg0, s32 arg1);
+s32 fn_80136498(s32 arg0, s32 arg1);
 s32 fn_80136528(void);
 void ReadProc(s32 arg0);
 void GBARead(s32 arg0, s32 arg1, s32 arg2);
@@ -100,42 +101,44 @@ void WriteProc(s32 arg0);
 
 
 
-void fn_80136408(s32 arg0, s32 arg1) {
+s32 fn_80136408(s32 arg0, s32 arg1_in) {
+    s32 arg1 = arg1_in;
     s32 var_r3;
-    void *temp_r7;
+    u8 *temp_r7;
 
-    temp_r7 = &lbl_803470C0 + (arg0 << 8);
+    temp_r7 = (u8 *)lbl_803470C0 + (arg0 << 8);
     if ((M2C_UNK *) M2C_FIELD(temp_r7, M2C_UNK **, 0x1C) != NULL) {
         var_r3 = 2;
     } else {
         M2C_FIELD(temp_r7, s8 *, 0) = 0;
-        M2C_FIELD(temp_r7, M2C_UNK **, 0x1C) = &__GBASyncCallback;
         M2C_FIELD(temp_r7, s32 *, 0x14) = arg1;
-        var_r3 = __GBATransfer(arg0, 1, 3, (u16)ShortCommandProc);
+        M2C_FIELD(temp_r7, M2C_UNK **, 0x1C) = __GBASyncCallback;
+        var_r3 = __GBATransfer(arg0, 1, 3, (s32) ShortCommandProc);
     }
     if (var_r3 != 0) {
-        return;
+        return var_r3;
     }
-    __GBASync(arg0);
+    return __GBASync(arg0);
 }
 
-void fn_80136498(s32 arg0, s32 arg1) {
+s32 fn_80136498(s32 arg0, s32 arg1_in) {
+    s32 arg1 = arg1_in;
     s32 var_r3;
-    void *temp_r7;
+    u8 *temp_r7;
 
-    temp_r7 = &lbl_803470C0 + (arg0 << 8);
+    temp_r7 = (u8 *)lbl_803470C0 + (arg0 << 8);
     if ((M2C_UNK *) M2C_FIELD(temp_r7, M2C_UNK **, 0x1C) != NULL) {
         var_r3 = 2;
     } else {
         M2C_FIELD(temp_r7, u8 *, 0) = 0xFF;
-        M2C_FIELD(temp_r7, M2C_UNK **, 0x1C) = &__GBASyncCallback;
         M2C_FIELD(temp_r7, s32 *, 0x14) = arg1;
-        var_r3 = __GBATransfer(arg0, 1, 3, (u16)ShortCommandProc);
+        M2C_FIELD(temp_r7, M2C_UNK **, 0x1C) = __GBASyncCallback;
+        var_r3 = __GBATransfer(arg0, 1, 3, (s32) ShortCommandProc);
     }
     if (var_r3 != 0) {
-        return;
+        return var_r3;
     }
-    __GBASync(arg0);
+    return __GBASync(arg0);
 }
 
 s32 fn_80136528(void) {

@@ -5,7 +5,7 @@ M2C_UNK OSClearContext(M2C_UNK *, u16);
 M2C_UNK OSSetCurrentContext(M2C_UNK *);
 u32 fn_800D6D58();
 u32 DSPCheckMailFromDSP();
-s32 DSPReadMailFromDSP();
+f32 DSPReadMailFromDSP();
 M2C_UNK DSPSendMailToDSP();
 extern s32 lbl_80350B10;
 extern void *lbl_80350B14;
@@ -44,7 +44,7 @@ M2C_UNK OSSleepThread();
 s32 CARDUnmount(M2C_UNK);
 
 void __DSPHandler(M2C_UNK *arg1);
-void __DSP_exec_task(void *arg0, void *arg1);
+void __DSP_exec_task();
 void __DSP_boot_task(void *arg0);
 void __DSP_insert_task(void *arg0);
 void __DSP_remove_task(void *arg0);
@@ -88,11 +88,9 @@ void __DSPHandler(M2C_UNK *arg1) {
     M2C_UNK (*temp_r12_8)(void *);
     M2C_UNK (*temp_r12_9)(void *);
     s32 var_r3;
-    u16 temp_r5;
 
-    temp_r5 = M2C_FIELD((void *)0xCC005000, u16 *, 0xA);
-    M2C_FIELD((void *)0xCC005000, u16 *, 0xA) = (u16) ((temp_r5 & ~0x28) | 0x80);
-    OSClearContext(&sp10, temp_r5);
+    M2C_FIELD((void *)0xCC005000, u16 *, 0xA) = (u16) (((M2C_FIELD((void *)0xCC005000, u16 *, 0xA)) & ~0x28) | 0x80);
+    OSClearContext(&sp10, (M2C_FIELD((void *)0xCC005000, u16 *, 0xA)));
     OSSetCurrentContext(&sp10);
     do {
 
@@ -179,7 +177,7 @@ void __DSPHandler(M2C_UNK *arg1) {
             do {
 
             } while (fn_800D6D58() != 0U);
-            __DSP_exec_task(NULL, lbl_80350B14);
+            __DSP_exec_task(NULL);
             __DSP_remove_task(lbl_80350B24);
             lbl_80350B24 = lbl_80350B14;
             lbl_80350B10 = 0;

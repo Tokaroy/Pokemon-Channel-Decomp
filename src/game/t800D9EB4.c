@@ -6,7 +6,7 @@ M2C_UNK __CARDEraseSector(s32, s32, M2C_UNK (*)());
 s32 EXIDeselect(s32);
 s32 EXISelect(s32, M2C_UNK, M2C_UNK, s32);
 s32 EXIImmEx(s32, s8 *, s32, M2C_UNK);
-extern M2C_UNK lbl_8031C9E0;
+extern M2C_UNK lbl_8031C9E0[];
 u32 OSGetTick();
 extern u32 lbl_8034FFF8;
 M2C_UNK DCFlushRange(s32, M2C_UNK, M2C_UNK, s32);
@@ -65,12 +65,12 @@ void BlockWriteCallback(s32 arg0, s32 arg1) {
     void *temp_r30;
 
     var_r29 = arg1;
-    temp_r30 = &lbl_8031C9E0 + (arg0 * 0x110);
-    if ((var_r29 < 0) || (M2C_FIELD(temp_r30, s32 *, 0xB8) = (s32) (M2C_FIELD(temp_r30, s32 *, 0xB8) + 0x80), M2C_FIELD(temp_r30, s32 *, 0xB0) = (s32) (M2C_FIELD(temp_r30, s32 *, 0xB0) + 0x80), M2C_FIELD(temp_r30, s32 *, 0xB4) = (s32) (M2C_FIELD(temp_r30, s32 *, 0xB4) + 0x80), temp_r0 = M2C_FIELD(temp_r30, s32 *, 0xAC) - 1, M2C_FIELD(temp_r30, s32 *, 0xAC) = temp_r0, ((temp_r0 > 0) == 0)) || (var_r29 = __CARDWritePage(arg0, (u16)BlockWriteCallback), ((var_r29 < 0) != 0))) {
+    temp_r30 = lbl_8031C9E0 + (arg0 * 0x110);
+    if ((var_r29 < 0) || (M2C_FIELD(temp_r30, s32 *, 0xB8) = (s32) (M2C_FIELD(temp_r30, s32 *, 0xB8) + 0x80), M2C_FIELD(temp_r30, s32 *, 0xB0) = (s32) (M2C_FIELD(temp_r30, s32 *, 0xB0) + 0x80), M2C_FIELD(temp_r30, s32 *, 0xB4) = (s32) (M2C_FIELD(temp_r30, s32 *, 0xB4) + 0x80), temp_r0 = M2C_FIELD(temp_r30, s32 *, 0xAC) - 1, M2C_FIELD(temp_r30, s32 *, 0xAC) = temp_r0, ((temp_r0 > 0) == 0)) || (var_r29 = __CARDWritePage(arg0, BlockWriteCallback), ((var_r29 < 0) != 0))) {
         if ((u32) M2C_FIELD(temp_r30, u32 *, 0xD0) == 0U) {
             __CARDPutControlBlock(temp_r30, var_r29);
         }
-        temp_r0_2 = M2C_FIELD(temp_r30, M2C_UNK (**)(s32, s32), 0xD4);
+        temp_r0_2 = M2C_FIELD((s32)temp_r30, M2C_UNK (**)(s32, s32), 0xD4);
         if (temp_r0_2 != NULL) {
             M2C_FIELD(temp_r30, M2C_UNK (**)(s32, s32), 0xD4) = NULL;
             temp_r0_2(arg0, var_r29);
@@ -81,7 +81,7 @@ void BlockWriteCallback(s32 arg0, s32 arg1) {
 s32 __CARDWrite(s32 arg0, s32 arg1, u32 arg2, s32 arg3, s32 arg4) {
     u8 *temp_r8;
 
-    temp_r8 = (u8 *)&lbl_8031C9E0 + (arg0 * 0x110);
+    temp_r8 = (u8 *)lbl_8031C9E0 + (arg0 * 0x110);
     if ((s32) M2C_FIELD(temp_r8, s32 *, 0) == 0) {
         return -3;
     }
@@ -93,7 +93,7 @@ s32 __CARDWrite(s32 arg0, s32 arg1, u32 arg2, s32 arg3, s32 arg4) {
 }
 
 s32 fn_800D9FF4(s32 arg0) {
-    return M2C_FIELD((&lbl_8031C9E0 + (arg0 * 0x110)), s32 *, 0xB8);
+    return M2C_FIELD((lbl_8031C9E0 + (arg0 * 0x110)), s32 *, 0xB8);
 }
 
 

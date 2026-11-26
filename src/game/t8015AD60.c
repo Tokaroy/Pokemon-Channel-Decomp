@@ -10,7 +10,7 @@ s32 TRKTargetVersions(u8 *);
 M2C_UNK fn_80005518();
 M2C_UNK TRKConstructEvent(M2C_UNK *, M2C_UNK);
 M2C_UNK TRKPostEvent(M2C_UNK *);
-extern s32 lbl_8034B970;
+extern s32 lbl_8034B970[];
 s32 TRKGetBuffer();
 s32 TRKReadBuffer1_ui32(s32, s32 *);
 s32 TRKReadBuffer1_ui8();
@@ -84,11 +84,11 @@ void TRKTargetSetStopped(s32 arg0);
  /* draft: stub */
 
 void SetTRKConnected(s32 arg0) {
-    lbl_8034B970 = arg0;
+    lbl_8034B970[0] = arg0;
 }
 
 s32 GetTRKConnected(void) {
-    return lbl_8034B970;
+    return lbl_8034B970[0];
 }
 
  /* draft: stub */

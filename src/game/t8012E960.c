@@ -6,14 +6,14 @@ extern s32 lbl_80350E3C;
 extern M2C_UNK lbl_80350350;
 M2C_UNK salCalcVolume(s32, f32 *, u32, u32, s32, f32, f32, f32);
 extern M2C_UNK lbl_801DAA88;
-extern M2C_UNK lbl_8033BE10;
+extern M2C_UNK lbl_8033BE10[];
 extern f32 lbl_80352338;
 extern f32 lbl_8035233C;
 M2C_UNK salDeactivateVoice(s32);
 M2C_UNK salActivateStudio();
 M2C_UNK salDeactivateStudio();
-M2C_UNK salAddStudioInput(void *, s32);
-M2C_UNK salRemoveStudioInput(void *, s32);
+s32 salAddStudioInput();
+s32 salRemoveStudioInput();
 M2C_UNK DCStoreRange(s32, s32);
 s32 aramGetStreamBufferAddress();
 M2C_UNK fn_8012F8A4();
@@ -50,8 +50,8 @@ void hwSetVolume(s32 arg0, s32 arg1, u32 arg2, f32 farg0, f32 farg1, f32 farg2);
 void fn_8012E960(s32 arg0);
 void fn_8012E98C(void);
 void fn_8012E9AC(void);
-void fn_8012E9CC(u8 arg0);
-void fn_8012EA00(u8 arg0);
+void fn_8012E9CC(u8 arg0, s32 arg1);
+void fn_8012EA00(u8 arg0, s32 arg1);
 s32 hwGetPos(s32 arg0);
 void hwFlushStream(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, M2C_UNK arg_sp0);
 void fn_8012EB68(void);
@@ -92,18 +92,12 @@ void fn_8012E9AC(void) {
     salDeactivateStudio();
 }
 
-void fn_8012E9CC(u8 arg0) {
-    s32 temp_r5;
-
-    temp_r5 = arg0 * 0xBC;
-    salAddStudioInput((u8 *)&lbl_8033BE10 + temp_r5, temp_r5);
+void fn_8012E9CC(u8 arg0, s32 arg1) {
+    salAddStudioInput((u8 *)lbl_8033BE10 + (arg0 * 0xBC), (u8 *) arg1);
 }
 
-void fn_8012EA00(u8 arg0) {
-    s32 temp_r5;
-
-    temp_r5 = arg0 * 0xBC;
-    salRemoveStudioInput((u8 *)&lbl_8033BE10 + temp_r5, temp_r5);
+void fn_8012EA00(u8 arg0, s32 arg1) {
+    salRemoveStudioInput((u8 *)lbl_8033BE10 + (arg0 * 0xBC), (u32) arg1);
 }
 
 

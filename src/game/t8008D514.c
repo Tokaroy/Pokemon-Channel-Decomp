@@ -3,7 +3,7 @@
 
 s32 fn_8008D410();
 void Scr_PushInt();
-s8 Scr_PopInt();
+s32 Scr_PopInt();
 f32 Scr_PopFloat();
 M2C_UNK fn_800A7CC4(s32, void *);
 void *fn_80108ACC();
@@ -84,7 +84,7 @@ s32 fn_8008D55C(void *arg0, s32 arg1) {
     s32 unksp9;
     s8 spE;
     s8 spD;
-    s32 sp8;
+    u8 sp8;
     f32 temp_f30;
     f32 temp_f31;
     u16 temp_r4;
@@ -245,7 +245,7 @@ s32 scr_ArcTan2(void *arg0) {
 
 s32 scr_Abs(s32 arg0) {
     if (fn_8007F65C() != 0) {
-        Scr_PushFloat(arg0, (f32) fabs(Scr_PopFloat(arg0)));
+        Scr_PushFloat(arg0);
     } else if (fn_8007F61C(arg0) != 0) {
         Scr_PopInt(arg0);
         Scr_PushInt(arg0, Abs());
@@ -322,14 +322,13 @@ s32 scr_Max(s32 arg0) {
         Scr_PushFloat(arg0, lbl_80351A60);
     } else {
         var_f31 = Scr_PopFloat(arg0);
-loop_5:
         var_r31 -= 1;
-        if (var_r31 > 0) {
+        while (var_r31 > 0) {
             temp_f1 = Scr_PopFloat(arg0);
             if (var_f31 < temp_f1) {
                 var_f31 = temp_f1;
             }
-            goto loop_5;
+            var_r31 -= 1;
         }
         Scr_PushFloat(arg0, var_f31);
     }
@@ -346,14 +345,13 @@ s32 scr_Min(s32 arg0) {
         Scr_PushFloat(arg0, lbl_80351A60);
     } else {
         var_f31 = Scr_PopFloat(arg0);
-loop_5:
         var_r31 -= 1;
-        if (var_r31 > 0) {
+        while (var_r31 > 0) {
             temp_f1 = Scr_PopFloat(arg0);
             if (temp_f1 < var_f31) {
                 var_f31 = temp_f1;
             }
-            goto loop_5;
+            var_r31 -= 1;
         }
         Scr_PushFloat(arg0, var_f31);
     }
@@ -370,7 +368,7 @@ s32 scr_Clamp(s32 arg0) {
 
     temp_f1 = Scr_PopFloat(arg0);
     temp_f31 = Scr_PopFloat(arg0);
-    temp_f30 = Scr_PopFloat();
+    temp_f30 = Scr_PopFloat(arg0);
     if (temp_f1 < temp_f31) {
         temp_f2 = ((temp_f30 - temp_f31) >= 0.0f) ? temp_f31 : temp_f30;
         var_f1 = ((temp_f1 - temp_f2) >= 0.0f) ? temp_f1 : temp_f2;
@@ -395,7 +393,7 @@ s32 scr_Floor(s32 arg0) {
 }
 
 s32 scr_RanzakI(s32 arg0) {
-    s8 temp_r31;
+    s32 temp_r31;
 
     temp_r31 = Scr_PopInt();
     Scr_PopInt(arg0);

@@ -153,8 +153,8 @@ void GXInitLightSpot(void *arg0, u32 arg1, f32 farg0) {
 void GXInitLightDistAttn(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
     f32 temp_f1;
     f32 temp_f4;
-    f32 var_f3;
     f32 var_f4;
+    f32 var_f3;
     s32 var_r4;
 
     var_r4 = arg1;
@@ -185,8 +185,8 @@ void GXInitLightDistAttn(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
         var_f4 = 0.0f;
         break;
     }
-    M2C_FIELD(arg0, f32 *, 0x1C) = 1.0f;
     M2C_FIELD(arg0, f32 *, 0x20) = var_f3;
+    M2C_FIELD(arg0, f32 *, 0x1C) = 1.0f;
     M2C_FIELD(arg0, f32 *, 0x24) = var_f4;
 }
 

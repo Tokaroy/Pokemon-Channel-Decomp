@@ -15,7 +15,7 @@ M2C_UNK strncpy();
 u32 strlen();
 extern M2C_UNK fn_800D77AC;
 s32 __CARDSync();
-extern M2C_UNK __CARDSyncCallback;
+extern M2C_UNK __CARDSyncCallback[];
 M2C_UNK DCInvalidateRange(s32, s32);
 s32 __CARDAccess();
 s32 __CARDIsPublic();
@@ -91,7 +91,7 @@ s32 __GXDefaultTlutRegionCallback(u32 arg0);
 s32 fn_800DDBF0(s32 arg0, s32 arg1) {
     s32 temp_r3;
 
-    temp_r3 = CARDDeleteAsync(arg0, arg1, &__CARDSyncCallback);
+    temp_r3 = CARDDeleteAsync(arg0, arg1, __CARDSyncCallback);
     if (temp_r3 < 0) {
         return temp_r3;
     }

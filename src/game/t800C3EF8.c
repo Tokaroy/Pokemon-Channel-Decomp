@@ -119,7 +119,7 @@ void __OSDBJUMPSTART(void) {
 
 s32 __OSSetExceptionHandler(u8 arg0, s32 arg1) {
     s32 *temp_r5;
-    s32 temp_r3;
+    u8 temp_r3;
 
     temp_r5 = (long *)(OSExceptionTable_80350864 + (arg0 * 4));
     temp_r3 = *temp_r5;

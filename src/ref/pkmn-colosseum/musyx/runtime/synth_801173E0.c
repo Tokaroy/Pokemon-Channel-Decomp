@@ -283,7 +283,7 @@ static void LowPrecisionHandler(u32 i) {
   u32 ccents;       // r28
   u32 cpitch;       // r26
   u16 Modulation;   // r24
-  u16 portamento;   // r25
+  u32 portamento;   // r25
   u32 lowDeltaTime; // r27
   SYNTH_VOICE* sv;  // r31
   u32 cntDelta;     // r20
@@ -401,8 +401,10 @@ static void LowPrecisionHandler(u32 i) {
       if (portamento <= 0x1f80) {
         sv->cFlags &= ~0x400;
       } else {
-        if ((sv->cFlags & 0x400) == 0) {
-          synthInitPortamento(sv);
+        switch ((sv->cFlags & 0x400)) {
+        case 0:
+              synthInitPortamento(sv);
+            break;
         }
         sv->cFlags |= 0x400;
       }

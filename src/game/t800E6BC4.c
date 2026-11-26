@@ -1,7 +1,7 @@
 /* Automatic first draft: m2c output made compilable. Not matching yet. */
 #include "draft.h"
-extern M2C_UNK lbl_802A8340;
-extern M2C_UNK lbl_802A82CC;
+extern M2C_UNK lbl_802A8340[];
+extern M2C_UNK lbl_802A82CC[];
 
 extern void *gx;
 extern void *__cpReg;
@@ -122,10 +122,10 @@ void fn_800E6BC4(void *arg0, u32 arg1, f32 *arg2) {
     f32 temp_f0_7;
     f32 temp_f0_8;
     f32 temp_f0_9;
-    f32 temp_f1;
+    f32 var_f0_2;
     f32 temp_f1_2;
     f32 var_f0;
-    f32 var_f0_2;
+    f32 temp_f1;
     f32 var_f1;
     f32 var_f1_10;
     f32 var_f1_11;
@@ -157,9 +157,9 @@ void fn_800E6BC4(void *arg0, u32 arg1, f32 *arg2) {
         switch (arg1) {
         case 1:
             if ((u32) M2C_FIELD(arg0, u32 *, 0x68) == 0U) {
-                __assert(&lbl_80350078, 0x116, &lbl_802A82CC);
+                __assert(&lbl_80350078, 0x116, lbl_802A82CC);
             }
-            temp_r0 = *(((u8 *)M2C_FIELD(arg0, u32 *, 0x68)) + ((s32) *arg2 * 4));
+            temp_r0 = *(s32 *)(((u8 *)M2C_FIELD(arg0, u32 *, 0x68)) + ((s32) *arg2 * 4));
             if (temp_r0 != 0U) {
                 M2C_FIELD(arg0, u32 *, 0x58) = temp_r0;
                 return;
@@ -178,37 +178,35 @@ void fn_800E6BC4(void *arg0, u32 arg1, f32 *arg2) {
 
             } else {
                 var_f0 = 1.0f;
-                if (temp_f1 >= 1.0f) {
-
-                } else {
-                    var_f0 = temp_f1;
-                }
+                var_f0 = temp_f1 >= 1.0f ? var_f0 : (s32) temp_f1;
             }
             M2C_FIELD(arg0, f32 *, 0x50) = var_f0;
             return;
         case 6:
             M2C_FIELD(arg0, f32 *, 0x18) = (f32) *arg2;
-block_22:
-            M2C_FIELD(arg0, s32 *, 0x4C) = (s32) (M2C_FIELD(arg0, s32 *, 0x4C) | 0x80000000);
-            return;
-        case 7:
-            M2C_FIELD(arg0, f32 *, 0x1C) = (f32) *arg2;
-            goto block_22;
-        case 8:
-            M2C_FIELD(arg0, f32 *, 0x20) = (f32) *arg2;
-            goto block_22;
-        case 2:
-            M2C_FIELD(arg0, f32 *, 0x34) = (f32) *arg2;
-            goto block_22;
-        case 3:
-            M2C_FIELD(arg0, f32 *, 0x38) = (f32) *arg2;
-            goto block_22;
-        case 4:
-            M2C_FIELD(arg0, f32 *, 0x28) = (f32) *arg2;
-            goto block_22;
-        case 5:
-            M2C_FIELD(arg0, f32 *, 0x2C) = (f32) *arg2;
-            goto block_22;
+        while (1) {
+                M2C_FIELD(arg0, s32 *, 0x4C) = (s32) (M2C_FIELD(arg0, s32 *, 0x4C) | 0x80000000);
+                return;
+            case 7:
+                M2C_FIELD(arg0, f32 *, 0x1C) = (f32) *arg2;
+                continue;
+            case 8:
+                M2C_FIELD(arg0, f32 *, 0x20) = (f32) *arg2;
+                continue;
+            case 2:
+                M2C_FIELD(arg0, f32 *, 0x34) = (f32) *arg2;
+                continue;
+            case 3:
+                M2C_FIELD(arg0, f32 *, 0x38) = (f32) *arg2;
+                continue;
+            case 4:
+                M2C_FIELD(arg0, f32 *, 0x28) = (f32) *arg2;
+                continue;
+            case 5:
+                M2C_FIELD(arg0, f32 *, 0x2C) = (f32) *arg2;
+                continue;
+            break;
+        }
         case 11:
             temp_r3 = M2C_FIELD(arg0, u8 **, 0x60);
             if (temp_r3 != NULL) {
@@ -451,11 +449,7 @@ block_22:
 
             } else {
                 var_f0_2 = 1.0f;
-                if (temp_f1_2 >= 1.0f) {
-
-                } else {
-                    var_f0_2 = temp_f1_2;
-                }
+                var_f0_2 = temp_f1_2 >= 1.0f ? var_f0_2 : temp_f1_2;
             }
             M2C_FIELD(arg0, f32 *, 0x50) = var_f0_2;
             break;
@@ -486,12 +480,12 @@ s32 TObjLoad(void *arg0, void *arg1) {
     M2C_FIELD(arg0, s32 *, 8) = (long)((unsigned long *)((unsigned long *)((unsigned long *)((unsigned long *)((unsigned long *)((unsigned long *)((unsigned long *)((unsigned long *)(HSD_TObjLoadDesc((unsigned long *)(M2C_FIELD(arg1, s32 *, 4))))))))))));
     M2C_FIELD(arg0, s16 *, 0x4A) = (s16) M2C_FIELD(arg1, s32 *, 8);
     M2C_FIELD(arg0, s32 *, 0x10) = (s32) M2C_FIELD(arg1, s32 *, 0xC);
-    M2C_FIELD(arg0, s32 *, 0x14) = 0x3C;
     M2C_FIELD(arg0, f32 *, 0x18) = (f32) M2C_FIELD(arg1, f32 *, 0x10);
     M2C_FIELD(arg0, f32 *, 0x1C) = (f32) M2C_FIELD(arg1, f32 *, 0x14);
     M2C_FIELD(arg0, f32 *, 0x20) = (f32) M2C_FIELD(arg1, f32 *, 0x18);
     M2C_FIELD(arg0, s32 *, 0x28) = (s32) M2C_FIELD(arg1, s32 *, 0x1C);
     M2C_FIELD(arg0, s32 *, 0x2C) = (s32) M2C_FIELD(arg1, s32 *, 0x20);
+    M2C_FIELD(arg0, s32 *, 0x14) = 0x3C;
     M2C_FIELD(arg0, s32 *, 0x30) = (s32) M2C_FIELD(arg1, s32 *, 0x24);
     M2C_FIELD(arg0, s32 *, 0x34) = (s32) M2C_FIELD(arg1, s32 *, 0x28);
     M2C_FIELD(arg0, s32 *, 0x38) = (s32) M2C_FIELD(arg1, s32 *, 0x2C);
@@ -509,7 +503,7 @@ s32 TObjLoad(void *arg0, void *arg1) {
     M2C_FIELD(arg0, s32 *, 0x60) = temp_r4;
     M2C_FIELD(arg0, s32 *, 0x64) = 0;
     M2C_FIELD(arg0, s32 *, 0x4C) = (s32) (M2C_FIELD(arg0, s32 *, 0x4C) | 0x80000000);
-    M2C_FIELD(arg0, s8 *, 0x70) = 0xFF;
+    M2C_FIELD(arg0, u8 *, 0x70) = 0xFF;
     M2C_FIELD(arg0, s32 *, 0xA8) = HSD_TObjTevLoadDesc(M2C_FIELD(arg1, s32 *, 0x58), temp_r4);
     fn_8010019C(2);
     return 0;
@@ -535,26 +529,23 @@ void **HSD_TObjLoadDesc(u32 *arg0) {
     return NULL;
 }
 
-#pragma push
-#pragma peephole off
 s32 HSD_TlutLoadDesc(s32 arg0) {
-    u8 temp_r31;
+    s32 temp_r31;
 
     if (arg0 != 0) {
         temp_r31 = HSD_TlutAlloc();
-        /* draft: did not compile: memcpy(arg0, 0x10); */
+        memcpy((void *)(arg0), (const void *)(0x10), 0x10);
         return temp_r31;
     }
     return 0;
 }
-#pragma pop
 
 s32 HSD_TObjTevLoadDesc(s32 arg0) {
-    u8 temp_r31;
+    s32 temp_r31;
 
     if (arg0 != 0) {
         temp_r31 = HSD_TObjTevAlloc();
-        /* draft: did not compile: memcpy(arg0, 0x20); */
+        memcpy((void *)(arg0), (const void *)(0x20), 0x20);
         return temp_r31;
     }
     return 0;
@@ -568,13 +559,15 @@ void *_HSD_TObjGetCurrentByType(void *arg0, u32 arg1) {
     } else {
         var_r3 = M2C_FIELD(arg0, void **, 8);
     }
-loop_5:
-    if (var_r3 == NULL) {
-        return NULL;
-    }
-    if ((u32) (M2C_FIELD(var_r3, s32 *, 0x4C) & 0xF) != arg1) {
-        var_r3 = M2C_FIELD(var_r3, void **, 8);
-        goto loop_5;
+    while (1) {
+        if (var_r3 == NULL) {
+            return NULL;
+        }
+        if ((u32) (M2C_FIELD(var_r3, s32 *, 0x4C) & 0xF) != arg1) {
+            var_r3 = M2C_FIELD(var_r3, void **, 8);
+            continue;
+        }
+        break;
     }
     return var_r3;
 }
@@ -598,7 +591,7 @@ s32 HSD_TexMapID2PTTexMtx(u32 arg0) {
     case 7:
         return 0x55;
     default:
-        HSD_Panic(&lbl_80350078, 0x258, &lbl_802A8340);
+        HSD_Panic(&lbl_80350078, 0x258, lbl_802A8340);
         return 0;
     }
 }

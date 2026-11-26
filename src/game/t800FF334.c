@@ -23,7 +23,7 @@ extern M2C_UNK fn_800FB4AC;
 extern M2C_UNK JObjInit;
 extern M2C_UNK lbl_802AA3D0;
 M2C_UNK HSD_ObjAllocInit(M2C_UNK *, M2C_UNK, M2C_UNK);
-extern M2C_UNK lbl_8031D2D0;
+extern M2C_UNK lbl_8031D2D0[];
 M2C_UNK GXSetVtxDesc(M2C_UNK, M2C_UNK);
 M2C_UNK GXSetVtxAttrFmt(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 M2C_UNK GXSetCurrentMtx(M2C_UNK);
@@ -55,7 +55,7 @@ M2C_UNK HSD_DObjSetCurrent(void *);
 M2C_UNK HSD_LObjSetupSpecularInit(s32);
 M2C_UNK HSD_PObjClearMtxMark(M2C_UNK, M2C_UNK);
 M2C_UNK HSD_JObjSetCurrent(M2C_UNK);
-s32 HSD_CObjGetCurrent();
+u8 HSD_CObjGetCurrent();
 M2C_UNK HSD_JObjSetupMatrixSub(void *);
 void *HSD_MtxAlloc();
 void *fn_80105930(M2C_UNK *);
@@ -140,25 +140,25 @@ void fn_800FF74C(s32 arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2, 
 
 void *fn_800FF334(void *arg0, s32 arg1, s32 arg2) {
     u8 *sp8;
-    s32 temp_r4;
-    s32 temp_r5;
+    s8 temp_r5;
     s32 var_ctr_2;
-    s32 var_r6;
-    u32 var_ctr;
+    u8 var_r6;
+    s16 var_ctr;
     u8 **var_r4;
     u8 *var_r30;
     u8 *var_r30_2;
     u8 *var_r3;
+    s32 temp_r4;
 
     sp8 = arg0;
     if (arg1 <= 1) {
         if (arg0 != NULL) {
-            /* draft: did not compile: *(arg0 + arg2) = 0; */
+            *(s32 *)(((u8 *)arg0) + arg2) = 0;
         }
         return sp8;
     }
     var_r6 = 0;
-    var_r30 = arg0;
+    var_r30 = (u8*) &arg0;
     temp_r5 = (s32) (((u32) arg1 >> 0x1FU) + arg1) >> 1;
     if (temp_r5 > 0) {
         temp_r4 = temp_r5 - 8;
@@ -166,9 +166,9 @@ void *fn_800FF334(void *arg0, s32 arg1, s32 arg2) {
             var_ctr = (u32) (temp_r4 + 7) >> 3U;
             if (temp_r4 > 0) {
                 do {
-                    var_r6 += 8;
+                    var_r6 = var_r6 + 8;
                     /* draft: did not compile: var_r30 = *(*(*(*(*(*(*(*(var_r30 + arg2) + arg2) + arg2) + arg2) + arg2) + arg2) + arg2) + arg2); */
-                    var_ctr -= 1;
+                    var_ctr = (u16)(var_ctr - 1);
                 } while (var_ctr != 0);
             }
         }
@@ -176,25 +176,23 @@ void *fn_800FF334(void *arg0, s32 arg1, s32 arg2) {
         if (var_r6 < temp_r5) {
             do {
                 var_r30 = (unsigned char *)(*(var_r30 + arg2));
-                var_ctr_2 -= 1;
+                var_ctr_2 = var_ctr_2 - 1;
             } while (var_ctr_2 != 0);
         }
     }
-    var_r30_2 = (void *)((void *)((void *)((void *)((void *)((void *)((void *)((void *)(fn_800FF334((void *)(temp_r5), (long)(arg2), (long)(0))))))))));
     var_r3 = (void *)((void *)((void *)((void *)((void *)((void *)((void *)((void *)(fn_800FF334((void *)((s32) var_r30), arg1 - temp_r5, arg2)))))))));
+    var_r30_2 = (void *)((void *)((void *)((void *)((void *)((void *)((void *)((void *)(fn_800FF334((void *)(temp_r5), (long)(arg2), (long)(0))))))))));
     var_r4 = &sp8;
     sp8 = NULL;
-loop_15:
-    if ((var_r30_2 != NULL) && (var_r3 != NULL)) {
-        if (M2C_FIELD(var_r30_2, f32 *, 0x2C) <= M2C_FIELD(var_r3, f32 *, 0x2C)) {
-            *var_r4 = var_r30_2;
-            var_r30_2 = (unsigned char *)(*(var_r30_2 + arg2));
-        } else {
+    while ((var_r30_2 != NULL) && (var_r3 != NULL)) {
+        if (!(M2C_FIELD(var_r3, f32 *, 0x2C) >= M2C_FIELD(var_r30_2, f32 *, 0x2C))) {
             *var_r4 = var_r3;
-            var_r3 = (unsigned char *)(*(var_r3 + arg2));
+            var_r3 = (unsigned char *)(*(s32 *)((u8 *)var_r3 + arg2));
+        } else {
+            *var_r4 = var_r30_2;
+            var_r30_2 = (unsigned char *)(*(s32 *)((u8 *)var_r30_2 + arg2));
         }
         var_r4 = (unsigned char **)(*var_r4 + arg2);
-        goto loop_15;
     }
     if (var_r30_2 != NULL) {
         *var_r4 = var_r30_2;
@@ -222,10 +220,9 @@ void _HSD_ZListDisp(void) {
     u8 *var_r30;
     u8 *var_r30_2;
 
-    var_r30 = (unsigned char *)(lbl_80350C98);
     temp_r31 = HSD_CObjGetCurrent() + 0x54;
-loop_5:
-    if (var_r30 != NULL) {
+    var_r30 = (unsigned char *)(lbl_80350C98);
+    while (var_r30 != NULL) {
         var_r4 = M2C_FIELD(var_r30, u32 *, 0x30);
         if (var_r4 != 0U) {
 
@@ -236,11 +233,9 @@ loop_5:
         temp_r8 = *temp_r3;
         M2C_FIELD(temp_r8, M2C_UNK (**)(u8 **, u32, u8 *, M2C_UNK, s32, u8 *), 0x48)(temp_r3, var_r4, var_r30, 4, M2C_FIELD(var_r30, s32 *, 0x38), temp_r8);
         var_r30 = M2C_FIELD(var_r30, u8 **, 0x3C);
-        goto loop_5;
     }
     var_r30_2 = (unsigned char *)(lbl_80350CA0);
-loop_11:
-    if (var_r30_2 != NULL) {
+    while (var_r30_2 != NULL) {
         var_r4_2 = M2C_FIELD(var_r30_2, u32 *, 0x30);
         if (var_r4_2 != 0U) {
 
@@ -251,25 +246,22 @@ loop_11:
         temp_r8_2 = *temp_r3_2;
         M2C_FIELD(temp_r8_2, M2C_UNK (**)(u8 **, u32, u8 *, M2C_UNK, s32, u8 *), 0x48)(temp_r3_2, var_r4_2, var_r30_2, 2, M2C_FIELD(var_r30_2, s32 *, 0x38), temp_r8_2);
         var_r30_2 = M2C_FIELD(var_r30_2, u8 **, 0x40);
-        goto loop_11;
     }
     _HSD_ZListClear();
 }
 
 void _HSD_ZListClear(void) {
-    u8 *temp_r29;
     u8 *var_r30;
+    u8 *temp_r29;
 
     var_r30 = lbl_80350C94;
-loop_4:
-    if (var_r30 != NULL) {
+    while (var_r30 != NULL) {
         temp_r29 = M2C_FIELD(var_r30, u8 **, 0x44);
         if ((u32) M2C_FIELD(var_r30, u32 *, 0x30) != 0U) {
             HSD_MtxFree();
         }
-        HSD_ObjFree(&lbl_8031D2D0, var_r30);
+        HSD_ObjFree(lbl_8031D2D0, var_r30);
         var_r30 = temp_r29;
-        goto loop_4;
     }
     lbl_80350C94 = NULL;
     lbl_803501A4 = &lbl_80350C94;

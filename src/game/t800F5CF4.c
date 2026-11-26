@@ -11,9 +11,9 @@ extern f64 lbl_80351F10;
 extern f64 lbl_80351F18;
 extern f64 lbl_80351F20;
 s32 fn_80105930(M2C_UNK *);
-extern M2C_UNK lbl_8031D290;
+extern M2C_UNK lbl_8031D290[];
 extern M2C_UNK lbl_80350140;
-M2C_UNK HSD_ObjFree(M2C_UNK *, s32, M2C_UNK *);
+void HSD_ObjFree();
 M2C_UNK HSD_AObjRemove(s32);
 u32 HSD_AObjLoadDesc(s32);
 M2C_UNK HSD_AObjReqAnim(s32, f32);
@@ -72,7 +72,7 @@ void *HSD_FObjLoadDesc(void *arg0, M2C_UNK arg_sp0) {
                     temp_r24 = M2C_FIELD(temp_r25, void **, 0);
                     /* draft: did not compile: var_r26 = HSD_FObjAlloc(); */
                     if (temp_r24 != NULL) {
-                        /* draft: did not compile: var_r22 = HSD_FObjAlloc(); */
+                        var_r22 = (void *)(HSD_FObjAlloc());
                         M2C_FIELD(var_r22, void **, 0) = HSD_FObjLoadDesc((void *)(M2C_FIELD(temp_r24, void **, 0)), (long)(0));
                         M2C_FIELD(var_r22, s16 *, 0x18) = (s16) M2C_FIELD(temp_r24, f32 *, 8);
                         M2C_FIELD(var_r22, u8 *, 0x13) = (u8) M2C_FIELD(temp_r24, u8 *, 0xC);
@@ -133,7 +133,7 @@ void *HSD_FObjLoadDesc(void *arg0, M2C_UNK arg_sp0) {
 s32 HSD_FObjAlloc(void) {
     s32 temp_r3;
 
-    temp_r3 = fn_80105930(&lbl_8031D290);
+    temp_r3 = fn_80105930(lbl_8031D290);
     if (temp_r3 == 0) {
         __assert(&lbl_80350138, 0x2F3, &lbl_80350140);
     }
@@ -142,7 +142,7 @@ s32 HSD_FObjAlloc(void) {
 }
 
 void HSD_FObjFree(s32 arg0) {
-    HSD_ObjFree(&lbl_8031D290, arg0, &lbl_8031D290);
+    HSD_ObjFree(lbl_8031D290, (u8 *) arg0);
 }
 
 

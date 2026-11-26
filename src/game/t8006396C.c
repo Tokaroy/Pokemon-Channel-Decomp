@@ -45,18 +45,18 @@ void fn_8006396C(void *arg0) {
         if (M2C_FIELD(arg0, s32 *, 0x14) & 1) {
             var_r4 = (long *)(&fn_80063A1C);
         }
-        temp_r5_2 = M2C_FIELD(arg0, u8 **, 8);
         M2C_FIELD(temp_r5_2, M2C_UNK **, 0x1C) = var_r4;
         M2C_FIELD(temp_r5_2, u8 **, 0x3C) = arg0;
+        temp_r5_2 = M2C_FIELD(arg0, u8 **, 8);
     } else {
         var_r4_2 = (long *)(&fn_80063238);
         M2C_FIELD(temp_r6, u8 *, 5) = (u8) (M2C_FIELD(temp_r6, u8 *, 5) & 0xFFFFFFF7);
         if (M2C_FIELD(arg0, s32 *, 0x14) & 1) {
             var_r4_2 = (long *)(&fn_80063948);
         }
-        temp_r5_3 = M2C_FIELD(arg0, u8 **, 8);
         M2C_FIELD(temp_r5_3, M2C_UNK **, 0x1C) = var_r4_2;
         M2C_FIELD(temp_r5_3, u8 **, 0x3C) = arg0;
+        temp_r5_3 = M2C_FIELD(arg0, u8 **, 8);
     }
     fn_80062EA4();
 }

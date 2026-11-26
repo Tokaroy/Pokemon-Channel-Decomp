@@ -159,10 +159,10 @@ void GXClearVtxDesc(void);
 s32 __GXShutdown(s32 arg0) {
     s32 temp_r3;
     s32 temp_r6;
-    s32 temp_ret;
+    u8 temp_ret;
     s32 temp_ret_2;
     u16 temp_r4;
-    u16 temp_r7;
+    u8 temp_r7;
     u32 temp_r4_2;
     u32 temp_r5;
 
@@ -173,9 +173,9 @@ s32 __GXShutdown(s32 arg0) {
             } while (temp_r4 != M2C_FIELD(__memReg, u16 *, 0x4E));
             lbl_80350B40 = (temp_r4 << 0x10) | M2C_FIELD(__memReg, u16 *, 0x50);
             temp_ret = OSGetTime();
+            lbl_80350B50 = 1U;
             lbl_80350B4C = (u32) (u64) temp_ret;
             lbl_80350B48 = temp_ret;
-            lbl_80350B50 = 1U;
             return 0;
         }
         temp_ret_2 = OSGetTime();

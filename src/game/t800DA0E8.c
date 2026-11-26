@@ -65,11 +65,11 @@ s32 VerifyID(void *arg0);
 void fn_800DA0E8(s32 arg0, s32 arg1) {
     M2C_UNK (*temp_r0)(s32, s32);
     s32 temp_r5;
-    s32 var_r29;
+    s8 var_r29;
     u8 *temp_r30;
 
     var_r29 = arg1;
-    temp_r30 = (u8 *)&lbl_8031C9E0 + (arg0 * 0x110);
+    temp_r30 = (u8 *)lbl_8031C9E0 + (arg0 * 0x110);
     if ((var_r29 < 0) || (temp_r5 = M2C_FIELD(temp_r30, s32 *, 0x88), var_r29 = __CARDWrite(arg0, M2C_FIELD(temp_r30, s32 *, 0xC) * ((u32) (temp_r5 - M2C_FIELD(temp_r30, s32 *, 0x80)) >> 0xDU), 0x2000, temp_r5, (long)(WriteCallback)), ((var_r29 < 0) != 0))) {
         if ((u32) M2C_FIELD(temp_r30, u32 *, 0xD0) == 0U) {
             __CARDPutControlBlock(temp_r30, var_r29);

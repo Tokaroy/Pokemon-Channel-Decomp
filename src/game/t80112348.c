@@ -8,11 +8,11 @@ s32 SimplifySrc(s32);
 s32 SimplifyThis(s32);
 M2C_UNK OSFillFPUContext(M2C_UNK *, u16);
 extern M2C_UNK lbl_8031EEB8;
-M2C_UNK OSReport();
-extern M2C_UNK lbl_802AAB00;
+M2C_UNK OSReport(void *, ...);
+extern M2C_UNK lbl_802AAB00[];
 extern M2C_UNK lbl_80350338;
-M2C_UNK OSPanic(s32, s32, s32);
-extern M2C_UNK lbl_802AAB18;
+M2C_UNK OSPanic(s32, ...);
+extern M2C_UNK lbl_802AAB18[];
 extern s32 lbl_80350D08;
 
 s32 SimplifyByMerge(void *arg0, M2C_UNK arg_sp0);
@@ -33,14 +33,14 @@ s32 HSD_TExpSimplify2(void *arg0, M2C_UNK arg_sp0) {
     s32 var_r3;
     s32 var_r3_2;
     u8 temp_r0;
-    u8 temp_r0_2;
-    u8 temp_r27_2;
-    u8 temp_r28;
+    unsigned int temp_r0_2;
+    u8 *var_r29;
+    int temp_r28;
     u8 temp_r3;
     u8 temp_r3_2;
     u8 *temp_r27;
+    unsigned int temp_r27_2;
     u8 *temp_r28_2;
-    u8 *var_r29;
     u8 *var_r29_2;
 
     var_r30 = 0;
@@ -140,14 +140,14 @@ void HSD_SaveContext(void) {
 }
 
 void __assert(s32 arg0, s32 arg1, s32 arg2) {
-    OSReport(&lbl_802AAB00, arg2, &lbl_802AAB00);
+    OSReport(lbl_802AAB00, arg2);
     HSD_Panic(arg0, arg1, (long)(&lbl_80350338));
 }
 
 void HSD_Panic(s32 arg0, s32 arg1, s32 arg2) {
     if (((M2C_UNK (*)(M2C_UNK *)) lbl_80350D08) != NULL) {
         HSD_SaveContext();
-        OSReport(&lbl_802AAB18, arg2, arg0, arg1);
+        OSReport(lbl_802AAB18, arg2, arg0, arg1);
         /* draft: did not compile: lbl_80350D08(&lbl_8031EEB8); */
     }
     OSPanic(arg0, arg1, arg2);

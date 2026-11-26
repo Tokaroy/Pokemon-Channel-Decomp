@@ -1,7 +1,7 @@
 /* Automatic first draft: m2c output made compilable. Not matching yet. */
 #include "draft.h"
 
-M2C_UNK OSReport(M2C_UNK *);
+M2C_UNK OSReport(M2C_UNK *, ...);
 M2C_UNK PSMTXRotAxisRad(M2C_UNK *, f32 *, f32);
 M2C_UNK PSMTXMultVecSR(M2C_UNK *, f32 *, f32 *);
 M2C_UNK PSVECSubtract(M2C_UNK *, M2C_UNK *, f32 *);
@@ -138,7 +138,7 @@ void HSD_CObjSetRoll(void *arg0, f32 farg0) {
                 var_r0 = var_r0_2 == 0;
             }
             if (var_r0 != 0) {
-                if ((lbl_80351EE8 - (f64) (f32) fabs(sp44)) < (f32) lbl_80351EF0) {
+                if ((lbl_80351EE8 - (f64) (f32) fabs()) < (f32) lbl_80351EF0) {
                     var_f4 = (sp44 * sp44) + (sp48 * sp48);
                     if (var_f4 > lbl_80351EA8) {
                         temp_f1 = __frsqrte(var_f4);

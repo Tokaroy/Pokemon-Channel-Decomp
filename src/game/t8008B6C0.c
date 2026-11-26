@@ -8,18 +8,18 @@ s32 Scr_PopInt();
 M2C_UNK RequestLoadInitialModels(s32, s32);
 extern s32 lbl_803504F0;
 u8 IsInitialModelsLoaded(s32);
-M2C_UNK string_dtor(void **, M2C_UNK);
-M2C_UNK string_ctor();
+void *string_dtor();
+void *string_ctor();
 M2C_UNK fn_8002892C(s32, s32, f32);
 M2C_UNK fn_8002898C(s32, s32);
-M2C_UNK fn_80031578(void **, void **, M2C_UNK, M2C_UNK);
+void *fn_80031578();
 u8 fn_8007F61C(s32);
 u8 fn_8007F65C(s32);
 s32 Scr_FetchInt();
 f32 Scr_PopFloat();
 s32 Scr_PopString();
-M2C_UNK fn_800866BC(void **, s32, void **);
-M2C_UNK RequestNextSystemText(s32, s32);
+void fn_800866BC();
+void RequestNextSystemText();
 M2C_UNK HideSystemText(s32);
 u8 IsSystemTextShown(s32);
 M2C_UNK fn_80028A24(s32, s32, s32, s32, s32, M2C_UNK);
@@ -45,7 +45,7 @@ M2C_UNK ShowTouchPanel();
 
 void fn_8008B6C0(u32 arg0, u8 arg1);
 s32 GetGlobalFlag(s32 arg0);
-s32 scr_ModifyGlobalFlag(s32 arg0);
+s32 scr_ModifyGlobalFlag(u8 arg0);
 s32 scr_GetGlobalFlag(s32 arg0);
 s32 scr_RequestLoadInitialModels(s32 arg0);
 s32 scr_IsInitialModelsLoaded(s32 arg0);
@@ -103,17 +103,16 @@ s32 GetGlobalFlag(s32 arg0) {
 
     temp_r4 = (u32) arg0 >> 0x1FU;
     temp_r0 = (arg0 << 0x1B) - temp_r4;
-    return ((1 << (((temp_r0 << 5) | (temp_r0 >> 0x1BU)) + temp_r4)) & Scr_GetGlobalInt((arg0 / 32) + 9)) != 0;
+    return ((1 << (((temp_r0 << 5) | (temp_r0 >> 0x1BU)) + temp_r4)) & Scr_GetGlobalInt()) != 0;
 }
 #pragma pop
 
-s32 scr_ModifyGlobalFlag(s32 arg0) {
+s32 scr_ModifyGlobalFlag(u8 arg0) {
     u8 temp_r31;
 
-    Scr_PushInt(arg0, 0);
-    temp_r31 = Scr_PopInt((long)(0)) != 0;
-    Scr_PopInt(arg0);
-    fn_8008B6C0((unsigned long)(temp_r31), (unsigned char)(0));
+    temp_r31 = Scr_PopInt() != 0;
+    fn_8008B6C0(Scr_PopInt(), temp_r31);
+    Scr_PushInt((u8 *) arg0, 0);
     return 0;
 }
 
@@ -153,24 +152,20 @@ s32 scr_ShowSystemText(s32 arg0) {
     if ((fn_8007F65C(arg0) != 0) || (fn_8007F61C(arg0) != 0)) {
         temp_f31 = Scr_PopFloat(arg0);
         var_r31 = temp_r31 - 2;
-loop_4:
-        if (var_r31 >= 0) {
+        while (var_r31 >= 0) {
             fn_800866BC(&sp10, Scr_PopString(arg0), &sp14);
             fn_80031578(&sp14, &sp10, 0, -1);
             string_dtor(&sp10, -1);
             var_r31 -= 1;
-            goto loop_4;
         }
         fn_8002892C(lbl_803504F0, M2C_FIELD(sp14, s32 *, 0xC), temp_f31);
     } else {
         var_r31_2 = temp_r31 - 1;
-loop_8:
-        if (var_r31_2 >= 0) {
+        while (var_r31_2 >= 0) {
             fn_800866BC(&spC, Scr_PopString(arg0), &sp14);
             fn_80031578(&sp14, &spC, 0, -1);
             string_dtor(&spC, -1);
             var_r31_2 -= 1;
-            goto loop_8;
         }
         fn_8002898C(lbl_803504F0, M2C_FIELD(sp14, s32 *, 0xC));
     }
@@ -189,18 +184,16 @@ s32 scr_RequestNextSystemText(s32 arg0) {
     temp_r31 = Scr_FetchInt();
     string_ctor(&sp10, &sp8);
     var_r31 = temp_r31 - 1;
-loop_2:
-    if (var_r31 >= 1) {
-        /* draft: did not compile: fn_800866BC(&spC, Scr_PopString(arg0), &sp10); */
-        /* draft: did not compile: fn_80031578(&sp10, &spC, 0, -1); */
-        string_dtor((void **)(&spC), -1);
+    while (var_r31 >= 1) {
+        fn_800866BC(&spC, Scr_PopString(arg0), &sp10);
+        fn_80031578(&sp10, &spC, 0, -1);
+        string_dtor(&spC, -1);
         var_r31 -= 1;
-        goto loop_2;
     }
     Scr_PopFloat(arg0);
     RequestNextSystemText(lbl_803504F0, M2C_FIELD(sp10, s32 *, 0xC));
     Scr_PushInt(arg0, 0);
-    string_dtor((void **)(&sp10), -1);
+    string_dtor(&sp10, -1);
     return 0;
 }
 
@@ -238,19 +231,17 @@ s32 scr_ShowDialog(s32 arg0) {
     temp_r31 = Scr_FetchInt() - 3;
     string_ctor(&sp10, &sp8);
     var_r30 = 0;
-loop_2:
-    if (var_r30 < temp_r31) {
-        /* draft: did not compile: fn_800866BC(&spC, Scr_PopString(arg0), &sp10); */
-        /* draft: did not compile: fn_80031578(&sp10, &spC, 0, -1); */
-        string_dtor((void **)(&spC), -1);
+    while (var_r30 < temp_r31) {
+        fn_800866BC(&spC, Scr_PopString(arg0), &sp10);
+        fn_80031578(&sp10, &spC, 0, -1);
+        string_dtor(&spC, -1);
         var_r30 += 1;
-        goto loop_2;
     }
     temp_r30 = Scr_PopString(arg0);
     temp_r31_2 = Scr_PopInt(arg0);
     fn_80028A24(lbl_803504F0, temp_r30, M2C_FIELD(sp10, s32 *, 0xC), temp_r31_2, Scr_PopInt(arg0), 0);
     Scr_PushInt(arg0, 0);
-    string_dtor((void **)(&sp10), -1);
+    string_dtor(&sp10, -1);
     return 0;
 }
 
@@ -281,16 +272,14 @@ s32 scr_ShowDialogEx(s32 arg0, M2C_UNK arg_sp0) {
     var_r25 = temp_r28 - 5;
     var_r27 = (unsigned char **)(&(&((s32 *)sp30)[0])[var_r25]);
     var_r26 = &(&((s32 *)sp24)[0])[var_r25];
-loop_2:
-    if (var_r25 >= 0) {
-        temp_r28_2 = Scr_PopString(arg0);
+    while (var_r25 >= 0) {
+        temp_r28_2 = Scr_PopString(arg0, arg_sp0);
         string_assign_n((void **)(var_r27), temp_r28_2, strlen());
         temp_r3 = *var_r27;
         var_r27 -= 4;
         var_r25 -= 1;
         *var_r26 = M2C_FIELD(temp_r3, s32 *, 0xC);
         var_r26 -= 4;
-        goto loop_2;
     }
     string_ctor_cstr((void **)(&sp20), Scr_PopString(arg0), &spC);
     string_ctor_cstr((void **)(&sp1C), Scr_PopString(arg0), &sp8);
@@ -418,12 +407,10 @@ s32 scr_InitTouchPanel(u8 arg0) {
     temp_r30 = Scr_FetchInt((u8 *) arg0) - 3;
     var_r29 = temp_r30 - 1;
     var_r31 = &(&((s32 *)sp8)[0])[var_r29];
-loop_2:
-    if (var_r29 >= 0) {
+    while (var_r29 >= 0) {
         *var_r31 = Scr_PopString((u8 *) arg0);
         var_r31 -= 4;
         var_r29 -= 1;
-        goto loop_2;
     }
     temp_r29 = Scr_PopString((u8 *) arg0);
     temp_f31 = Scr_PopFloat((s32) arg0);

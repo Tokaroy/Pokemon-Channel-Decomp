@@ -9,7 +9,7 @@ s32 HandlePositionFileSupportRequest(s32, s32 *, u8, u8 *, s32);
 s32 HandleCloseFileSupportRequest(s32, u8 *);
 s32 HandleOpenFileSupportRequest(s32, u8, s32, u8 *);
 s32 TRKSuppAccessFile(u8, s32, s32, u8 *, M2C_UNK, s32);
-extern M2C_UNK gTRKCPUState;
+extern M2C_UNK gTRKCPUState[];
 extern M2C_UNK lbl_802B0F24;
 s32 TRKAppendBuffer1_ui32();
 M2C_UNK TRKAppendBuffer1_ui16(s32, u16);
@@ -77,7 +77,7 @@ void TRKLoadContext(void *arg0, s32 arg1);
 
 
 s32 TRKTargetGetPC(void) {
-    return M2C_FIELD(&gTRKCPUState, s32 *, 0x80);
+    return M2C_FIELD(gTRKCPUState, s32 *, 0x80);
 }
 
 

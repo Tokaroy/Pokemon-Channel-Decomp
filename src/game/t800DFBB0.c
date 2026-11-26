@@ -148,7 +148,7 @@ void fn_800E00E4(void);
 void fn_800E0108(void);
 void fn_800E0128(u8 arg0);
 void fn_800E0164(s32 arg0, s32 arg1);
-void fn_800E01A0(u8 arg0, s32 arg1);
+void fn_800E01A0();
 s32 fn_800E01DC(void);
 void __GXXfVtxSpecs(void);
 void GXSetVtxDesc();
@@ -169,7 +169,7 @@ void fn_800DFBB0(M2C_UNK *arg1) {
     if ((((u32) M2C_FIELD(gx, u32 *, 8) >> 3U) & 1) && (((u32) M2C_FIELD(gx, u32 *, 0xC) >> 1U) & 1)) {
         OSResumeThread(lbl_80350B60);
         lbl_80350B68 = 0;
-        fn_800E01A0(1, 1);
+        fn_800E01A0(1);
         fn_800E0164(1, 0);
     }
     if ((((u32) M2C_FIELD(gx, u32 *, 8) >> 2U) & 1) && (M2C_FIELD(gx, u32 *, 0xC) & 1)) {

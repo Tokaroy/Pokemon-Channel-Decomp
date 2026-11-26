@@ -19,7 +19,7 @@ extern s32 lbl_80350A28;
 extern s32 lbl_80350A2C;
 extern u32 lbl_80350A50;
 extern u32 lbl_80350A54;
-u64 __shl2i(M2C_UNK, M2C_UNK, s32);
+u64 __shl2i();
 u64 __shr2u(s32, s32, M2C_UNK);
 extern s32 lbl_80350A08;
 extern s32 lbl_80350A30;
@@ -98,13 +98,12 @@ void VIFlush(void) {
     u64 temp_r3_2;
     u64 temp_ret;
 
-    temp_r30 = OSDisableInterrupts((long *)(&lbl_8031C848), (long *)(0));
     lbl_80350A30 |= lbl_80350A24;
-    lbl_80350A24 = 0;
+    temp_r30 = OSDisableInterrupts((long *)(&lbl_8031C848), (long *)(0));
     lbl_80350A3C |= lbl_80350A2C;
     lbl_80350A38 |= lbl_80350A28;
-loop_5:
-    if (((lbl_80350A2C ^ 0) | (lbl_80350A28 ^ 0)) != 0) {
+    lbl_80350A24 = 0;
+    while (((lbl_80350A2C ^ 0) | (lbl_80350A28 ^ 0)) != 0) {
         temp_r28 = lbl_80350A2C;
         var_r4 = CLZ((u32) __shr2u(lbl_80350A28, temp_r28, 0x20));
         if (var_r4 < 0x20) {
@@ -114,12 +113,11 @@ loop_5:
         }
         temp_r3 = var_r4 * 2;
         M2C_FIELD((&lbl_8031C848 + temp_r3), u16 *, 0x78) = (u16) *(&lbl_8031C848 + temp_r3);
-        temp_ret = __shl2i(0, 1, 0x3F - var_r4);
+        temp_ret = __shl2i(0, 1);
         temp_r3_2 = temp_ret;
         temp_r4 = (u32) temp_ret;
         lbl_80350A2C &= ~(temp_r4 | temp_r4);
         lbl_80350A28 &= ~(temp_r3_2 | temp_r3_2);
-        goto loop_5;
     }
     lbl_80350A08 = 1;
     lbl_80350A48 = M2C_FIELD(&lbl_8031C848, s32 *, 0x120);

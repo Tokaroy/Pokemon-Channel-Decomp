@@ -26,7 +26,7 @@ M2C_UNK aramRemoveData(s32, s32);
 extern s32 lbl_80350E6C;
 extern s32 lbl_80350E70;
 extern s32 lbl_80350E2C;
-extern M2C_UNK lbl_80343AF0;
+extern M2C_UNK lbl_80343AF0[];
 extern M2C_UNK lbl_80343D74;
 s32 OSDisableInterrupts();
 M2C_UNK OSRestoreInterrupts();
@@ -110,7 +110,7 @@ void fn_8012F3B4(s32 arg0, s32 arg1);
 void fn_8012F090(void) {
     do {
 
-    } while ((u8) M2C_FIELD(&lbl_80343AF0, u8 *, 0x281) != 0);
+    } while ((u8) M2C_FIELD(lbl_80343AF0, u8 *, 0x281) != 0);
 }
 
 

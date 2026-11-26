@@ -1,6 +1,6 @@
 /* Automatic first draft: m2c output made compilable. Not matching yet. */
 #include "draft.h"
-extern M2C_UNK lbl_802AFB00;
+extern M2C_UNK lbl_802AFB00[];
 
 s32 CARDOpen();
 s32 CARDClose();
@@ -67,12 +67,12 @@ u8 fn_80145680(u8 arg0, s32 arg1) {
     u8 temp_r3;
 
     temp_r0 = arg0 % 7;
-    temp_r3 = (u8) (arg0 ^ arg1) ^ *((u8 *)&lbl_802AFB00 + ((arg0 % 13) * 4));
+    temp_r3 = (u8) (arg0 ^ arg1) ^ *((u8 *)lbl_802AFB00 + ((arg0 % 13) * 4));
     switch (temp_r0) {
     case 0:
         return (u8) (((((((((((((((temp_r3 * 8) & 0x10 & ~1) | (temp_r3 & 1)) & ~2) | ((temp_r3 >> 1U) & 2)) & ~0x20) | ((temp_r3 << 2) & 0x20)) & ~4) | ((temp_r3 >> 2U) & 4)) & ~0x40) | ((temp_r3 << 1) & 0x40)) & ~8) | ((temp_r3 >> 3U) & 8)) & ~0x80) | (temp_r3 & 0x80));
     case 1:
-        return (u8) (((((((((((((((temp_r3 >> 1U) & 1 & ~8) | ((temp_r3 << 3) & 8)) & ~4) | (temp_r3 & 4)) & ~0x40) | ((temp_r3 << 3) & 0x40)) & ~0x20) | ((temp_r3 << 1) & 0x20)) & ~0x10) | ((temp_r3 >> 1U) & 0x10)) & ~0x80) | ((temp_r3 << 1) & 0x80)) & ~2) | ((temp_r3 >> 6U) & 2));
+        return (u8) (((((((((((((((temp_r3 << 3) & 8) | ((temp_r3 >> 1U) & 1 & ~8)) & ~4) | (temp_r3 & 4)) & ~0x40) | ((temp_r3 << 3) & 0x40)) & ~0x20) | ((temp_r3 << 1) & 0x20)) & ~0x10) | ((temp_r3 >> 1U) & 0x10)) & ~0x80) | ((temp_r3 << 1) & 0x80)) & ~2) | ((temp_r3 >> 6U) & 2));
     case 2:
         return (u8) (((((((((((((((temp_r3 * 0x10) & 0x20 & ~0x40) | ((temp_r3 << 6) & 0x40)) & ~1) | ((temp_r3 >> 2U) & 1)) & ~2) | ((temp_r3 >> 2U) & 2)) & ~8) | ((temp_r3 >> 1U) & 8)) & ~0x80) | ((temp_r3 << 2) & 0x80)) & ~4) | ((temp_r3 >> 4U) & 4)) & ~0x10) | ((temp_r3 >> 3U) & 0x10));
     case 3:
@@ -82,12 +82,14 @@ u8 fn_80145680(u8 arg0, s32 arg1) {
     case 5:
         return (u8) (((((((((((((((temp_r3 << 5) & 0x40 & ~0x20) | ((temp_r3 << 5) & 0x20)) & ~0x10) | ((temp_r3 << 2) & 0x10)) & ~8) | (temp_r3 & 8)) & ~0x80) | ((temp_r3 << 3) & 0x80)) & ~1) | ((temp_r3 >> 5U) & 1)) & ~2) | ((temp_r3 >> 5U) & 2)) & ~4) | ((temp_r3 >> 5U) & 4));
     case 6:
-        return (u8) ((((((((((((((temp_r3 & 2 & ~4) | ((temp_r3 << 2) & 4)) & ~0x40) | ((temp_r3 << 4) & 0x40)) & ~0x80) | ((temp_r3 << 4) & 0x80)) & ~0x10) | (temp_r3 & 0x10)) & ~8) | ((temp_r3 >> 2U) & 8)) & ~1) | ((temp_r3 >> 6U) & 1)) & ~0x20) | ((temp_r3 >> 2U) & 0x20));
+        return (u8) (((((((((((((((temp_r3 << 2) & 4) | (temp_r3 & 2 & ~4)) & ~0x40) | ((temp_r3 << 4) & 0x40)) & ~0x80) | ((temp_r3 << 4) & 0x80)) & ~0x10) | (temp_r3 & 0x10)) & ~8) | ((temp_r3 >> 2U) & 8)) & ~1) | ((temp_r3 >> 6U) & 1)) & ~0x20) | ((temp_r3 >> 2U) & 0x20));
     default:
         return temp_r3;
     }
 }
 
+#pragma push
+#pragma optimize_for_size on
 s32 fn_80145820(s32 arg0, s32 arg1, M2C_UNK arg_sp0) {
     s32 sp9[5];
     u8 sp8;
@@ -178,7 +180,8 @@ s32 fn_80145820(s32 arg0, s32 arg1, M2C_UNK arg_sp0) {
                     temp_r8 = var_r4 + 1;
                     temp_r28 = ((temp_r0 << 4) | (temp_r0 >> 0x1CU)) + temp_r9;
                     temp_r27 = temp_r8 >> 0x1FU;
-                    temp_r7_2 = (temp_r8 << 0x1C) - temp_r27;
+                    temp_r7_2 = (temp_r8 << 0x1C);
+                    temp_r7_2 -= temp_r27;
                     temp_r0_2 = var_r4 + 2;
                     temp_r11 = var_r4 + 3;
                     (&sp8)[temp_r28] += M2C_FIELD(var_r5, u8 *, 0);
@@ -263,15 +266,14 @@ s32 fn_80145820(s32 arg0, s32 arg1, M2C_UNK arg_sp0) {
     } while (var_ctr_3 != 0);
     memcpy((void *)(arg0), &sp8, 0x10);
     var_r24 = 0x10;
-loop_22:
-    if (var_r24 < arg1) {
+    while (var_r24 < arg1) {
         temp_r23 = (unsigned char *)(arg0 + var_r24);
         M2C_FIELD(temp_r23, u8 *, 0) = fn_80145680(M2C_FIELD(temp_r23, u8 *, -1), M2C_FIELD(temp_r23, u8 *, 0));
         var_r24 += 1;
-        goto loop_22;
     }
     return 0;
 }
+#pragma pop
 
 
 #pragma push

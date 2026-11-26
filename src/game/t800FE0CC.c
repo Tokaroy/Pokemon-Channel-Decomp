@@ -6,7 +6,7 @@ M2C_UNK HSD_AObjRemove();
 M2C_UNK HSD_RObjRemoveAll();
 M2C_UNK __assert(M2C_UNK *, M2C_UNK, M2C_UNK *);
 M2C_UNK HSD_Panic(M2C_UNK *, M2C_UNK, void *);
-extern M2C_UNK lbl_802A97A8;
+extern M2C_UNK lbl_802A97A8[];
 extern M2C_UNK lbl_80350180;
 extern M2C_UNK lbl_8035018C;
 M2C_UNK HSD_VecFree();
@@ -16,14 +16,14 @@ u32 HSD_IDGetDataFromTable();
 extern u32 lbl_80350C70;
 extern s32 lbl_80350C74;
 extern s32 lbl_80350C84;
-M2C_UNK hsdInitClassInfo(M2C_UNK *, M2C_UNK *, void *, void *, M2C_UNK, M2C_UNK);
-extern M2C_UNK HSD_JObjMakeMatrix;
-extern M2C_UNK fn_800F9F94;
-extern M2C_UNK fn_800FB4AC;
-extern M2C_UNK JObjInit;
-extern M2C_UNK lbl_802AA3D0;
+void hsdInitClassInfo();
+extern M2C_UNK HSD_JObjMakeMatrix[];
+extern M2C_UNK fn_800F9F94[];
+extern M2C_UNK fn_800FB4AC[];
+extern M2C_UNK JObjInit[];
+extern M2C_UNK lbl_802AA3D0[];
 M2C_UNK HSD_ObjAllocInit(M2C_UNK *, M2C_UNK, M2C_UNK);
-extern M2C_UNK lbl_8031D2D0;
+extern M2C_UNK lbl_8031D2D0[];
 M2C_UNK GXSetVtxDesc(M2C_UNK, M2C_UNK);
 M2C_UNK GXSetVtxAttrFmt(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 M2C_UNK GXSetCurrentMtx(M2C_UNK);
@@ -34,7 +34,7 @@ M2C_UNK PSMTXCopy(void *, void *);
 void PSVECScale();
 f32 PSVECMag();
 f32 PSVECCrossProduct();
-extern M2C_UNK lbl_801DA8D8;
+extern M2C_UNK lbl_801DA8D8[];
 extern f32 lbl_80351FA8;
 extern f32 lbl_80351FAC;
 extern f32 lbl_80351FB0;
@@ -127,28 +127,28 @@ void fn_800FE0CC(u32 arg0) {
     if (arg0 == (u32) lbl_80350C70) {
         lbl_80350C70 = 0U;
     }
-    if (arg0 == (s32)(&lbl_802A97A8)) {
+    if (arg0 == (s32)(lbl_802A97A8)) {
         lbl_80350C74 = 0;
         lbl_80350C84 = 0;
     }
-    M2C_FIELD(M2C_FIELD(&lbl_802A97A8, u8 **, 0x14), M2C_UNK (**)(u8 *), 0x38)(M2C_FIELD(&lbl_802A97A8, u8 **, 0x14));
+    M2C_FIELD(M2C_FIELD(lbl_802A97A8, u8 **, 0x14), M2C_UNK (**)(u8 *), 0x38)(M2C_FIELD(lbl_802A97A8, u8 **, 0x14));
 }
 
 void fn_800FE130(void) {
-    M2C_FIELD(&lbl_802A97A8, M2C_UNK **, 0x2C) = &JObjInit;
-    hsdInitClassInfo(&lbl_802A97A8, &lbl_802AA3D0, &lbl_802A97A8 + 0x39C, &lbl_802A97A8 + 0x3B4, 0x54, 0x88);
-    /* draft: did not compile: M2C_FIELD(&lbl_802A97A8, M2C_UNK (**)(), 0x30) = JObjRelease; */
-    /* draft: did not compile: M2C_FIELD(&lbl_802A97A8, M2C_UNK (**)(), 0x38) = fn_800FE0CC; */
-    M2C_FIELD(&lbl_802A97A8, M2C_UNK **, 0x40) = &HSD_JObjMakeMatrix;
-    /* draft: did not compile: M2C_FIELD(&lbl_802A97A8, M2C_UNK (**)(), 0x44) = HSD_JObjMakePositionMtx; */
-    /* draft: did not compile: M2C_FIELD(&lbl_802A97A8, M2C_UNK (**)(), 0x48) = HSD_JObjDispSub; */
-    M2C_FIELD(&lbl_802A97A8, M2C_UNK **, 0x3C) = &fn_800FB4AC;
-    /* draft: did not compile: M2C_FIELD(&lbl_802A97A8, M2C_UNK (**)(), 0x4C) = JObjReleaseChild; */
-    M2C_FIELD(&lbl_802A97A8, M2C_UNK **, 0x50) = &fn_800F9F94;
+    hsdInitClassInfo(lbl_802A97A8, lbl_802AA3D0, (s32) ((u8 *)lbl_802A97A8 + 0x39C), (s32) ((u8 *)lbl_802A97A8 + 0x3B4), 0x54, 0x88);
+    M2C_FIELD(lbl_802A97A8, M2C_UNK **, 0x2C) = JObjInit;
+    M2C_FIELD(lbl_802A97A8, M2C_UNK **, 0x30) = (long *)(JObjRelease);
+    M2C_FIELD(lbl_802A97A8, void (**)(u32), 0x38) = fn_800FE0CC;
+    M2C_FIELD(lbl_802A97A8, M2C_UNK **, 0x40) = HSD_JObjMakeMatrix;
+    M2C_FIELD(lbl_802A97A8, M2C_UNK **, 0x44) = (long *)(HSD_JObjMakePositionMtx);
+    M2C_FIELD(lbl_802A97A8, M2C_UNK **, 0x48) = (long *)(HSD_JObjDispSub);
+    M2C_FIELD(lbl_802A97A8, M2C_UNK **, 0x3C) = fn_800FB4AC;
+    M2C_FIELD(lbl_802A97A8, M2C_UNK **, 0x4C) = (long *)(JObjReleaseChild);
+    M2C_FIELD(lbl_802A97A8, M2C_UNK **, 0x50) = fn_800F9F94;
 }
 
 void HSD_ZListInitAllocData(void) {
-    HSD_ObjAllocInit(&lbl_8031D2D0, 0x48, 4);
+    HSD_ObjAllocInit(lbl_8031D2D0, 0x48, 4);
 }
 
 void HSD_StateInitDirect(s32 arg0, s32 arg1) {
@@ -227,9 +227,9 @@ void mkVBillBoardMtx(void *arg0, void *arg1, void *arg2) {
         PSVECScale((s32) sp4C, (s32) sp28, lbl_80351FC8 / (lbl_80351FAC + PSVECMag(sp4C)));
         PSVECCrossProduct(sp1C, sp28, (s32) sp40);
     } else {
-        sp10[0] = M2C_FIELD(&lbl_801DA8D8, s32 *, 0);
-        sp10[1] = M2C_FIELD(&lbl_801DA8D8, s32 *, 4);
-        sp10[2] = M2C_FIELD(&lbl_801DA8D8, s32 *, 8);
+        sp10[0] = M2C_FIELD(lbl_801DA8D8, s32 *, 0);
+        sp10[1] = M2C_FIELD(lbl_801DA8D8, s32 *, 4);
+        sp10[2] = M2C_FIELD(lbl_801DA8D8, s32 *, 8);
         PSVECCrossProduct(sp1C, sp10, (s32) sp40);
     }
     temp_f1_9 = PSVECMag(sp40);

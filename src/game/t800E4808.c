@@ -64,8 +64,8 @@ void fn_800E4808(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 *temp_r11;
 
     temp_r11 = (long *)(((s32)gx) + ((arg0 * 8) + 0x1B0));
-    *temp_r11 = (*temp_r11 & 0xFFFFFFFC) | arg1;
     *temp_r11 = (*temp_r11 & 0xFFFFFFF3) | (arg2 * 4);
+    *temp_r11 = (*temp_r11 & 0xFFFFFFFC) | arg1;
     temp_r10 = (long *)(((s32)gx) + ((((arg0 * 2) + 1) * 4) + 0x1B0));
     *(s8 *)0xCC008000 = 0x61;
     *(s8 *)0xCC008000 = (s32) *temp_r11;

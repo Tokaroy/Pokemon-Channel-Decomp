@@ -75,11 +75,11 @@ void fn_80120E14(void *arg0, void *arg1);
 void fn_8011FDDC(void *arg0, void *arg1, M2C_UNK arg_sp0) {
     u32 sp8;
     s32 var_r31;
-    u32 var_r28;
-    u32 temp_r0;
+    s32 temp_r30;
+    s8 temp_r0;
     u32 temp_r3;
     u8 temp_r6_2;
-    s32 temp_r30;
+    u32 var_r28;
 
     temp_r30 = M2C_FIELD(arg0, s32 *, 0x154);
     sp8 = (u32) M2C_FIELD(arg1, u32 *, 4) >> 0x10U;
@@ -94,16 +94,20 @@ void fn_8011FDDC(void *arg0, void *arg1, M2C_UNK arg_sp0) {
     }
     var_r28 = ((u32) (M2C_FIELD(arg0, s32 *, 0x154) * (u8) ((M2C_FIELD(arg1, u32 *, 0)) >> 8U)) >> 7U);
     var_r28 += ((M2C_FIELD(arg1, u32 *, 0)) & 0xFF0000);
-    var_r28 = var_r28 <= 0x7F0000U ? var_r28 : 0x7F0000;
+    if (var_r28 <= 0x7F0000U) {
+        var_r28 = var_r28;
+    } else {
+        var_r28 = 0x7F0000;
+    }
     if (((((M2C_FIELD(arg1, u32 *, 0)) >> 0x18U) & ~0xFF00) | ((M2C_FIELD(arg1, u32 *, 4) << 8) & 0xFF00)) != -1U) {
-        /* draft: did not compile: temp_r3 = fn_8011E60C(); */
+        temp_r3 = (unsigned long)(fn_8011E60C());
         if (temp_r3 != 0U) {
             temp_r0 = var_r28 >> 0x10U;
             if (temp_r0 < 0x7FU) {
                 /* draft: did not compile: temp_r6_2 = *(temp_r3 + temp_r0); */
                 var_r28 = (var_r28 * (M2C_FIELD((temp_r3 + temp_r0), u8 *, 1) - temp_r6_2)) + ((temp_r6_2 << 0x10) & 0xFF0000);
             } else {
-                /* draft: did not compile: var_r28 = *(temp_r3 + temp_r0) << 0x10; */
+                var_r28 = *(((u8 *)temp_r3) + temp_r0) << 0x10;
             }
         }
     }

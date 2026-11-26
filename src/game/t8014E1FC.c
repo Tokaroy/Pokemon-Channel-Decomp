@@ -59,61 +59,56 @@ void snprintf(u32 arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 ar
 
 void __str2dec(void *arg0, u8 *arg1, s16 arg2) {
     s32 temp_r0;
-    s8 var_r6;
     u8 *var_r4;
     u8 *var_r5;
     u8 *var_r5_2;
-    u8 temp_r4;
-    u8 temp_r4_2;
     u8 temp_r5;
     u8 temp_r5_2;
     u8 *temp_r6;
+    s32 var_r6;
 
     var_r4 = arg1;
     M2C_FIELD(arg0, s16 *, 2) = arg2;
     var_r6 = 0;
     M2C_FIELD(arg0, s8 *, 0) = 0;
-loop_2:
-    if ((var_r6 < 0x24) && ((s8) *var_r4 != 0)) {
+    while ((var_r6 < 0x24) && ((s8) *var_r4 != 0)) {
         temp_r5 = *var_r4;
         temp_r0 = var_r6 + 5;
         var_r4 += 1;
         var_r6 += 1;
         /* draft: did not compile: *(arg0 + temp_r0) = temp_r5 - 0x30; */
-        goto loop_2;
     }
     M2C_FIELD(arg0, s8 *, 4) = var_r6;
-    temp_r5_2 = *var_r4;
-    if (((s8) temp_r5_2 != 0) && ((s8) temp_r5_2 >= 5)) {
+    if (((s8) (temp_r5_2 = *var_r4) != 0) && ((s8) temp_r5_2 >= 5)) {
         var_r5 = var_r4 + 1;
-loop_9:
-        temp_r4 = *var_r5;
-        if ((s8) temp_r4 == 0) {
-            if (M2C_FIELD((((s32)arg0) + var_r6), u8 *, 4) & 1) {
-                goto block_11;
-            }
-        } else {
-            if ((s8) temp_r4 == 0x30) {
-                var_r5 += 1;
-                goto loop_9;
-            }
+        while (1) {
+            if ((s8) (*var_r5) == 0) {
+                if (M2C_FIELD((((s32)arg0) + var_r6), u8 *, 4) & 1) {
+                    goto block_11;
+                }
+            } else {
+                if ((s8) 0x30 == (*var_r5)) {
+                    var_r5 += 1;
+                    continue;
+                }
 block_11:
-            temp_r6 = (unsigned char *)(((s32)arg0) + 5);
-            var_r5_2 = temp_r6 + ((u8) M2C_FIELD(arg0, s8 *, 4) - 1);
-loop_12:
-            temp_r4_2 = *var_r5_2;
-            if (temp_r4_2 < 9U) {
-                *var_r5_2 = temp_r4_2 + 1;
-                return;
+                temp_r6 = (unsigned char *)(((s32)arg0) + 5);
+                var_r5_2 = temp_r6 + ((u8) M2C_FIELD(arg0, s8 *, 4) - 1);
+                while (1) {
+                    if ((*var_r5_2) < 9U) {
+                        *var_r5_2 = (*var_r5_2) + 1;
+                        return;
+                    }
+                    if (var_r5_2 == temp_r6) {
+                        *var_r5_2 = 1;
+                        M2C_FIELD(arg0, s16 *, 2) = (s16) (M2C_FIELD(arg0, s16 *, 2) + 1);
+                        return;
+                    }
+                    *var_r5_2 = 0;
+                    var_r5_2 -= 1;
+                }
             }
-            if (var_r5_2 == temp_r6) {
-                *var_r5_2 = 1;
-                M2C_FIELD(arg0, s16 *, 2) = (s16) (M2C_FIELD(arg0, s16 *, 2) + 1);
-                return;
-            }
-            *var_r5_2 = 0;
-            var_r5_2 -= 1;
-            goto loop_12;
+            break;
         }
     }
 }

@@ -12,7 +12,7 @@ the first line; the headers it needs are in `include/ref/<project>/`.
 | [bfbbdecomp/tssm](https://github.com/bfbbdecomp/tssm) | CC0-1.0 | 1 | [license](include/ref/bfbbdecomp_tssm/LICENSE) |
 | [doldecomp/mkdd](https://github.com/doldecomp/mkdd) | CC0-1.0 | 1 | [license](include/ref/doldecomp_mkdd/LICENSE) |
 | [doldecomp/ttyd](https://github.com/doldecomp/ttyd) | MIT | 19 | [license](include/ref/doldecomp_ttyd/LICENSE) |
-| [dougchansan/pkmn-colosseum](https://github.com/dougchansan/pkmn-colosseum) | MIT | 54 | [license](include/ref/dougchansan_pkmn-colosseum/LICENSE) |
+| [dougchansan/pkmn-colosseum](https://github.com/dougchansan/pkmn-colosseum) | MIT | 55 | [license](include/ref/dougchansan_pkmn-colosseum/LICENSE) |
 | [mariopartyrd/marioparty4](https://github.com/mariopartyrd/marioparty4) | CC0-1.0 | 14 | [license](include/ref/mariopartyrd_marioparty4/LICENSE) |
 | [projectPiki/pikmin](https://github.com/projectPiki/pikmin) | CC0-1.0 | 10 | [license](include/ref/projectPiki_pikmin/LICENSE) |
 | [roeming/mssb-dtk](https://github.com/roeming/mssb-dtk) | CC0-1.0 | 9 | [license](include/ref/roeming_mssb-dtk/LICENSE) |

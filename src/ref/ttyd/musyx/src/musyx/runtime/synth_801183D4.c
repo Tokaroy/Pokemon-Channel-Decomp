@@ -107,14 +107,19 @@ void synthHandle(u32 deltaTime) {
   u32 i;                 // r29
   u32 s;                 // r30
   SYNTHMasterFader* smf; // r31
-  u32 testFlag;          // r27
+  s32 testFlag;          // r27
 
-  if (synthInfo.numSamples == 0) {
-    return;
+  switch (synthInfo.numSamples) {
+
+  case 0:
+        return;
+
+      break;
+
   }
 
-  macHandle(deltaTime);
   HandleVoices();
+  macHandle(deltaTime);
 
   if (hwGetTimeOffset() == 0) {
     if ((synthMasterFaderActiveFlags | synthMasterFaderPauseActiveFlags) != 0) {

@@ -85,8 +85,6 @@ s32 scr_DisablePokemonMiniController(s32 arg0);
 s32 scr_EnablePokemonMiniController(s32 arg0);
 s32 scr_SetPokemonMiniVolume(s32 arg0);
 
-#pragma push
-#pragma peephole off
 s32 scr_method_setProperty(void *arg0) {
     u8 *sp10;                                     /* compiler-managed */
     s32 spC[3];
@@ -110,7 +108,7 @@ s32 scr_method_setProperty(void *arg0) {
     u8 *temp_r4_4;
 
     M2C_FIELD(spC, u8 *, 0x8) = 0;
-    if (fn_8007F61C(arg0) != 0) {
+    if (fn_8007F61C((s32)arg0) != 0) {
         temp_r30 = Scr_PopInt((s32) arg0);
         switch ((s32) M2C_FIELD(spC, u8 *, 0x8)) {                       /* switch 1; irregular */
         case 3:                                     /* switch 1 */
@@ -212,7 +210,7 @@ s32 scr_method_setProperty(void *arg0) {
         string_dtor(spC, -1);
     }
     temp_r29 = Scr_PopInt((s32) arg0);
-    method_setProperty(Scr_PopObject(arg0), temp_r29, &sp10);
+    method_setProperty(Scr_PopObject(arg0), temp_r29);
     Scr_PushInt(arg0, 0);
     switch ((s32) M2C_FIELD(spC, u8 *, 0x8)) {                           /* switch 4; irregular */
     case 3:                                         /* switch 4 */
@@ -243,18 +241,17 @@ s32 scr_method_setProperty(void *arg0) {
     M2C_FIELD(spC, u8 *, 0x8) = 0;
     return 0;
 }
-#pragma pop
 
 s32 scr_method_getProperty(void *arg0) {
     f32 var_f1;
-    s32 temp_r30;
     s32 var_r4;
     s32 var_r4_2;
-    u8 temp_r0;
+    s32 temp_r0;
     u8 *temp_r31;
     u8 *temp_r3;
+    s32 temp_r30;
 
-    temp_r31 = fn_80080710((s32) arg0);
+    temp_r31 = fn_80080710();
     temp_r30 = Scr_PopInt((s32) arg0);
     temp_r3 = fn_8007A5D0(Scr_PopObject(arg0), temp_r30);
     if (temp_r3 != NULL) {
@@ -274,7 +271,7 @@ s32 scr_method_getProperty(void *arg0) {
             } else {
                 var_f1 = 0.0f;
             }
-            Scr_PushFloat(arg0, var_f1);
+            Scr_PushFloat(arg0);
             break;
         case 3:
             if (temp_r0 == 3) {
@@ -296,7 +293,7 @@ s32 scr_method_doesPropertyExist(s32 arg0) {
 
     temp_r31 = (long)(Scr_PopInt());
     Scr_PopObject_0400((void *)(arg0));
-    Scr_PushInt(arg0, fn_8007A5D0(temp_r31) != 0);
+    Scr_PushInt(arg0, (u16)fn_8007A5D0(temp_r31) != 0);
     return 0;
 }
 
@@ -355,7 +352,7 @@ s32 scr_method_getOriginalPosY(s32 arg0) {
 
     Scr_PopObject_0400();
     fn_80074FD8(&sp8);
-    Scr_PushFloat(arg0, spC);
+    Scr_PushFloat(arg0);
     return 0;
 }
 
@@ -365,7 +362,7 @@ s32 scr_method_getOriginalPosZ(s32 arg0) {
 
     Scr_PopObject_0400();
     fn_80074FD8(&sp8);
-    Scr_PushFloat(arg0, sp10);
+    Scr_PushFloat(arg0);
     return 0;
 }
 
@@ -383,7 +380,7 @@ s32 scr_method_getOriginalRotateY(s32 arg0) {
 
     Scr_PopObject_0400();
     fn_8007554C(&sp8);
-    Scr_PushFloat(arg0, spC);
+    Scr_PushFloat(arg0);
     return 0;
 }
 
@@ -393,15 +390,15 @@ s32 scr_method_getOriginalRotateZ(s32 arg0) {
 
     Scr_PopObject_0400();
     fn_8007554C(&sp8);
-    Scr_PushFloat(arg0, sp10);
+    Scr_PushFloat(arg0);
     return 0;
 }
 
 s32 scr_method_playSound(s32 arg0) {
+    s32 var_r31;
     f32 var_f31;
     s32 temp_r30;
     s32 temp_r3;
-    s32 var_r31;
 
     temp_r3 = Scr_FetchInt();
     var_f31 = 2000.0f;
@@ -445,10 +442,10 @@ s32 scr_method_recalcSound(void *arg0) {
 }
 
 s32 scr_method_playSoundEnv(s32 arg0) {
+    s32 var_r31;
     f32 var_f31;
     s32 temp_r30;
     s32 temp_r3;
-    s32 var_r31;
 
     temp_r3 = Scr_FetchInt();
     var_f31 = 2000.0f;
@@ -466,10 +463,10 @@ s32 scr_method_playSoundEnv(s32 arg0) {
 }
 
 s32 fn_80091058(s32 arg0, u8 arg1, s32 arg2) {
-    s32 sp10;
-    s32 spC;
-    s32 sp20;
-    s32 sp1C;
+    u32 sp10;
+    u32 spC;
+    u32 sp20;
+    u32 sp1C;
     f32 sp18;
     f32 sp8[4];
     f32 var_f31;
@@ -493,9 +490,7 @@ s32 fn_80091058(s32 arg0, u8 arg1, s32 arg2) {
         }
         temp_r4 = M2C_FIELD(temp_r3, s32 *, 0x14);
         var_r3 = 0;
-        if (!(temp_r4 & 0x800000) && (temp_r4 & 0x40)) {
-            var_r3 = 1;
-        }
+        var_r3 = !(!(temp_r4 & 0x800000) && (temp_r4 & 0x40)) ? var_r3 : 1;
         if (var_r3 != 0) {
             HSD_JObjSetupMatrixSub(temp_r3);
         }

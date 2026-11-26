@@ -3,7 +3,7 @@
 
 extern u32 lbl_80350380;
 M2C_UNK exit(M2C_UNK);
-extern M2C_UNK lbl_80349F58;
+extern M2C_UNK lbl_80349F58[];
 extern M2C_UNK lbl_801DAE98;
 extern f64 lbl_80350390;
 extern f64 lbl_80350398;
@@ -54,10 +54,11 @@ s32 fn_80151820(s32 arg0) {
     if ((arg0 < 1) || (arg0 > 6)) {
         return -1;
     }
-    temp_r3 = (u8 *)&lbl_80349F58 + (arg0 * 4);
+    temp_r3 = (u8 *)lbl_80349F58;
+    temp_r3 += (arg0 * 4);
     temp_r31 = M2C_FIELD(temp_r3, M2C_UNK (**)(s32), -4);
     if (temp_r31 != (M2C_UNK (*)(s32))1U) {
-        *(temp_r3 - 4) = 0;
+        *(s32 *)(((u8 *)temp_r3) - 4) = 0;
     }
     if ((temp_r31 == (M2C_UNK (*)(s32))1U) || ((temp_r31 == NULL) && (arg0 == 1))) {
         return 0;

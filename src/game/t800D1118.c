@@ -25,7 +25,7 @@ M2C_UNK OSGetArenaHi();
 M2C_UNK OSReport();
 M2C_UNK OSSetArenaHi(s32);
 extern M2C_UNK bb2Buf_8031C7D8;
-M2C_UNK OSClearContext(M2C_UNK *, s32);
+M2C_UNK OSClearContext();
 M2C_UNK OSSetCurrentContext(M2C_UNK *);
 M2C_UNK SIRefreshSamplingRate();
 u32 getCurrentFieldEvenOdd();
@@ -108,24 +108,23 @@ void setVerticalRegs(u16 arg0, u16 arg1, u8 arg2, u16 arg3, s32 arg4, s32 arg5, 
  /* draft: stub */
 
 void fn_800D1118(M2C_UNK *arg1) {
-    M2C_UNK sp18;
+    u32 temp_r4_5;
     s32 temp_r27;
     s32 temp_r4_4;
     s32 temp_r6_2;
-    int var_r4;
+    s8 var_r4;
     s32 var_r4_2;
     s32 var_r7;
     u16 temp_r4;
     u16 temp_r4_2;
     u16 temp_r4_3;
     u16 temp_r6;
-    u32 temp_r4_5;
+    M2C_UNK sp18;
     u64 temp_r3;
     u64 temp_ret;
 
     var_r7 = 0;
-    temp_r6 = M2C_FIELD((void *)0xCC002000, u16 *, 0x30);
-    if (temp_r6 & 0x8000) {
+    if ((temp_r6 = M2C_FIELD((void *)0xCC002000, u16 *, 0x30)) & 0x8000) {
         M2C_FIELD((void *)0xCC002000, u16 *, 0x30) = (u16) (temp_r6 & 0xFFFF7FFF);
         var_r7 = 1;
     }
@@ -157,23 +156,17 @@ void fn_800D1118(M2C_UNK *arg1) {
     }
     if ((u32) lbl_80350A08 != 0U) {
         if (((u32) lbl_80350A30 != 1U) || (getCurrentFieldEvenOdd() != 0U)) {
-loop_21:
-            if (((lbl_80350A3C ^ 0) | (lbl_80350A38 ^ 0)) != 0) {
+            while (((lbl_80350A3C ^ 0) | (lbl_80350A38 ^ 0)) != 0) {
                 temp_r27 = lbl_80350A3C;
-                var_r4 = CLZ((u32) __shr2u(lbl_80350A38, temp_r27, 0x20));
-                if (var_r4 < 0x20) {
-
-                } else {
-                    var_r4 = CLZ(temp_r27 & ~0) + 0x20;
-                }
-                temp_r6_2 = var_r4 * 2;
+                var_r4 = (var_r4 = CLZ((u32) __shr2u(lbl_80350A38, temp_r27, 0x20))) < 0x20 ? var_r4 : CLZ(temp_r27 & ~0) + 0x20;
+                temp_r6_2 = 2;
+                temp_r6_2 *= var_r4;
                 /* draft: did not compile: *(0xCC002000 + temp_r6_2) = (u16) M2C_FIELD((&lbl_8031C848 + temp_r6_2), u16 *, 0x78); */
                 temp_ret = __shl2i(0, 1, 0x3F - var_r4, temp_r6_2);
                 temp_r3 = temp_ret;
                 temp_r4_5 = (u32) temp_ret;
                 lbl_80350A3C &= ~(temp_r4_5 | temp_r4_5);
                 lbl_80350A38 &= ~(temp_r3 | temp_r3);
-                goto loop_21;
             }
             lbl_80350A30 = 0U;
             var_r4_2 = 1;
@@ -189,7 +182,7 @@ loop_21:
         }
     }
     if (((M2C_UNK (*)(s32)) lbl_80350A18) != NULL) {
-        OSClearContext((long *)(&sp18), (long)(0));
+        OSClearContext((long *)(&sp18));
         /* draft: did not compile: lbl_80350A18(lbl_80350A04); */
     }
     OSWakeupThread(&lbl_80350A0C);

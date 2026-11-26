@@ -17,7 +17,7 @@ extern f64 lbl_80352080;
 extern f32 lbl_80352088;
 extern f32 lbl_8035208C;
 extern f32 lbl_80352090;
-M2C_UNK PSMTXCopy(f32 *, void *, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
+M2C_UNK PSMTXCopy();
 extern f32 lbl_80352098;
 extern f32 lbl_8035209C;
 f64 cos(f32);
@@ -45,7 +45,7 @@ M2C_UNK PSMTXScale(f32, f32, f32);
 M2C_UNK PSMTXQuat(M2C_UNK *, s32);
 s32 fn_80105930(M2C_UNK *);
 M2C_UNK __assert(M2C_UNK *, M2C_UNK, M2C_UNK *);
-extern M2C_UNK lbl_8031EBA8;
+extern M2C_UNK lbl_8031EBA8[];
 extern M2C_UNK lbl_803501F0;
 extern M2C_UNK lbl_803501F8;
 M2C_UNK HSD_ObjFree(M2C_UNK *, u32, M2C_UNK *);
@@ -92,7 +92,7 @@ s32 HSD_MtxInverseConcat(void *arg0, void *arg1, void *arg2) {
     f32 temp_f11;
     f32 temp_f11_2;
     f32 temp_f12;
-    f32 temp_f12_2;
+    f32 temp_f4_2;
     f32 temp_f13;
     f32 temp_f13_2;
     f32 temp_f13_3;
@@ -122,7 +122,7 @@ s32 HSD_MtxInverseConcat(void *arg0, void *arg1, void *arg2) {
     f32 temp_f3_2;
     f32 temp_f3_3;
     f32 temp_f4;
-    f32 temp_f4_2;
+    f32 temp_f12_2;
     f32 temp_f4_3;
     f32 temp_f5;
     f32 temp_f5_2;
@@ -207,7 +207,7 @@ s32 HSD_MtxInverseConcat(void *arg0, void *arg1, void *arg2) {
         sp8[3] = temp_f2_3;
         sp8[7] = temp_f1_3;
         sp8[11] = temp_f8_2 + ((temp_f2_2 * temp_f24_4) + temp_f3_3);
-        PSMTXCopy(sp8, arg2, temp_f1_3, temp_f2_3, temp_f3_3, temp_f4_3, temp_f5_3, temp_f9_3, temp_f10_5, temp_f11_2, temp_f12_2, temp_f13_3);
+        PSMTXCopy(sp8, arg2, temp_f1_3, temp_f2_3, temp_f3_3, temp_f4_3, temp_f5_3, temp_f9_3, temp_f10_5, temp_f11_2, temp_f12_2);
     } else {
         M2C_FIELD(arg2, f32 *, 0) = (f32) ((temp_f0_2 * M2C_FIELD(arg1, f32 *, 0x20)) + ((temp_f3_2 * M2C_FIELD(arg1, f32 *, 0)) + (temp_f4_2 * M2C_FIELD(arg1, f32 *, 0x10))));
         M2C_FIELD(arg2, f32 *, 4) = (f32) ((temp_f0_2 * M2C_FIELD(arg1, f32 *, 0x24)) + ((temp_f3_2 * M2C_FIELD(arg1, f32 *, 4)) + (temp_f4_2 * M2C_FIELD(arg1, f32 *, 0x14))));
@@ -226,7 +226,7 @@ s32 HSD_MtxInverseConcat(void *arg0, void *arg1, void *arg2) {
 }
 
 void fn_80104500(void *arg0, void *arg1) {
-    f32 sp10;
+    f32 var_f31;
     f32 spC;
     f32 sp8;
     f32 temp_f0;
@@ -252,7 +252,7 @@ void fn_80104500(void *arg0, void *arg1) {
     f32 var_f0_4;
     f32 var_f0_5;
     f32 var_f30;
-    f32 var_f31;
+    f32 sp10;
     f64 temp_f2_10;
     f64 temp_f2_11;
     f64 temp_f2_12;
@@ -266,7 +266,8 @@ void fn_80104500(void *arg0, void *arg1) {
     temp_f2 = M2C_FIELD(arg0, f32 *, 0);
     temp_f0 = M2C_FIELD(arg0, f32 *, 0x10);
     temp_f3 = M2C_FIELD(arg0, f32 *, 0x20);
-    var_f0 = (temp_f3 * temp_f3) + ((temp_f2 * temp_f2) + (temp_f0 * temp_f0));
+    var_f0 = (temp_f3 * temp_f3);
+    var_f0 += ((temp_f0 * temp_f0) + (temp_f2 * temp_f2));
     if (var_f0 > 0.0f) {
         temp_f2_2 = __frsqrte(var_f0);
         temp_f2_3 = 0.5 * temp_f2_2 * -(((f64) var_f0 * (temp_f2_2 * temp_f2_2)) - 3.0);
@@ -279,7 +280,8 @@ void fn_80104500(void *arg0, void *arg1) {
         temp_f2_5 = M2C_FIELD(arg0, f32 *, 4);
         temp_f1 = M2C_FIELD(arg0, f32 *, 0x14);
         temp_f4 = M2C_FIELD(arg0, f32 *, 0x24);
-        var_f31 = (temp_f4 * temp_f4) + ((temp_f2_5 * temp_f2_5) + (temp_f1 * temp_f1));
+        var_f31 = (temp_f4 * temp_f4);
+        var_f31 += ((temp_f2_5 * temp_f2_5) + (temp_f1 * temp_f1));
         if (var_f31 > 0.0f) {
             temp_f2_6 = __frsqrte(var_f31);
             temp_f2_7 = 0.5 * temp_f2_6 * -(((f64) var_f31 * (temp_f2_6 * temp_f2_6)) - 3.0);
@@ -291,7 +293,8 @@ void fn_80104500(void *arg0, void *arg1) {
             temp_f2_9 = M2C_FIELD(arg0, f32 *, 8);
             temp_f1_2 = M2C_FIELD(arg0, f32 *, 0x18);
             temp_f4_2 = M2C_FIELD(arg0, f32 *, 0x28);
-            var_f30 = (temp_f4_2 * temp_f4_2) + ((temp_f2_9 * temp_f2_9) + (temp_f1_2 * temp_f1_2));
+            var_f30 = (temp_f4_2 * temp_f4_2);
+            var_f30 += ((temp_f2_9 * temp_f2_9) + (temp_f1_2 * temp_f1_2));
             if (var_f30 > 0.0f) {
                 temp_f2_10 = __frsqrte(var_f30);
                 temp_f2_11 = 0.5 * temp_f2_10 * -(((f64) var_f30 * (temp_f2_10 * temp_f2_10)) - 3.0);
@@ -306,7 +309,7 @@ void fn_80104500(void *arg0, void *arg1) {
                 } else if (temp_f1_3 <= -1.0f) {
                     var_f0_2 = -1.5707964f;
                 } else {
-                    var_f0_2 = (f32) ArcSin(temp_f1_3, 1.0f);
+                    var_f0_2 = (f32) ArcSin(temp_f1_3);
                 }
                 M2C_FIELD(arg1, f32 *, 4) = var_f0_2;
                 if ((f32) cos((f64) M2C_FIELD(arg1, f32 *, 4)) >= 1.1754944e-38f) {
@@ -519,11 +522,11 @@ void fn_8010483C(void *arg0, void *arg1) {
 }
 
 void HSD_MkRotationMtx(void *arg0, void *arg1) {
-    f32 temp_f27;
-    f32 temp_f28;
-    f32 temp_f29;
-    f32 temp_f30;
     f32 temp_f31;
+    f32 temp_f30;
+    f32 temp_f29;
+    f32 temp_f28;
+    f32 temp_f27;
     f32 temp_f6;
     f32 temp_f7;
     f32 temp_f7_2;
@@ -565,7 +568,7 @@ void HSD_MtxSRT(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
     f32 var_f0;
     f32 temp_f4;
     f32 var_f5;
-    f32 temp_f12;
+    f32 var_f6;
     f32 var_f7;
     f32 var_f22;
     f32 temp_f21;
@@ -573,7 +576,7 @@ void HSD_MtxSRT(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
     f32 var_f9;
     f32 var_f10;
     f32 var_f11;
-    f32 var_f6;
+    f32 temp_f12;
 
     temp_f31 = (f32) sin(M2C_FIELD(arg2, f32 *, 0));
     temp_f30 = (f32) cos(M2C_FIELD(arg2, f32 *, 0));
@@ -632,7 +635,7 @@ void HSD_MtxSRT(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
 }
 
 void HSD_MtxSRTQuat(void *arg0, void *arg1, s32 arg2, void *arg3, void *arg4) {
-    s32 sp8[10];
+    s32 sp8[11];
     f32 temp_f0;
     f32 temp_f1;
     f32 temp_f2;
@@ -668,9 +671,9 @@ void HSD_MtxSRTQuat(void *arg0, void *arg1, s32 arg2, void *arg3, void *arg4) {
         M2C_FIELD(sp8, f32 *, 0x8) *= temp_f0 * var_f4;
         temp_f1 = M2C_FIELD(arg4, f32 *, 0);
         M2C_FIELD(sp8, f32 *, 0x10) *= temp_f1 * var_f7;
+        M2C_FIELD(sp8, f32 *, 0x18) *= M2C_FIELD(arg4, f32 *, 8) * var_f7;
         M2C_FIELD(sp8, f32 *, 0x20) *= temp_f1 * var_f8;
         M2C_FIELD(sp8, f32 *, 0x24) *= temp_f0 * var_f8;
-        M2C_FIELD(sp8, f32 *, 0x18) *= M2C_FIELD(arg4, f32 *, 8) * var_f7;
     }
     PSMTXConcat(sp8, arg0, arg0);
     M2C_FIELD(arg0, f32 *, 0xC) = (f32) M2C_FIELD(arg3, f32 *, 0);
@@ -696,7 +699,7 @@ void HSD_MtxScaledAdd(void *arg0, void *arg1, void *arg2, f32 farg0) {
 s32 HSD_FogAlloc(void) {
     s32 temp_r3;
 
-    temp_r3 = fn_80105930(&lbl_8031EBA8);
+    temp_r3 = fn_80105930(lbl_8031EBA8);
     if (temp_r3 == 0) {
         __assert(&lbl_803501F0, 0x377, &lbl_803501F8);
     }

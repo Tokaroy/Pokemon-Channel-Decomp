@@ -17,13 +17,13 @@ version where hovering a square shows the file name and how much of it matches.
 
 | | |
 |---|---|
-| Functions that match byte for byte | 2203 of 5264 |
-| Code matched (bytes in those functions) | 21.1% |
-| Overall similarity of the drafted code to the original ("fuzzy" match) | 70.4% |
+| Functions that match byte for byte | 2577 of 5264 |
+| Code matched (bytes in those functions) | 23.7% |
+| Overall similarity of the drafted code to the original ("fuzzy" match) | 76.2% |
 | Functions with a real name | 3106 of 5264 |
 | Complete files linked into the build | none yet |
 
-Last updated 2026-11-25.
+Last updated 2026-11-26.
 
 ## How this code was produced
 

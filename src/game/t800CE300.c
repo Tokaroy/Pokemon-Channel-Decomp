@@ -21,7 +21,7 @@ extern s32 BootInfo_80350980;
 extern void *FstStart_80350984;
 extern void *FstStringStart_80350988;
 extern s32 MaxEntryNum_8035098C;
-M2C_UNK OSPanic();
+M2C_UNK OSPanic(void *, ...);
 s32 tolower(s8);
 extern u32 __DVDLongFileNameFlag;
 extern M2C_UNK lbl_802A6D98;
@@ -45,14 +45,14 @@ M2C_UNK __fstLoad();
 extern s32 DVDInitialized_803509E0;
 extern s32 FirstTimeInBootrom_803509DC;
 extern s32 IDShouldBe_803509A4;
-extern M2C_UNK __DVDInterruptHandler;
+extern M2C_UNK __DVDInterruptHandler[];
 extern s32 __DVDVersion;
 extern void *bootInfo_803509A8;
-extern M2C_UNK BB2_8031C720;
-extern M2C_UNK lbl_802A6F54;
+extern M2C_UNK BB2_8031C720[];
+extern M2C_UNK lbl_802A6F54[];
 extern M2C_UNK lbl_8034FF84;
 M2C_UNK stateReady_800CF388();
-extern M2C_UNK DummyCommandBlock_8031C760;
+extern M2C_UNK DummyCommandBlock_8031C760[];
 extern M2C_UNK *executing_803509A0;
 extern s32 lbl_803509D4;
 M2C_UNK __DVDPrintFatalMessage();
@@ -156,7 +156,7 @@ void DVDInit(void) {
         __DVDInitWA();
         bootInfo_803509A8 = (void *)0x80000000;
         IDShouldBe_803509A4 = 0x80000000;
-        __OSSetInterruptHandler(0x15, &__DVDInterruptHandler);
+        __OSSetInterruptHandler(0x15, __DVDInterruptHandler);
         __OSUnmaskInterrupts(0x400);
         OSInitThreadQueue(&__DVDThreadQueue);
         *(s32 *)0xCC006000 = 0x2A;
@@ -167,7 +167,7 @@ void DVDInit(void) {
             __fstLoad();
             return;
         }
-        if ((u32) (temp_r3 + 0xF2EB0000) != -0x15A2U) {
+        if ((u32) (temp_r3 + 0xF2EB0000) != 0xEA5EU) {
             FirstTimeInBootrom_803509DC = 1;
         }
     }
@@ -176,10 +176,10 @@ void DVDInit(void) {
 
 void fn_800CE3F4(void) {
     lbl_803509E4 = (long)(fn_800CE3F4);
-    if ((u32) M2C_FIELD(bootInfo_803509A8, u32 *, 0x3C) < (u32) M2C_FIELD(&BB2_8031C720, u32 *, 8)) {
-        OSPanic(&lbl_8034FF84, 0x287, &lbl_802A6F54);
+    if ((u32) M2C_FIELD(bootInfo_803509A8, u32 *, 0x3C) < (u32) M2C_FIELD(BB2_8031C720, u32 *, 8)) {
+        OSPanic(&lbl_8034FF84, 0x287, lbl_802A6F54);
     }
-    DVDLowRead(M2C_FIELD(bootInfo_803509A8, s32 *, 0x38), (M2C_FIELD(&BB2_8031C720, u32 *, 8) + 0x1F) & 0xFFFFFFE0, M2C_FIELD(&BB2_8031C720, u32 *, 4), fn_800CE488);
+    DVDLowRead(M2C_FIELD(bootInfo_803509A8, s32 *, 0x38), (M2C_FIELD(BB2_8031C720, u32 *, 8) + 0x1F) & 0xFFFFFFE0, M2C_FIELD(BB2_8031C720, u32 *, 4), fn_800CE488);
 }
 
 #pragma push
@@ -197,10 +197,9 @@ void fn_800CE488(u32 arg0) {
         lbl_803509D4 = 0;
         __DVDFSInit();
         temp_r4 = executing_803509A0;
-        executing_803509A0 = &DummyCommandBlock_8031C760;
+        executing_803509A0 = DummyCommandBlock_8031C760;
         M2C_FIELD(temp_r4, s32 *, 0xC) = 0;
-        temp_r12 = M2C_FIELD(temp_r4, M2C_UNK (**)(M2C_UNK), 0x28);
-        if (temp_r12 != NULL) {
+        if ((temp_r12 = M2C_FIELD(temp_r4, M2C_UNK (**)(M2C_UNK), 0x28)) != NULL) {
             temp_r12(0);
         }
         stateReady_800CF388();
@@ -221,10 +220,9 @@ void cbForStateError_800CE514(u32 arg0) {
     }
     temp_r31 = executing_803509A0;
     __DVDPrintFatalMessage();
-    executing_803509A0 = &DummyCommandBlock_8031C760;
     FatalErrorFlag_803509B8 = 1;
-    temp_r12 = M2C_FIELD(temp_r31, M2C_UNK (**)(M2C_UNK, M2C_UNK *), 0x28);
-    if (temp_r12 != NULL) {
+    executing_803509A0 = DummyCommandBlock_8031C760;
+    if ((temp_r12 = M2C_FIELD(temp_r31, M2C_UNK (**)(M2C_UNK, M2C_UNK *), 0x28)) != NULL) {
         temp_r12(-1, temp_r31);
     }
     if ((u32) lbl_803509C0 != 0U) {

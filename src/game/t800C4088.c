@@ -59,7 +59,7 @@ M2C_UNK __OSUnhandledException(M2C_UNK, M2C_UNK);
 M2C_UNK ICFlashInvalidate();
 extern M2C_UNK lbl_8034FF34;
 extern M2C_UNK AlarmQueue_80350880;
-M2C_UNK PPCMtdec(s32);
+M2C_UNK PPCMtdec();
 u64 __div2i(s32, s32, s32, s32);
 M2C_UNK OSRestoreInterrupts(s32);
 M2C_UNK OSClearContext(M2C_UNK *);
@@ -121,11 +121,13 @@ void DCStoreRangeNoSync(s32 arg0, u32 arg1);
 
 
 void OSRegisterVersion(s32 arg0) {
-    OSReport(&lbl_8034FF34, arg0);
+    OSReport(lbl_8034FF34, arg0);
 }
 
 void OSInitAlarm(void) {
-    if (__OSGetExceptionHandler(8) != (s32)(DecrementerExceptionHandler)) {
+    u32 cmpv = __OSGetExceptionHandler(8);
+
+    if (cmpv != (s32)(DecrementerExceptionHandler)) {
         M2C_FIELD(&AlarmQueue_80350880, s32 *, 4) = 0;
         M2C_FIELD(&AlarmQueue_80350880, s32 *, 0) = 0;
         __OSSetExceptionHandler(8);
@@ -189,55 +191,55 @@ static void InsertAlarm(void *arg0, s32 arg2, s32 arg3, s32 arg4) {
     M2C_FIELD(arg0, s32 *, 0xC) = var_r30;
     M2C_FIELD(arg0, s32 *, 8) = var_r25;
     var_r6 = M2C_FIELD(&AlarmQueue_80350880, void **, 0);
-loop_13:
-    if (var_r6 == NULL) {
-        M2C_FIELD(arg0, void **, 0x14) = NULL;
-        M2C_FIELD(&AlarmQueue_80350880, void **, 4) = arg0;
-        M2C_FIELD(arg0, void **, 0x10) = (M2C_FIELD(&AlarmQueue_80350880, void **, 4));
-        if ((M2C_FIELD(&AlarmQueue_80350880, void **, 4)) != NULL) {
-            M2C_FIELD((M2C_FIELD(&AlarmQueue_80350880, void **, 4)), void **, 0x14) = arg0;
+    while (1) {
+        if (var_r6 == NULL) {
+            M2C_FIELD(arg0, void **, 0x14) = NULL;
+            M2C_FIELD(&AlarmQueue_80350880, void **, 4) = arg0;
+            M2C_FIELD(arg0, void **, 0x10) = (M2C_FIELD(&AlarmQueue_80350880, void **, 4));
+            if ((M2C_FIELD(&AlarmQueue_80350880, void **, 4)) != NULL) {
+                M2C_FIELD((M2C_FIELD(&AlarmQueue_80350880, void **, 4)), void **, 0x14) = arg0;
+                return;
+            }
+            M2C_FIELD(&AlarmQueue_80350880, void **, 0) = arg0;
+            temp_ret_3 = __OSGetSystemTime(var_r5);
+            M2C_FIELD(&AlarmQueue_80350880, void **, 4) = arg0;
+            temp_r6_2 = ((M2C_FIELD(arg0, s32 *, 8) - temp_ret_3) - !M2C_CARRY) ^ 0x80000000;
+            if (-((temp_r6_2 - temp_r6_2) - !M2C_CARRY) != 0) {
+                PPCMtdec();
+                return;
+            }
+            if (-((temp_r6_2 - temp_r6_2) - !M2C_CARRY) != 0) {
+                PPCMtdec(M2C_FIELD(arg0, s32 *, 0xC) - (u32) temp_ret_3);
+                return;
+            }
+            PPCMtdec(0x7FFFFFFF);
             return;
         }
-        M2C_FIELD(&AlarmQueue_80350880, void **, 0) = arg0;
-        temp_ret_3 = __OSGetSystemTime(var_r5);
-        M2C_FIELD(&AlarmQueue_80350880, void **, 4) = arg0;
-        temp_r6_2 = ((M2C_FIELD(arg0, s32 *, 8) - temp_ret_3) - !M2C_CARRY) ^ 0x80000000;
-        if (-((temp_r6_2 - temp_r6_2) - !M2C_CARRY) != 0) {
-            PPCMtdec(0);
+        var_r5 = M2C_FIELD(var_r6, s32 *, 0xC);
+        if (-((temp_r4_3 - temp_r4_3) - !M2C_CARRY) != 0) {
+            M2C_FIELD(arg0, void **, 0x10) = (void *) M2C_FIELD(var_r6, void **, 0x10);
+            M2C_FIELD(var_r6, void **, 0x10) = arg0;
+            M2C_FIELD(arg0, void **, 0x14) = var_r6;
+            temp_r3_3 = M2C_FIELD(arg0, void **, 0x10);
+            if (temp_r3_3 != NULL) {
+                M2C_FIELD(temp_r3_3, void **, 0x14) = arg0;
+                return;
+            }
+            M2C_FIELD(&AlarmQueue_80350880, void **, 0) = arg0;
+            temp_ret_4 = __OSGetSystemTime();
+            if (-(((temp_r6_3 = ((M2C_FIELD(arg0, s32 *, 8) - temp_ret_4) - !M2C_CARRY) ^ 0x80000000) - temp_r6_3) - !M2C_CARRY) != 0) {
+                PPCMtdec(0);
+                return;
+            }
+            if (-((temp_r6_3 - temp_r6_3) - !M2C_CARRY) != 0) {
+                PPCMtdec(M2C_FIELD(arg0, s32 *, 0xC) - temp_ret_4);
+                return;
+            }
+            PPCMtdec(0x7FFFFFFF);
             return;
         }
-        if (-((temp_r6_2 - temp_r6_2) - !M2C_CARRY) != 0) {
-            PPCMtdec(M2C_FIELD(arg0, s32 *, 0xC) - (u32) temp_ret_3);
-            return;
-        }
-        PPCMtdec(0x7FFFFFFF);
-        return;
+        var_r6 = M2C_FIELD(var_r6, void **, 0x14);
     }
-    var_r5 = M2C_FIELD(var_r6, s32 *, 0xC);
-    if (-((temp_r4_3 - temp_r4_3) - !M2C_CARRY) != 0) {
-        M2C_FIELD(arg0, void **, 0x10) = (void *) M2C_FIELD(var_r6, void **, 0x10);
-        M2C_FIELD(var_r6, void **, 0x10) = arg0;
-        M2C_FIELD(arg0, void **, 0x14) = var_r6;
-        temp_r3_3 = M2C_FIELD(arg0, void **, 0x10);
-        if (temp_r3_3 != NULL) {
-            M2C_FIELD(temp_r3_3, void **, 0x14) = arg0;
-            return;
-        }
-        M2C_FIELD(&AlarmQueue_80350880, void **, 0) = arg0;
-        temp_ret_4 = __OSGetSystemTime();
-        if (-(((temp_r6_3 = ((M2C_FIELD(arg0, s32 *, 8) - temp_ret_4) - !M2C_CARRY) ^ 0x80000000) - temp_r6_3) - !M2C_CARRY) != 0) {
-            PPCMtdec(0);
-            return;
-        }
-        if (-((temp_r6_3 - temp_r6_3) - !M2C_CARRY) != 0) {
-            PPCMtdec(M2C_FIELD(arg0, s32 *, 0xC) - temp_ret_4);
-            return;
-        }
-        PPCMtdec(0x7FFFFFFF);
-        return;
-    }
-    var_r6 = M2C_FIELD(var_r6, void **, 0x14);
-    goto loop_13;
 }
 
 void OSSetAlarm(void *arg0, s32 arg2, s32 arg3, s32 arg4) {

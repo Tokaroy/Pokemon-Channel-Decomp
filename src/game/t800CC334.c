@@ -85,10 +85,10 @@ s32 DVDLowSeek(u32 arg0, s32 arg1);
 
 
 void PSMTXTrans(void *arg0, f32 farg0, f32 farg1, f32 farg2) {
-    M2C_FIELD(arg0, f32 *, 0xC) = farg0;
+    M2C_FIELD(arg0, f32 *, 0x14) = 1.0f;
     M2C_FIELD(arg0, f32 *, 0x1C) = farg1;
     M2C_FIELD(arg0, f32 *, 0x10) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x14) = 1.0f;
+    M2C_FIELD(arg0, f32 *, 0xC) = farg0;
     M2C_FIELD(arg0, f32 *, 0x18) = 0.0f;
     M2C_FIELD(arg0, f32 *, 0x28) = 1.0f;
     M2C_FIELD(arg0, f32 *, 0x2C) = farg2;
